@@ -1,0 +1,11 @@
+# Fortran and fpm build artifacts
+/build/
+*.o
+*.mod
+*.smod
+
+# Python virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

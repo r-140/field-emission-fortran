@@ -1,6 +1,6 @@
-# Архитектура
+# Architecture
 
-## Планируемое дерево
+## Planned Repository Layout
 
 ~~~text
 field-emission-fortran/
@@ -24,31 +24,31 @@ field-emission-fortran/
     └── plots.py
 ~~~
 
-Fortran хранит геометрию, решает уравнение Лапласа и считает эмиссию. Модуль эмиссии получает локальное поле и работу выхода, поэтому его можно проверить на плоском эмиттере до реализации геометрии. Визуализация использует те же файлы, что и пакетные расчёты.
+Fortran defines the geometry, solves Laplace’s equation, and computes emission. The emission module takes the local field and work function as inputs, so it can be validated on a planar emitter before the tip geometry is implemented. The visualization reads the same files as the batch workflows.
 
-## Краевая задача
+## Boundary-Value Problem
 
-В вакууме при осевой симметрии решаем
+In the axisymmetric vacuum region, the potential satisfies Laplace’s equation
 
 $$
 \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial V}{\partial r}\right)
 +\frac{\partial^2 V}{\partial z^2}=0.
 $$
 
-Катод и острие имеют потенциал 0, анод — приложенное напряжение. Высота анода равна высоте острия плюс зазор. На оси в вакууме выполняется симметрия. На удалённой боковой границе задаём линейный профиль плоского конденсатора. Влияние этого приближения проверяем увеличением радиуса расчётной области.
+The cathode and tip are held at zero potential, and the anode is held at the applied voltage. The anode height equals the tip height plus the gap. A symmetry condition applies on the axis within the vacuum. The distant radial boundary uses the linear potential profile of a parallel-plate capacitor. The effect of this approximation is checked by increasing the radius of the computational domain.
 
-Первый профиль — сферический колпачок, касательно сопряжённый с конусом. Радиус колпачка задаёт радиус кривизны на вершине, угол отсчитывается от оси. Расстояние вдоль поверхности измеряем от вершины. Для нормали из металла в вакуум извлекающее поле равно $F=\partial V/\partial n$ там, где эта производная положительна. На поверхности применяем локальную формулу $J(F,\phi)$. Ток интегрируем по выступающему эмиттеру, используя элемент площади $dA=2\pi r\,ds$. В области вершины отдельно проверяем разрешение сетки, поскольку ошибка в поле усиливается в экспоненте для тока.
+The initial profile is a spherical cap joined tangentially to a cone. The cap radius sets the radius of curvature at the apex, and the cone half-angle is measured from the axis. Arc length along the surface is measured from the apex. With the normal pointing from the metal into the vacuum, the extracting field is $F=\partial V/\partial n$ where this derivative is positive. The local law $J(F,\phi)$ gives the surface current density. Integrating over the protruding emitter uses the area element $dA=2\pi r\,ds$. Mesh resolution is checked separately near the apex because the exponential dependence of the current amplifies errors in the field.
 
-Коэффициент усиления на вершине определяем относительно поля плоского конденсатора $V_a/(h+g)$, где $h$ — высота острия, а $g$ — зазор от вершины до анода.
+The apex field enhancement factor is defined relative to the parallel-plate field $V_a/(h+g)$, where $h$ is the tip height and $g$ is the gap from the apex to the anode.
 
-## Планируемый обмен данными
+## Planned Data Exchange
 
-CLI принимает Fortran namelist и путь к каталогу результата. Python формирует namelist, запускает CLI и читает CSV. Размеры задаются в метрах, потенциал в вольтах, поле в В/м, работа выхода в эВ, плотность тока в А/м².
+The CLI accepts a Fortran namelist and an output directory path. Python writes the namelist, runs the CLI, and reads the CSV output. Lengths are in meters, potential in volts, field in V/m, work function in eV, and current density in A/m².
 
-| Файл | Поля |
+| File | Fields |
 | --- | --- |
 | `surface.csv` | `s_m,r_m,z_m,field_normal_v_m,log10_current_density_a_m2` |
-| `field.csv` | `r_m,z_m,potential_v,field_magnitude_v_m` для узлов вакуума |
+| `field.csv` | `r_m,z_m,potential_v,field_magnitude_v_m` for mesh nodes in the vacuum |
 | `summary.csv` | `apex_field_v_m,apex_enhancement,current_a` |
 
-При нулевом извлекающем поле плотность тока равна нулю, а логарифм записывается как `-Inf` и пропускается на графике. Ошибочные параметры или отсутствие сходимости завершают CLI с ненулевым кодом. Python показывает диагностическое сообщение.
+At zero extracting field, the current density is zero. Its logarithm is written as `-Inf` and omitted from the plot. The CLI returns a nonzero exit code for invalid inputs or failure to converge. Python displays the diagnostic message.

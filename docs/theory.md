@@ -1,56 +1,56 @@
-# От туннелирования до эмиссии с острия
+# From Quantum Tunneling to Tip Emission
 
-## Стационарное уравнение Шрёдингера
+## The Time-Independent Schrödinger Equation
 
-Для плоской границы металл–вакуум и потенциала, зависящего только от координаты $x$ вдоль нормали, движение вдоль поверхности отделяется. Продольная волновая функция удовлетворяет уравнению
+At a planar metal–vacuum interface, if the potential depends only on the normal coordinate $x$, motion parallel to the surface separates from motion along the normal. The normal component of the wave function satisfies
 
 $$
 -\frac{\hbar^2}{2m_e}\psi''(x)+U(x)\psi(x)=E_n\psi(x).
 $$
 
-В области $U>E_n$ решение содержит затухающую компоненту. Барьер конечной ширины пропускает ненулевой поток. Коэффициент прохождения $T$ — отношение прошедшего потока вероятности к падающему. В приближении ВКБ логарифм $T$ задаётся главным вкладом
+In the region where $U>E_n$, the solution contains a decaying component. A barrier of finite width allows a nonzero transmitted flux. The transmission coefficient $T$ is the ratio of transmitted to incident probability flux. In the WKB approximation, the leading contribution to $\ln T$ is
 
 $$
 \ln T \simeq -\frac{2}{\hbar}\int_{U>E_n}\sqrt{2m_e(U(x)-E_n)}\,dx,
 $$
 
-где интегрирование идёт по запрещённому участку барьера. Для прямоугольной ступени можно отдельно решить задачу сшивания и сравнить точный результат с ВКБ при большом действии.
+The integral is taken over the classically forbidden part of the barrier. For a rectangular barrier, the exact result can be obtained by matching the wave functions at the interfaces and compared with WKB in the large-action limit.
 
 - [OpenStax, §7.3. The Schrödinger Equation](https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation)
 - [OpenStax, §7.6. The Quantum Tunneling of Particles through Potential Barriers](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers)
 
-## Электроны в металле
+## Electrons in a Metal
 
-Классическая модель Друде–Лоренца описывает проводимость через дрейф и рассеяние. В приближении одного времени релаксации $\sigma=ne^2\tau/m_e$. Для расчёта эмиссии нужна квантовая модель Зоммерфельда. Она описывает заполнение состояний по Ферми–Дираку и даёт поток электронов с разными нормальными энергиями, падающих на поверхность. Работа выхода $\phi=E_{\mathrm{vac}}-E_F$ задаёт высоту вакуумного барьера относительно уровня Ферми в отсутствие поля. В первой модели металл считается резервуаром электронов, а ток определяется их подводом к поверхности в модели свободного электронного газа и вероятностью прохождения барьера.
+The classical Drude–Lorentz model describes electrical conductivity in terms of drift and scattering. In the single-relaxation-time approximation, $\sigma=ne^2\tau/m_e$. The quantum Sommerfeld model describes state occupancy through Fermi–Dirac statistics and gives the incident electron flux at the surface across a range of normal energies. The work function $\phi=E_{\mathrm{vac}}-E_F$ sets the height of the vacuum barrier above the Fermi level in zero field. In the initial model, the metal is treated as an electron reservoir. The current is determined by the supply of electrons to the surface in the free-electron gas model and by their probability of tunneling through the barrier.
 
 - [TU Delft, Open Solid State Notes. Drude model](https://solidstate.quantumtinkerer.tudelft.nl/3_drude_model/)
 - [TU Delft, Open Solid State Notes. Sommerfeld model](https://solidstate.quantumtinkerer.tudelft.nl/4_sommerfeld_model/)
 
-## Элементарное уравнение Фаулера–Нордгейма
+## The Elementary Fowler–Nordheim Equation
 
-Для падающего электрона с нормальной энергией на уровне Ферми барьер в первом приближении имеет вид $U-E_n=\phi-eFx$. При $\phi$ в джоулях запрещённый участок тянется от поверхности до $x=\phi/(eF)$. Интегрирование даёт показатель ВКБ
+For an incident electron whose normal energy equals the Fermi energy, the first approximation to the barrier is $U-E_n=\phi-eFx$. With $\phi$ expressed in joules, the classically forbidden region extends from the surface to $x=\phi/(eF)$. Integrating gives the WKB exponent
 
 $$
 -\frac{4\sqrt{2m_e}}{3e\hbar}\frac{\phi^{3/2}}{F}.
 $$
 
-Чтобы получить плотность тока, нужно учесть поток по всем занятым состояниям. В холодном пределе для плоского треугольного барьера элементарное уравнение даёт
+The current density accounts for the electron flux from all occupied states. In the cold limit for a planar triangular barrier, the elementary equation gives
 
 $$
 J = \frac{aF^2}{\phi}\exp\!\left(-\frac{b\phi^{3/2}}{F}\right).
 $$
 
-Здесь $\phi$ берётся численно в эВ, $F$ в В/м, $J$ в А/м². Константы в этой системе единиц: $a\approx1.541434\times10^{-6}\ \mathrm{A\,eV\,V^{-2}}$, $b\approx6.830890\times10^9\ \mathrm{V\,m^{-1}\,eV^{-3/2}}$. Для численной проверки строим $\ln(J/F^2)$ от $1/F$, подставляя численные значения в фиксированных единицах. При фиксированной $\phi$ наклон равен $-b\phi^{3/2}$.
+Use $\phi$ in eV, $F$ in V/m, and $J$ in A/m². In these units, $a\approx1.541434\times10^{-6}\ \mathrm{A\,eV\,V^{-2}}$ and $b\approx6.830890\times10^9\ \mathrm{V\,m^{-1}\,eV^{-3/2}}$. For a numerical check, plot $\ln(J/F^2)$ against $1/F$ using numerical values in these fixed units. At fixed $\phi$, the slope is $-b\phi^{3/2}$.
 
-В барьере Шоттки–Нордгейма учитывается притяжение к заряду изображения. Это снижает и скругляет барьер. Модель Мёрфи–Гуда даёт более физичное описание эмиссии. Треугольный барьер в проекте служит учебным и вычислительным эталоном. Эксперимент с двумя остриями в первом релизе сравнивает предсказания одной и той же модели.
+The Schottky–Nordheim barrier includes image-charge attraction, which lowers and rounds the barrier. The Murphy–Good model gives a more realistic description of emission. The triangular barrier serves as an educational example and a computational benchmark. The first release compares predictions for two tip geometries using the same model.
 
 - [Fowler & Nordheim (1928), Electron Emission in Intense Electric Fields](https://doi.org/10.1098/rspa.1928.0091)
 - [Murphy & Good (1956), Thermionic Emission, Field Emission, and the Transition Region](https://doi.org/10.1103/PhysRev.102.1464)
-- [Forbes, оценка ошибки треугольного барьера и обзор уточнений](https://arxiv.org/abs/1906.10277)
+- [Forbes, estimate of the triangular-barrier error and overview of refinements](https://arxiv.org/abs/1906.10277)
 
-## Геометрия острия
+## Tip Geometry
 
-На искривлённой поверхности поле меняется вдоль профиля. Подставляем $F(s)$ в локальную модель барьера и сравниваем карты $J(s)$ и интегральные токи при изменении полуугла. Одинаковый радиус вершины фиксирует локальную кривизну непосредственно на вершине, а задача Лапласа учитывает форму эмиттера и положение анода. Плоское локальное приближение опирается на малую ширину туннельного барьера по сравнению с радиусами кривизны и масштабом изменения поля вдоль нормали.
+On a curved surface, the field varies along the profile. The local barrier model takes $F(s)$ as input, allowing comparison of current density profiles $J(s)$ and total currents as the cone half-angle changes. Using the same apex radius fixes the local curvature at the apex, while the Laplace solution accounts for the emitter shape and anode position. The local planar approximation assumes that the tunneling barrier is narrow compared with the radii of curvature and with the distance over which the field changes appreciably along the surface normal.
 
 - [Biswas et al., The cosine law of field enhancement factor variation: generic emitter shapes](https://arxiv.org/abs/1810.11830)
 - [Biswas, The anode proximity effect for generic smooth field emitters](https://arxiv.org/abs/1811.10259)

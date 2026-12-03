@@ -1,17 +1,17 @@
-# Автоэлектронная эмиссия из металлического острия
+# Field Emission from a Metal Tip
 
-Цель проекта — воспроизводимо сравнить, как форма острия меняет локальное поле и эмиссионный ток. Исходная постановка описана в [памятке проекта](https://chatgpt.com/library?file_id=libfile_e4eac91618708191bd3ef96ec6240d7e&account_id=personal).
+This project aims to reproducibly compare how tip geometry affects the local electric field and emission current. The [project brief](https://chatgpt.com/library?file_id=libfile_e4eac91618708191bd3ef96ec6240d7e&account_id=personal) describes the original problem.
 
-Первый релиз моделирует осесимметричное металлическое острие с закруглённой вершиной напротив плоского анода. Задаём высоту, радиус вершины, полуугол конуса, зазор от вершины до анода, напряжение и работу выхода. Считаем работу выхода однородной, металл эквипотенциальным, а пространственный заряд в вакууме пренебрежимо малым.
+The first release will model an axisymmetric metal tip with a rounded apex facing a planar anode. The inputs are the tip height, apex radius, cone half-angle, tip-to-anode gap, applied voltage, and work function. The model assumes a uniform work function, an equipotential metal surface, and negligible space charge in the vacuum.
 
-Fortran строит профиль и решает уравнение Лапласа в вакууме. Из решения вычисляет поле, локальную плотность эмиссионного тока и полный ток с поверхности выступающего эмиттера. Python запускает вычислитель отдельным процессом и отображает результаты через Tkinter и Matplotlib. Расчёт доступен через CLI для пакетных экспериментов.
+The Fortran solver will construct the tip profile and solve Laplace's equation in the vacuum. From that solution it will compute the electric field, the local emission current density, and the total current from the protruding emitter surface. Python will run the solver as a separate process and display the results using Tkinter and Matplotlib. The CLI will also support batch experiments.
 
-## Стартовый комплект
+## Project Documents
 
-| Файл | Содержание |
+| File | Contents |
 | --- | --- |
-| [ROADMAP.md](ROADMAP.md) | Этапы, задачи и критерии готовности |
-| [docs/architecture.md](docs/architecture.md) | Структура репозитория, краевая задача и контракт данных |
-| [docs/theory.md](docs/theory.md) | Уравнение Шрёдингера, модели металла, вывод экспоненты Фаулера–Нордгейма и источники |
+| [ROADMAP.md](ROADMAP.md) | Milestones, tasks, and acceptance criteria |
+| [docs/architecture.md](docs/architecture.md) | Repository layout, boundary-value problem, and data contract |
+| [docs/theory.md](docs/theory.md) | The Schrödinger equation, models of metals, derivation of the Fowler–Nordheim exponent, and references |
 
-Сейчас в комплекте документация. Дерево исходников, CLI и интерфейс описаны как задачи реализации.
+The repository currently contains documentation. The source layout, CLI, and graphical interface are planned for implementation.

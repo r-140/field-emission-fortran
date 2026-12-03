@@ -1,39 +1,39 @@
-# Дорожная карта
+# Roadmap
 
-## 0. Документация
+## 0. Documentation
 
-- [x] Зафиксировать постановку, допущения и границы первого релиза.
-- [x] Описать структуру Fortran-ядра и Python-интерфейса.
-- [x] Подготовить [теоретические заметки и источники](docs/theory.md).
+- [x] Define the problem, assumptions, and scope of the first release.
+- [x] Describe the structure of the Fortran solver and Python interface.
+- [x] Prepare the [theory notes and references](docs/theory.md).
 
-## 1. Плоский металлический эмиттер
+## 1. Planar Metal Emitter
 
-- [ ] Создать пакет Fortran с fpm и CLI, добавить воспроизводимый пример с заданными полем и работой выхода.
-- [ ] Реализовать элементарное уравнение Фаулера–Нордгейма и вычисление логарифма плотности тока.
-- [ ] Сверить WKB-показатель треугольного барьера с аналитическим значением. Построить барьер, J(F) и график Фаулера–Нордгейма.
-- [ ] Проверить численно наклон графика Фаулера–Нордгейма и монотонность тока при фиксированной работе выхода.
+- [ ] Create a Fortran package and CLI using fpm. Add a reproducible example with a specified field and work function.
+- [ ] Implement the elementary Fowler–Nordheim equation and compute the logarithm of the current density.
+- [ ] Compare the WKB exponent for a triangular barrier with its analytical value. Plot the barrier, J(F), and the Fowler–Nordheim curve.
+- [ ] Numerically verify the slope of the Fowler–Nordheim plot and that the current increases monotonically with the field at a fixed work function.
 
-## 2. Геометрия острия
+## 2. Tip Geometry
 
-- [ ] Реализовать закруглённый конус с касательным сопряжением и проверкой допустимости параметров.
-- [ ] Решить осесимметричную краевую задачу, получить нормальное поле на поверхности и интеграл тока.
-- [ ] Проверить поле между параллельными пластинами, масштабирование поля с напряжением и устойчивость к положению внешней границы.
-- [ ] Проверить сходимость поля на вершине и полного тока на трёх последовательных сгущениях сетки. Публиковать оба изменения и параметры сеток. Рабочие цели для демонстрационного примера — до 1% по полю и до 5% по току между двумя наиболее мелкими сетками.
+- [ ] Implement a rounded cone with a tangent junction and validate the geometry parameters.
+- [ ] Solve the axisymmetric boundary-value problem, extract the normal field at the surface, and integrate the emission current.
+- [ ] Verify the field between parallel plates, the scaling of the field with voltage, and sensitivity to the location of the outer boundary.
+- [ ] Check convergence of the apex field and total current through three successive mesh refinements. Report both changes and the mesh parameters. For the demonstration case, target a change of at most 1% in the field and 5% in the current between the two finest meshes.
 
-## 3. Визуализация и первый эксперимент
+## 3. Visualization and First Experiment
 
-- [ ] Добавить форму Tkinter, графики Matplotlib, осевое сечение и карту модуля поля.
-- [ ] Показать нормальное поле и плотность тока вдоль дуги поверхности. Для плотности использовать логарифмическую шкалу. Вывести поле на вершине и полный ток.
-- [ ] Сравнить два полуугла конуса при одинаковых радиусе вершины, высоте, зазоре, напряжении и работе выхода. Наложить графики поля и плотности тока, дать таблицу полных токов и результаты сгущения сетки.
+- [ ] Add a Tkinter input form and Matplotlib plots, including an axial cross-section and a map of the field magnitude.
+- [ ] Plot the normal field and current density against arc length along the surface. Use a logarithmic scale for current density. Report the apex field and total current.
+- [ ] Compare two cone half-angles at the same apex radius, tip height, gap, voltage, and work function. Overlay the field and current density curves and tabulate the total currents and mesh refinement results.
 
-Первый релиз готов, когда этот эксперимент можно повторить по двум конфигурациям через CLI и посмотреть через Python-интерфейс.
+The first release is complete when the experiment can be reproduced from two CLI configurations and viewed in the Python interface.
 
-## 4. Уточнение модели металла
+## 4. Refined Metal Emission Model
 
-- [ ] Добавить барьер Шоттки–Нордгейма и холодный предел Мёрфи–Гуда.
-- [ ] На том же поле и той же работе выхода сравнить барьеры и токи. Для малых радиусов оценить влияние кривизны на сам туннельный барьер.
+- [ ] Add the Schottky–Nordheim barrier and the cold Murphy–Good emission model.
+- [ ] Compare the barriers and currents at the same field and work function. For small apex radii, assess how curvature affects the tunneling barrier itself.
 
-## 5. Полупроводники и нанотрубки
+## 5. Semiconductors and Nanotubes
 
-- [ ] Начать с 6H-SiC. Описать изгиб зон, легирование, заполнение состояний и подвод электронов к поверхности. Добавить электростатику внутри материала и проверить плоский случай перед расчётом острия.
-- [ ] Для углеродных нанотрубок отдельно описать геометрию, подвод электронов, одномерную плотность состояний и влияние хиральности. Сравнить с металлической моделью при одинаковых макроскопических условиях.
+- [ ] Start with 6H-SiC. Describe band bending, doping, state occupancy, and electron supply to the surface. Add electrostatics within the material and validate the planar case before modeling a tip.
+- [ ] For carbon nanotubes, describe the geometry, electron supply, one-dimensional density of states, and the influence of chirality. Compare with the metal model under the same macroscopic conditions.

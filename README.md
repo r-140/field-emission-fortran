@@ -14,4 +14,22 @@ The Fortran solver will construct the tip profile and solve Laplace's equation i
 | [docs/architecture.md](docs/architecture.md) | Repository layout, boundary-value problem, and data contract |
 | [docs/theory.md](docs/theory.md) | The Schrödinger equation, models of metals, derivation of the Fowler–Nordheim exponent, and references |
 
-The repository currently contains documentation. The source layout, CLI, and graphical interface are planned for implementation.
+## Planar Emitter Example
+
+The Fortran 2008 CLI evaluates the elementary Fowler–Nordheim equation at a specified extracting field in V/m and work function in eV. It prints one CSV row with the base-10 logarithm of the current density in A/m². For zero field, the logarithm is negative infinity.
+
+With GNU Fortran and fpm installed, run:
+
+```bash
+fpm run --flag "-std=f2008" -- 3.0e9 4.5
+```
+
+With GNU Fortran alone:
+
+```bash
+mkdir -p build
+gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 app/main.f90 -o build/field-emission-fortran
+./build/field-emission-fortran 3.0e9 4.5
+```
+
+For these inputs, the expected logarithm is approximately `3.04923`. See the [roadmap](ROADMAP.md) for the next steps toward modeling a rounded tip.

@@ -1,0 +1,36 @@
+module emission
+    use iso_fortran_env, only: real64
+    use ieee_arithmetic, only: ieee_value, ieee_negative_inf, ieee_quiet_nan, ieee_is_finite
+    implicit none
+    private
+    public :: log_current_density
+
+    real(real64), parameter :: fn_a = 1.541434e-6_real64
+    real(real64), parameter :: fn_b = 6.830890e9_real64
+
+contains
+
+    pure elemental function log_current_density(field_v_m, work_function_ev) result(log_j)
+        real(real64), intent(in) :: field_v_m, work_function_ev
+        real(real64) :: log_j, log_field, log_work_function, log_exponent
+
+        if (.not. ieee_is_finite(field_v_m) .or. .not. ieee_is_finite(work_function_ev)) then
+            log_j = ieee_value(0.0_real64, ieee_quiet_nan)
+        else if (field_v_m < 0.0_real64 .or. work_function_ev <= 0.0_real64) then
+            log_j = ieee_value(0.0_real64, ieee_quiet_nan)
+        else if (field_v_m <= 0.0_real64) then
+            log_j = ieee_value(0.0_real64, ieee_negative_inf)
+        else
+            log_field = log(field_v_m)
+            log_work_function = log(work_function_ev)
+            log_exponent = log(fn_b) + 1.5_real64 * log_work_function - log_field
+
+            if (log_exponent >= log(huge(log_j))) then
+                log_j = ieee_value(0.0_real64, ieee_negative_inf)
+            else
+                log_j = log(fn_a) + 2.0_real64 * log_field - log_work_function - exp(log_exponent)
+            end if
+        end if
+    end function log_current_density
+
+end module emission

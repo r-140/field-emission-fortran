@@ -10,27 +10,37 @@ module emission
 
 contains
 
-    pure elemental function log_current_density(field_v_m, work_function_ev) result(log_j)
-        real(real64), intent(in) :: field_v_m, work_function_ev
-        real(real64) :: log_j, log_field, log_work_function, log_exponent
+pure elemental function log_current_density(field_v_m, work_function_ev) result(log_j)
+    real(real64), intent(in) :: field_v_m, work_function_ev
+    real(real64) :: log_j, log_field, log_work_function, log_exponent
 
-        if (.not. ieee_is_finite(field_v_m) .or. .not. ieee_is_finite(work_function_ev)) then
-            log_j = ieee_value(0.0_real64, ieee_quiet_nan)
-        else if (field_v_m < 0.0_real64 .or. work_function_ev <= 0.0_real64) then
-            log_j = ieee_value(0.0_real64, ieee_quiet_nan)
-        else if (field_v_m <= 0.0_real64) then
-            log_j = ieee_value(0.0_real64, ieee_negative_inf)
-        else
-            log_field = log(field_v_m)
-            log_work_function = log(work_function_ev)
-            log_exponent = log(fn_b) + 1.5_real64 * log_work_function - log_field
+    if (.not. ieee_is_finite(field_v_m) .or. &
+        .not. ieee_is_finite(work_function_ev)) then
+        log_j = ieee_value(0.0_real64, ieee_quiet_nan)
+        return
+    end if
 
-            if (log_exponent >= log(huge(log_j))) then
-                log_j = ieee_value(0.0_real64, ieee_negative_inf)
-            else
-                log_j = log(fn_a) + 2.0_real64 * log_field - log_work_function - exp(log_exponent)
-            end if
-        end if
-    end function log_current_density
+    if (field_v_m < 0.0_real64 .or. work_function_ev <= 0.0_real64) then
+        log_j = ieee_value(0.0_real64, ieee_quiet_nan)
+        return
+    end if
+
+    if (field_v_m <= 0.0_real64) then
+        log_j = ieee_value(0.0_real64, ieee_negative_inf)
+        return
+    end if
+
+    log_field = log(field_v_m)
+    log_work_function = log(work_function_ev)
+    log_exponent = log(fn_b) + 1.5_real64 * log_work_function - log_field
+
+    ! Guard against overflow when reconstructing the exponent.
+    if (log_exponent >= log(huge(0.0_real64))) then
+        log_j = ieee_value(0.0_real64, ieee_negative_inf)
+        return
+    end if
+
+    log_j = log(fn_a) + 2.0_real64 * log_field - log_work_function - exp(log_exponent)
+end function log_current_density
 
 end module emission

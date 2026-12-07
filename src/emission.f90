@@ -10,6 +10,9 @@ module emission
 
 contains
 
+!> Return ln(J), with J expressed in A/m².
+!> The extracting field is in V/m and the work function is in eV.
+!> Zero field gives -Inf. Invalid inputs give NaN.
 pure elemental function log_current_density(field_v_m, work_function_ev) result(log_j)
     real(real64), intent(in) :: field_v_m, work_function_ev
     real(real64) :: log_j, log_field, log_work_function, log_exponent

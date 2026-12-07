@@ -12,6 +12,7 @@ The Fortran solver will construct the tip profile and solve Laplace's equation i
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | Milestones, tasks, and acceptance criteria |
 | [docs/architecture.md](docs/architecture.md) | Repository layout, boundary-value problem, and data contract |
+| [docs/developer-guide.md](docs/developer-guide.md) | CLI flow, Fowler–Nordheim implementation, and a worked example |
 | [docs/theory.md](docs/theory.md) | The Schrödinger equation, models of metals, derivation of the Fowler–Nordheim exponent, and references |
 
 ## Planar Emitter Example

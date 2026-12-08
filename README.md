@@ -35,6 +35,24 @@ gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 app/main.f90 -o buil
 
 For these inputs, the expected logarithm is approximately `3.04923`. See the [roadmap](ROADMAP.md) for the next steps toward modeling a rounded tip.
 
+### Plot the Planar Model
+
+From the repository root, build `build/field-emission-fortran` using the GNU Fortran command above. Create the Python environment once:
+
+```bash
+python3 -m venv .venv
+```
+
+Activate it in each new terminal, install the plotting dependencies, and run the script:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python viz/plot_planar.py ./build/field-emission-fortran
+```
+
+The script saves the three plots to `build/planar-emission.png`. On Ubuntu, if creating the environment fails because `ensurepip` is unavailable, install `python3-venv` and retry.
+
 ### Verify the Planar Model
 
 The test sweeps 1–5 GV/m at a fixed work function of 4.5 eV. It checks that current density increases with field, the slope between each pair of adjacent Fowler–Nordheim points agrees with the analytical slope, and the 3 GV/m result matches the reference value above.

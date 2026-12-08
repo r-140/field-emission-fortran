@@ -20,6 +20,16 @@
 - [ ] Verify the field between parallel plates, the scaling of the field with voltage, and sensitivity to the location of the outer boundary.
 - [ ] Check convergence of the apex field and total current through three successive mesh refinements. Report both changes and the mesh parameters. For the demonstration case, target a change of at most 1% in the field and 5% in the current between the two finest meshes.
 
+### Tip Emission Experiments
+
+See the [experiment index](experiments/README.md) for reproduction commands, dataset provenance, and source papers.
+
+- [ ] Run the [rounded-cap material sweep](experiments/cap-sweep.md) for W, Mo, and Pt. Integrate the current over the cap in Fortran and plot the results in Python.
+- [ ] Reproduce the [Madanat tungsten slope comparison](experiments/tungsten-madanat.md) with W1 as the calibration point and W2 as the held-out sample. Report the slope deviation.
+- [ ] After solving the electrostatics, digitize the published tungsten I–V curves and compare the slopes and absolute currents. Report sensitivity to the apex radius and work function.
+- [ ] Import the [tungsten nanogap](experiments/tungsten-nanogap.md) data and test how changing the anode gap affects the current.
+- [ ] Import the [gated molybdenum](experiments/molybdenum-gated.md) data and run the comparison once the geometry includes the extraction gate.
+
 ## 3. Visualization and First Experiment
 
 - [ ] Add a Tkinter input form and Matplotlib plots, including an axial cross-section and a map of the field magnitude.

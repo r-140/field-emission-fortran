@@ -7,14 +7,17 @@ module geometry
 
     real(real64), parameter :: half_pi = acos(0.0_real64)
 
+    !> Axisymmetric cone with a tangential spherical cap and base at z = 0.
     type :: rounded_tip
-        real(real64) :: height_m
-        real(real64) :: apex_radius_m
-        real(real64) :: half_angle_rad
+        real(real64) :: height_m       !! Cathode-to-apex height in meters.
+        real(real64) :: apex_radius_m  !! Spherical cap radius in meters.
+        real(real64) :: half_angle_rad !! Cone half-angle from the symmetry axis in radians.
     end type rounded_tip
 
 contains
 
+    !> Check finite dimensions, positive height and radius, and a half-angle
+    !> strictly between zero and pi/2. The cap-to-cone junction must lie above z = 0.
     pure logical function valid_tip(tip)
         type(rounded_tip), intent(in) :: tip
         real(real64) :: cap_angle
@@ -28,7 +31,8 @@ contains
         valid_tip = tip%height_m > cap_height(tip, cap_angle)
     end function valid_tip
 
-    !> Return the arc length from the apex to the cathode for a valid tip.
+    !> Return the surface arc length in meters from the apex to z = 0.
+    !> The caller must pass a tip accepted by valid_tip.
     pure function tip_arc_length(tip) result(length_m)
         type(rounded_tip), intent(in) :: tip
         real(real64) :: length_m, cap_angle, join_z_m
@@ -38,8 +42,10 @@ contains
         length_m = tip%apex_radius_m * cap_angle + join_z_m / cos(tip%half_angle_rad)
     end function tip_arc_length
 
-    !> Sample a valid tip at 0 <= s_m <= tip_arc_length(tip).
-    !> The outward unit normal points from the metal into the vacuum.
+    !> Sample a valid tip at arc distance s_m from the apex in meters.
+    !> The caller must ensure 0 <= s_m <= tip_arc_length(tip).
+    !> Return cylindrical coordinates r_m and z_m in meters, and the radial
+    !> and axial components of the outward unit normal into the vacuum.
     pure subroutine surface_point(tip, s_m, r_m, z_m, normal_r, normal_z)
         type(rounded_tip), intent(in) :: tip
         real(real64), intent(in) :: s_m

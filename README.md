@@ -34,3 +34,21 @@ gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 app/main.f90 -o buil
 ```
 
 For these inputs, the expected logarithm is approximately `3.04923`. See the [roadmap](ROADMAP.md) for the next steps toward modeling a rounded tip.
+
+### Verify the Planar Model
+
+The test sweeps 1–5 GV/m at a fixed work function of 4.5 eV. It checks that current density increases with field, the slope between each pair of adjacent Fowler–Nordheim points agrees with the analytical slope, and the 3 GV/m result matches the reference value above.
+
+With fpm:
+
+```bash
+fpm test --flag "-std=f2008"
+```
+
+With GNU Fortran alone:
+
+```bash
+mkdir -p build
+gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 test/test_planar_emitter.f90 -o build/test_planar_emitter
+./build/test_planar_emitter
+```

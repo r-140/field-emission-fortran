@@ -41,6 +41,21 @@ The initial profile is a spherical cap joined tangentially to a cone. The cap ra
 
 The apex field enhancement factor is defined relative to the parallel-plate field $V_a/(h+g)$, where $h$ is the tip height and $g$ is the gap from the apex to the anode.
 
+### Uniform-grid Laplace solver
+
+The `laplace` module uses Gauss–Seidel sweeps on a rectangular $(r,z)$ grid. The caller prescribes the potentials on both axial end planes and the outer radial boundary. Away from the axis, centered differences give the radial neighbor weights $(1\pm\Delta r/(2r_i))/\Delta r^2$. The solver reports convergence when the largest potential update in a sweep is at most the specified tolerance in volts.
+
+On the axis, symmetry gives $V_r(0,z)=0$ and $\lim_{r\to0}V_r/r=V_{rr}(0,z)$. Reflecting the first radial neighbor across the axis yields the discrete equation
+
+$$
+\frac{4(V_{1,j}-V_{0,j})}{\Delta r^2}
++\frac{V_{0,j+1}-2V_{0,j}+V_{0,j-1}}{\Delta z^2}=0.
+$$
+
+Run `fpm test test_laplace` to check two exact solutions. For parallel plates, set the cathode to zero, the anode to $U$, and the outer edge to $Uz/d$. The expected potential is $V=Uz/d$ everywhere, and the extracting field on the cathode is $U/d$. A second case prescribes the harmonic profile $V=z^2-r^2/2$ on the boundaries. Its nonzero radial and axial terms cancel, so it checks the axis stencil even though the parallel-plate profile has no radial variation.
+
+The rounded-tip problem will additionally require representing the conducting tip as an internal boundary and evaluating the normal derivative on its curved surface.
+
 ## Planned Data Exchange
 
 The CLI accepts a Fortran namelist and an output directory path. Python writes the namelist, runs the CLI, and reads the CSV output. Lengths are in meters, potential in volts, field in V/m, work function in eV, and current density in A/m².

@@ -31,10 +31,12 @@ program cap_sweep
         do field_index = 0, 40
             field = (3.0_real64 + 0.05_real64 * field_index) * 1.0e9_real64
             current = 0.0_real64
+            ! Apply midpoint quadrature over the spherical cap, using one sample per ring.
             do ring = 1, intervals
                 s = (real(ring, real64) - 0.5_real64) * ds
                 call surface_point(tip, s, r, z, normal_r, normal_z)
-                ! On the cap, normal_z equals cos(theta). Integrate J over each ring.
+                ! Approximate the local field as F_apex * cos(theta), with cos(theta) = normal_z.
+                ! Recover J from ln(J) and multiply by the ring area 2*pi*r*ds.
                 current = current + exp(log_current_density(field * normal_z, phi_ev)) * (2.0_real64 * pi * r * ds)
             end do
             print '(a,3(",",es24.16e3))', trim(metals(metal_index)), phi_ev, field, current

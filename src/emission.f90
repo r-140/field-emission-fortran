@@ -35,6 +35,7 @@ pure elemental function log_current_density(field_v_m, work_function_ev) result(
 
     log_field = log(field_v_m)
     log_work_function = log(work_function_ev)
+    ! Compute ln(B * phi**(3/2) / F), the log of the positive barrier term.
     log_exponent = log(fn_b) + 1.5_real64 * log_work_function - log_field
 
     ! Guard against overflow when reconstructing the exponent.
@@ -43,6 +44,7 @@ pure elemental function log_current_density(field_v_m, work_function_ev) result(
         return
     end if
 
+    ! Take ln(A * F**2 / phi) and subtract the reconstructed barrier term to get ln(J).
     log_j = log(fn_a) + 2.0_real64 * log_field - log_work_function - exp(log_exponent)
 end function log_current_density
 

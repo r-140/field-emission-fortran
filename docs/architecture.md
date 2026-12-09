@@ -52,9 +52,25 @@ $$
 +\frac{V_{0,j+1}-2V_{0,j}+V_{0,j-1}}{\Delta z^2}=0.
 $$
 
-Run `fpm test test_laplace` to check two exact solutions. For parallel plates, set the cathode to zero, the anode to $U$, and the outer edge to $Uz/d$. The expected potential is $V=Uz/d$ everywhere, and the extracting field on the cathode is $U/d$. A second case prescribes the harmonic profile $V=z^2-r^2/2$ on the boundaries. Its nonzero radial and axial terms cancel, so it checks the axis stencil even though the parallel-plate profile has no radial variation.
+The Laplace test checks two exact solutions. For parallel plates, set the cathode to zero, the anode to $U$, and the outer edge to $Uz/d$. The expected potential is $V=Uz/d$ everywhere, and the extracting field on the cathode is $U/d$. A second case prescribes the harmonic profile $V=z^2-r^2/2$ on the boundaries. Its nonzero radial and axial terms cancel, so it checks the axis stencil even though the parallel-plate profile has no radial variation.
 
-The rounded-tip problem will additionally require representing the conducting tip as an internal boundary and evaluating the normal derivative on its curved surface.
+### Rounded-tip apex field experiment
+
+The example uses a 400 nm high cone with a 100 nm apex radius and a 15° half-angle. The planar anode is 200 nm above the apex at 100 V, and the outer radial boundary is at 800 nm. Mark nodes inside the tip as grounded to approximate the curved boundary on the rectangular grid. Take the normal derivative at the apex with a second-order forward difference along the axis. Boundary representation on the grid also contributes to the field error.
+
+Run from the repository root:
+
+```bash
+mkdir -p build/laplace &&
+gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
+    src/laplace.f90 test/test_laplace.f90 -o build/laplace/test_laplace &&
+./build/laplace/test_laplace &&
+gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
+    src/geometry.f90 src/laplace.f90 example/tip_laplace.f90 -o build/laplace/tip_laplace &&
+./build/laplace/tip_laplace
+```
+
+The example reports the apex field and enhancement factor at 8, 12, and 16 cells per apex radius. The change between the two finest meshes is about 1.9%, above the roadmap target of 1%. A finer mesh and a check of the outer boundary are needed before using the field for a quantitative current estimate.
 
 ## Planned Data Exchange
 

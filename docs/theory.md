@@ -46,6 +46,7 @@ The Schottky–Nordheim barrier includes image-charge attraction, which lowers a
 
 - [Fowler & Nordheim (1928), Electron Emission in Intense Electric Fields](https://doi.org/10.1098/rspa.1928.0091)
 - [Murphy & Good (1956), Thermionic Emission, Field Emission, and the Transition Region](https://doi.org/10.1103/PhysRev.102.1464)
+- [A Review of the Cold-Field Electron Cathode (2009), including work function and the Fowler–Nordheim equation](https://doi.org/10.1016/S1076-5670(09)59002-7)
 - [Forbes, estimate of the triangular-barrier error and overview of refinements](https://arxiv.org/abs/1906.10277)
 
 ## Tip Geometry

@@ -11,10 +11,11 @@ program cap_sweep
 
     integer, parameter :: intervals = 8192
     real(real64), parameter :: pi = acos(-1.0_real64)
-    
+
     character(2), parameter :: metals(*) = ['W ', 'Mo', 'Pt']
 
     ! Representative work functions in eV, in the same order as metals: W, Mo, Pt.
+    ! All three values are listed in Table III of Michaelson (1977), https://doi.org/10.1063/1.323539.
     real(real64), parameter :: work_functions_ev(*) = [4.55_real64, 4.60_real64, 5.65_real64]
 
     type(rounded_tip), parameter :: tip = rounded_tip(10.0e-6_real64, 100.0e-9_real64, pi / 12.0_real64)

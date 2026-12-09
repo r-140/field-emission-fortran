@@ -12,15 +12,20 @@ contains
     !> radial column hold the prescribed potentials. Other entries are initial guesses.
     !> Convergence uses the maximum Gauss-Seidel update in volts.
     !> If supplied, fixed marks additional nodes whose potentials are prescribed.
-    subroutine solve_axisymmetric_laplace(potential, dr, dz, tolerance, max_sweeps, converged, fixed)
+    !> Grounded cuts describe the fractional distance to a grounded inward or lower
+    !> neighbor (components 1 and 2). A value of one uses the ordinary grid neighbor.
+    !> The apex must lie on an axial grid plane when using these cuts.
+    subroutine solve_axisymmetric_laplace(potential, dr, dz, tolerance, max_sweeps, converged, fixed, grounded_cuts)
         real(real64), intent(inout) :: potential(0:,0:)
         real(real64), intent(in) :: dr, dz, tolerance
         integer, intent(in) :: max_sweeps
         logical, intent(out) :: converged
         logical, intent(in), optional :: fixed(0:,0:)
+        real(real64), intent(in), optional :: grounded_cuts(1:,0:,0:)
         logical :: held(0:ubound(potential,1),0:ubound(potential,2))
         integer :: nr, nz, i, j, sweep
         real(real64) :: radial, axial, outward, inward, previous, max_update
+        real(real64) :: below, above, inward_step, lower_step, inward_value, lower_value, inverse_i
 
         converged = .false.
         nr = ubound(potential, 1)
@@ -33,6 +38,13 @@ contains
         if (present(fixed)) then
             if (any(shape(fixed) /= shape(potential))) return
             held = fixed
+        end if
+
+        if (present(grounded_cuts)) then
+            if (any(shape(grounded_cuts) /= [2, nr + 1, nz + 1])) return
+            if (.not. all(ieee_is_finite(grounded_cuts))) return
+            if (any(grounded_cuts <= 0.0_real64) .or. any(grounded_cuts > 1.0_real64)) return
+            if (any(grounded_cuts(:,0,:) < 1.0_real64)) return
         end if
 
         ! Scale the stencil by min(dr,dz)**2 to keep its weights bounded.
@@ -54,8 +66,28 @@ contains
                     ! The cylindrical (1/r)*dV/dr term makes the radial weights unequal.
                     outward = radial * (1.0_real64 + 0.5_real64 / i)
                     inward = radial * (1.0_real64 - 0.5_real64 / i)
-                    potential(i,j) = (outward * potential(i+1,j) + inward * potential(i-1,j) + &
-                        axial * (potential(i,j-1) + potential(i,j+1))) / (2.0_real64 * (radial + axial))
+                    below = axial
+                    above = axial
+                    inward_value = potential(i-1,j)
+                    lower_value = potential(i,j-1)
+                    if (present(grounded_cuts)) then
+                        inward_step = grounded_cuts(1,i,j)
+                        lower_step = grounded_cuts(2,i,j)
+                        ! Unequal-spacing differences use the grounded intersection instead of a node in metal.
+                        if (inward_step < 1.0_real64) then
+                            inverse_i = 1.0_real64 / i
+                            outward = radial * (2.0_real64 + inward_step * inverse_i) / (1.0_real64 + inward_step)
+                            inward = radial * (2.0_real64 - inverse_i) / (inward_step * (1.0_real64 + inward_step))
+                            inward_value = 0.0_real64
+                        end if
+                        if (lower_step < 1.0_real64) then
+                            above = 2.0_real64 * axial / (1.0_real64 + lower_step)
+                            below = above / lower_step
+                            lower_value = 0.0_real64
+                        end if
+                    end if
+                    potential(i,j) = (outward * potential(i+1,j) + inward * inward_value + &
+                        below * lower_value + above * potential(i,j+1)) / (outward + inward + below + above)
                     max_update = max(max_update, abs(potential(i,j) - previous))
                 end do
             end do

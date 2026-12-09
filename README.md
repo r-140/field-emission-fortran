@@ -6,6 +6,8 @@ The first release will model an axisymmetric metal tip with a rounded apex facin
 
 The Fortran solver will construct the tip profile and solve Laplace's equation in the vacuum. From that solution it will compute the electric field, the local emission current density, and the total current from the protruding emitter surface. Python will run the solver as a separate process and display the results using Tkinter and Matplotlib. The CLI will also support batch experiments.
 
+See the [experiment index](experiments/README.md) for the goal and GNU Fortran commands for each runnable case.
+
 ## Project Documents
 
 | File | Contents |

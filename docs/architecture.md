@@ -83,3 +83,7 @@ The CLI accepts a Fortran namelist and an output directory path. Python writes t
 | `summary.csv` | `apex_field_v_m,apex_enhancement,current_a` |
 
 At zero extracting field, the current density is zero. Its logarithm is written as `-Inf` and omitted from the plot. The CLI returns a nonzero exit code for invalid inputs or failure to converge. Python displays the diagnostic message.
+
+The `intersections` mode places the zero-potential boundary at the analytic cap or cone intersection with a radial or axial grid line leading into the metal. The solver uses unequal-spacing finite differences between that intersection, the vacuum node, and the opposite grid neighbor. The apex is aligned with an axial grid plane in both modes. The default `staircase` mode uses the original grounded grid nodes. See the [experiment index](../experiments/README.md#rounded-tip-electrostatics) for the comparison commands.
+
+At an outer radius of 800 nm, refining from 24 to 32 cells per apex radius changes the field by 1.86% in staircase mode and 0.19% in intersection mode, relative to the finer grid. At 32 cells, the fields are 1.999 and 1.176 GV/m, respectively. The intersection mode meets the 1% apex-field refinement target for this pair of meshes. This check does not assess convergence of the surface field or integrated current.

@@ -28,9 +28,34 @@ program test_laplace
     call solve_reference()
     if (maxval(abs(potential - exact)) > 1.0e-8_real64) error stop 'Quadratic harmonic potential mismatch.'
 
+    call check_grounded_cut(1, -0.875_real64)
+    call check_grounded_cut(2, 0.25_real64)
     print '(a)', 'Axisymmetric Laplace checks passed.'
 
 contains
+
+    subroutine check_grounded_cut(direction, offset)
+        integer, intent(in) :: direction
+        real(real64), intent(in) :: offset
+        real(real64) :: sample(0:2,0:2), cuts(2,0:2,0:2)
+        logical :: fixed(0:2,0:2)
+        integer :: ir, iz
+
+        ! For V = z**2 - r**2/2 + offset, the chosen cut reaches V=0 halfway to the neighbor.
+        do iz = 0, 2
+            do ir = 0, 2
+                sample(ir,iz) = iz**2 - 0.5_real64 * ir**2 + offset
+            end do
+        end do
+        fixed = .true.
+        fixed(1,1) = .false.
+        sample(1,1) = 0.0_real64
+        cuts = 1.0_real64
+        cuts(direction,1,1) = 0.5_real64
+        call solve_axisymmetric_laplace(sample, 1.0_real64, 1.0_real64, tolerance, 10, converged, fixed, cuts)
+        if (.not. converged) error stop 'Grounded cut check failed to converge.'
+        if (abs(sample(1,1) - (0.5_real64 + offset)) > tolerance) error stop 'Grounded cut stencil mismatch.'
+    end subroutine check_grounded_cut
 
     subroutine solve_reference()
         potential = 0.0_real64

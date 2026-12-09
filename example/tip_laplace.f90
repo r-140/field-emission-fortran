@@ -7,24 +7,36 @@ program tip_laplace
 
     real(real64), parameter :: radius = 100.0e-9_real64, voltage = 100.0_real64
     type(rounded_tip), parameter :: tip = rounded_tip(4.0_real64 * radius, radius, acos(-1.0_real64) / 12)
-    integer, parameter :: resolutions(*) = [8, 12, 16]
-    real(real64) :: apex_field, enhancement
+    integer, parameter :: resolutions(*) = [8, 16, 24, 32]
+    integer, parameter :: outer_radii(*) = [8, 12, 16]
     integer :: k
 
     if (.not. valid_tip(tip)) error stop 'Invalid example geometry.'
-    print '(a)', 'cells_per_apex_radius,apex_field_v_m,apex_enhancement'
+    print '(a)', 'cells_per_apex_radius,outer_radius_m,apex_field_v_m,apex_enhancement'
+    ! Refine the mesh while keeping the physical domain fixed.
     do k = 1, size(resolutions)
-        call run_grid(resolutions(k), apex_field, enhancement)
-        print '(i0,2(",",es15.7))', resolutions(k), apex_field, enhancement
+        call report_grid(resolutions(k), outer_radii(1))
+    end do
+    ! Move the outer boundary at fixed mesh spacing to isolate its influence.
+    do k = 2, size(outer_radii)
+        call report_grid(resolutions(2), outer_radii(k))
     end do
 
 contains
 
-    subroutine run_grid(cells, field, beta)
-        integer, intent(in) :: cells
+    subroutine report_grid(cells, outer_radius_in_tip_radii)
+        integer, intent(in) :: cells, outer_radius_in_tip_radii
+        real(real64) :: field, beta
+
+        call run_grid(cells, outer_radius_in_tip_radii * cells, field, beta)
+        print '(i0,3(",",es15.7))', cells, outer_radius_in_tip_radii * radius, field, beta
+    end subroutine report_grid
+
+    subroutine run_grid(cells, nr, field, beta)
+        integer, intent(in) :: cells, nr
         real(real64), intent(out) :: field, beta
-        real(real64) :: potential(0:8*cells,0:6*cells)
-        logical :: fixed(0:8*cells,0:6*cells), converged
+        real(real64) :: potential(0:nr,0:6*cells)
+        logical :: fixed(0:nr,0:6*cells), converged
         real(real64) :: step, z, width, cap_angle, join_z, s, surface_z, normal_r, normal_z
         integer :: i, j, apex
 

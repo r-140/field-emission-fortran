@@ -70,7 +70,7 @@ gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
 ./build/laplace/tip_laplace
 ```
 
-The example reports the apex field and enhancement factor at 8, 12, and 16 cells per apex radius. The change between the two finest meshes is about 1.9%, above the roadmap target of 1%. A finer mesh and a check of the outer boundary are needed before using the field for a quantitative current estimate.
+The CSV reports the mesh resolution, outer radius, apex field, and apex enhancement. The first four cases use 8, 16, 24, and 32 cells per apex radius at a fixed outer radius of 800 nm. To isolate the outer-boundary effect, compare the three cases at 16 cells per apex radius and outer radii of 800, 1200, and 1600 nm. Compare each field change relative to the finer mesh or larger domain in the pair. This experiment assesses apex field sensitivity. Surface field and current convergence require separate checks.
 
 ## Planned Data Exchange
 

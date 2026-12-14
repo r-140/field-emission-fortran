@@ -57,7 +57,7 @@ With the Python environment above:
 mkdir -p build
 gfortran -std=f2008 -Wall -Wextra -J build \
     src/geometry.f90 src/emission.f90 src/materials.f90 src/experiment_parameters.f90 \
-    example/cap_sweep.f90 -o build/cap_sweep
+    src/cap_current.f90 example/cap_sweep.f90 -o build/cap_sweep
 ./build/cap_sweep > build/cap-sweep.csv
 .venv/bin/python viz/analyze_experiments.py build/cap-sweep.csv
 ```
@@ -79,6 +79,10 @@ gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
 ```
 
 See the [electrostatics notes](../docs/architecture.md#rounded-tip-apex-field-experiment) for the geometry and boundary conditions.
+
+## Surface field and current
+
+[Compare Laplace and cosine fields on a tungsten cap](cap-laplace/README.md).
 
 ## Planned benchmarks
 

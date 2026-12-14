@@ -10,13 +10,15 @@ contains
     !> Grounded rounded cone below a positive planar anode. cells counts steps
     !> per apex radius, nr counts radial steps. Both heights must align with
     !> the mesh. Use field (V/m) and beta only when converged is true.
-    subroutine run_grid(tip, voltage, anode_z_m, cells, nr, use_cuts, tolerance_v, max_sweeps, field, beta, converged)
+    subroutine run_grid(tip, voltage, anode_z_m, cells, nr, use_cuts, tolerance_v, max_sweeps, field, beta, converged, mesh)
         type(rounded_tip), intent(in) :: tip
         real(real64), intent(in) :: voltage, anode_z_m, tolerance_v
         integer, intent(in) :: cells, nr, max_sweeps
         logical, intent(in) :: use_cuts
         real(real64), intent(out) :: field, beta
         logical, intent(out) :: converged
+        ! Optional potential in volts, indexed from zero in r and z.
+        real(real64), allocatable, optional, intent(out) :: mesh(:,:)
         real(real64) :: radius
         real(real64), allocatable :: potential(:,:)
         real(real64), allocatable :: cuts(:,:,:)
@@ -95,5 +97,6 @@ contains
         ! On the apex the normal is axial. Use a second-order forward derivative into the vacuum.
         field = (-3 * potential(0,apex) + 4 * potential(0,apex+1) - potential(0,apex+2)) / (2 * step)
         beta = field / (voltage / (ubound(potential,2) * step))
+        if (present(mesh)) call move_alloc(potential, mesh)
     end subroutine run_grid
 end module tip_grid

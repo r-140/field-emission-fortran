@@ -5,8 +5,8 @@ module materials
     public :: material, metals
 
     type :: material
-        character(2) :: symbol
-        real(real64) :: work_function_ev
+        character(2) :: symbol            !! Chemical symbol of the emitter.
+        real(real64) :: work_function_ev   !! Uniform surface work function in eV.
     end type material
 
     ! Representative values for polycrystalline metals, independent of crystal face

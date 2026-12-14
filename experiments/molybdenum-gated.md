@@ -2,7 +2,7 @@
 
 ## Planned comparison
 
-How does the extraction gate affect the current reaching the collector? Compare collector current and gate leakage separately as gate voltage changes. The [current integrator](../src/cap_current.f90#L57) gives emitted cap current only. The [existing grid](../src/tip_grid.f90#L13) has no gate. A gate boundary and a model of electron collection are still needed.
+How does the extraction gate affect the current reaching the collector? Compare collector current and gate leakage separately as gate voltage changes. The [current integrator](../src/cap_current.f90#L65) gives emitted cap current only. The [existing grid](../src/tip_grid.f90#L13) has no gate. A gate boundary and a model of electron collection are still needed.
 
 ## Source and limitations
 

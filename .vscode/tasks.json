@@ -159,6 +159,17 @@
         "debug"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Emission: Surface profile",
+      "detail": "Compare cap and cone currents and open the local field and current profiles.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "surface"
+      ],
+      "problemMatcher": []
     }
   ]
 }

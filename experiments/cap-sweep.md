@@ -16,6 +16,6 @@ Primary references for the [emission equation](https://doi.org/10.1098/rspa.1928
 
 ## Implementation and reference result
 
-Follow the [metal and field loops](../example/cap_sweep.f90#L18), [work functions](../src/materials.f90), [cosine profile](../src/cap_current.f90#L38), [ring quadrature](../src/cap_current.f90#L57) and [current density](../src/emission.f90#L16). See the [run commands](README.md#rounded-cap-sweep-and-tungsten-slope-comparison).
+Follow the [metal and field loops](../example/cap_sweep.f90#L18), [work functions](../src/materials.f90), [cosine profile](../src/cap_current.f90#L46), [ring quadrature](../src/cap_current.f90#L65) and [current density](../src/emission.f90#L16). See the [run commands](README.md#rounded-cap-sweep-and-tungsten-slope-comparison).
 
 At 4 GV/m the calculated currents are 1.058 nA for W, 0.785 nA for Mo and 1.121 pA for Pt. The exponential barrier term suppresses emission as the work function rises. The [Laplace comparison](cap-laplace/README.md) tests the field assumption separately using a shorter tip.

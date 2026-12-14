@@ -9,16 +9,16 @@ Here both profiles refer to the **same 400 nm tungsten tip**. We hold geometry, 
 ## From potential to current
 
 1. [Solve once per mesh](../../example/cap_laplace.f90#L23-L29). The [grid builder](../../src/tip_grid.f90#L13) sets the grounded metal and the anode. The [solver](../../src/laplace.f90#L18) computes $\nabla^2 V=0$ in vacuum.
-2. [Reconstruct the normal field](../../src/normal_field.f90#L30). For the outward normal into vacuum, $\mathbf E=-\nabla V$ points toward the metal here. The extracting magnitude is $F_n=|\mathbf E\cdot\mathbf n|=\partial V/\partial n$.
-3. [Match the pole fields](../../example/cap_laplace.f90#L29-L36). The [cosine model](../../src/cap_current.f90#L38) uses $F_n(0)n_z$. Use `normal_at_apex_v_m` for this normalization. Using `apex_v_m` would mix a derivative error into the profile comparison.
-4. [Integrate both profiles](../../src/cap_current.f90#L57) with the same [elementary emission law](../../src/emission.f90#L16). At arc length $s$, a ring of radius $r(s)$ contributes area $2\pi r(s)\,ds$. The pole sets the normalization but has zero ring area.
+2. [Reconstruct the normal field](../../src/normal_field.f90#L44). For the outward normal into vacuum, $\mathbf E=-\nabla V$ points toward the metal here. The extracting magnitude is $F_n=|\mathbf E\cdot\mathbf n|=\partial V/\partial n$.
+3. [Match the pole fields](../../example/cap_laplace.f90#L29-L36). The [cosine model](../../src/cap_current.f90#L46) uses $F_n(0)n_z$. Use `normal_at_apex_v_m` for this normalization. Using `apex_v_m` would mix a derivative error into the profile comparison.
+4. [Integrate both profiles](../../src/cap_current.f90#L65) with the same [elementary emission law](../../src/emission.f90#L16). At arc length $s$, a ring of radius $r(s)$ contributes area $2\pi r(s)\,ds$. The pole sets the normalization but has zero ring area.
 
 $$
 I_{\rm cap}=2\pi\int_0^{s_{\rm join}} J(F(s),\phi)\,r(s)\,ds,
 \qquad J(F,\phi)=\frac{A F^2}{\phi}\exp\left(-\frac{B\phi^{3/2}}{F}\right).
 $$
 
-The [measurement wrapper](../../src/cap_current.f90#L47) records the peak ring field. See the [derivative check](../../test/test_normal_field.f90) and [wrapper check](../../test/test_cap_current.f90).
+The [measurement wrapper](../../src/cap_current.f90#L55) records the peak ring field. See the [derivative check](../../test/test_normal_field.f90) and [wrapper check](../../test/test_cap_current.f90).
 
 ## Reproduce the comparison
 

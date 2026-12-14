@@ -2,7 +2,7 @@
 
 ## Planned comparison
 
-How does moving the anode change the current for a fixed tungsten tip at the same bias? Compare traces at matched voltages and inspect both current ratios and slope changes. The [single-tip grid](../src/tip_grid.f90#L13) and [normal derivative](../src/normal_field.f90#L30) are starting points. Check mesh clearance at each gap before applying them. A dedicated measurement comparison is pending.
+How does moving the anode change the current for a fixed tungsten tip at the same bias? Compare traces at matched voltages and inspect both current ratios and slope changes. The [single-tip grid](../src/tip_grid.f90#L13) and [normal derivative](../src/normal_field.f90#L44) are starting points. Check mesh clearance at each gap before applying them. A dedicated measurement comparison is pending.
 
 ## Source and limitations
 

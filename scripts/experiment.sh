@@ -128,6 +128,13 @@ case "$action" in
     cap)
         link_program cap_laplace example/cap_laplace.f90
         run_csv cap_laplace cap-laplace ;;
+    surface)
+        link_program surface_profile example/surface_profile.f90
+        echo "Solving 32, 48 and 72 cells per apex radius..."
+        "$work/surface_profile" > "$work/profile.csv"
+        mv "$work/profile.csv" build/profile.csv
+        "$python" viz/plot_surface.py build/profile.csv
+        preview build/surface.png ;;
     convergence)
         link_program cap_convergence example/cap_convergence.f90
         run_csv cap_convergence cap-convergence

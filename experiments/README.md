@@ -112,6 +112,10 @@ See the [electrostatics notes](../docs/architecture.md#rounded-tip-apex-field-ex
 
 [Compare derivative strategies](cap-convergence/README.md) on the same potential, check the exact field between spheres and estimate the limiting current.
 
+## Full tip surface
+
+[Where does the current originate?](surface-profile/README.md) Compare the cap and cone, locate the rings supplying 99% of the current and calculate the effective area.
+
 ## Planned benchmarks
 
 - [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. Awaiting data import.

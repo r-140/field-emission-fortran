@@ -26,6 +26,7 @@ Each task label starts with **Emission:**. To run it in a terminal use
 | Convergence and plot | convergence | cap-convergence.csv and convergence.png |
 | Replot convergence | plot | convergence.png from the most recent local CSV |
 | Laplace vs cosine | cap | cap-laplace.csv |
+| Surface profile | surface | profile.csv, surface-summary.csv and surface.png |
 | Tip field with staircase boundary | staircase | staircase.csv |
 | Tip field with intersections | intersections | intersections.csv |
 | Material sweep and Madanat comparison | sweep | cap-sweep.csv and experiments/ with a PNG and slope-comparison.csv |
@@ -88,8 +89,8 @@ A breakpoint pauses **before** its line, so field can be undefined on arrival.
 | Launch | Location | Watch after stepping |
 | --- | --- | --- |
 | Tip field (intersections) | [Interior update](../src/laplace.f90#L99) | i, j, sweep, potential(i,j) |
-| Cap convergence | [Curvature correction](../src/normal_field.f90#L89) | d, p, g, field |
-| Laplace vs cosine | [Ring contribution](../src/cap_current.f90#L76) | ring, s, r, f, current |
+| Cap convergence | [Curvature correction](../src/normal_field.f90#L94) | d, p, g, field |
+| Laplace vs cosine | [Ring contribution](../src/cap_current.f90#L102) | ring, s, r, f, current |
 
 Use a conditional breakpoint such as `ring == 4096` in the ring loop.
 Keep Watch expressions small. The launch profiles limit GDB text output to

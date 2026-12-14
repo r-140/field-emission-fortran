@@ -1,11 +1,19 @@
 module cap_current
     use iso_fortran_env, only: real64
     use ieee_arithmetic, only: ieee_is_finite
-    use geometry, only: rounded_tip, valid_tip, surface_point
+    use geometry, only: rounded_tip, valid_tip, surface_point, tip_arc_length
     use emission, only: log_current_density
     implicit none
     private
     public :: field_model, cosine_field, measured_field, integrate_cap
+
+    type, public :: ring_sample
+        real(real64) :: s_m, r_m, z_m  !! Midpoint arc length and coordinates in meters.
+        real(real64) :: field_v_m      !! Extracting field in V/m.
+        real(real64) :: log_j          !! Natural log of current density in A/m^2.
+        real(real64) :: current_a      !! Ring current in amperes.
+    end type
+    public :: integrate_band
 
     type, abstract :: field_model
     contains
@@ -60,20 +68,39 @@ contains
         integer, intent(in) :: intervals
         class(field_model), intent(inout) :: model
         real(real64), parameter :: pi = acos(-1.0_real64)
-        real(real64) :: current,ds,s,r,z,nr,nz,f
+        real(real64) :: current, join
+        join = tip%apex_radius_m*(pi/2 - tip%half_angle_rad)
+        current = integrate_band(tip,phi_ev,intervals,model,0.0_real64,join)
+    end function
+
+    function integrate_band(tip,phi_ev,intervals,model,first,last,profile) result(current)
+        type(rounded_tip), intent(in) :: tip
+        real(real64), intent(in) :: phi_ev,first,last
+        integer, intent(in) :: intervals
+        class(field_model), intent(inout) :: model
+        type(ring_sample), optional, intent(out) :: profile(:)
+        real(real64), parameter :: pi = acos(-1.0_real64)
+        real(real64) :: current,ds,s,r,z,nr,nz,f,log_j,di
         integer :: ring
         if (.not. valid_tip(tip) .or. intervals < 1) error stop 'Invalid cap quadrature'
         if (.not. ieee_is_finite(phi_ev) .or. phi_ev <= 0) error stop 'Invalid work function'
-        ! Midpoint quadrature in arc length from the pole to the tangent junction.
-        ds = tip%apex_radius_m*(pi/2 - tip%half_angle_rad)/intervals
+        if (first < 0 .or. last <= first .or. last > tip_arc_length(tip)) error stop 'Invalid surface band'
+        if (present(profile)) then
+            if (size(profile) /= intervals) error stop 'Incorrect profile length'
+        end if
+        ! Midpoint quadrature in arc length, with separate bands on each side of the junction.
+        ds = (last-first)/intervals
         current = 0
         do ring = 1, intervals
-            s = (ring - 0.5_real64)*ds
+            s = first + (ring - 0.5_real64)*ds
             call surface_point(tip,s,r,z,nr,nz)
             f = model%evaluate(r,z,nr,nz)
             if (.not. ieee_is_finite(f) .or. f < 0) error stop 'Invalid field magnitude'
             ! Recover elementary FN density from ln(J) and sum J times ring area dA=2*pi*r*ds.
-            current = current + exp(log_current_density(f,phi_ev))*(2*pi*r*ds)
+            log_j = log_current_density(f,phi_ev)
+            di = exp(log_j)*(2*pi*r*ds)
+            current = current + di
+            if (present(profile)) profile(ring) = ring_sample(s,r,z,f,log_j,di)
         end do
     end function
 end module cap_current

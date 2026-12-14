@@ -28,6 +28,11 @@ module normal_field
     contains
         procedure :: evaluate => corrected
     end type
+    type, extends(normal_derivative), public :: cone_corrected
+        real(real64) :: join_radius_m = 0  !! Minimum cone radius at the cap junction, in meters.
+    contains
+        procedure :: evaluate => cone_field
+    end type
     type, extends(field_model) :: laplace_field
         class(normal_derivative), allocatable :: derivative
         real(real64), allocatable :: potential(:,:) !! Grounded solution in volts, indexed from zero.
@@ -89,6 +94,18 @@ contains
         field = 8*g(1) - 9*g(2) + 2*g(3)
     end function
 
+    function cone_field(self,v,h,r,z,nr,nz) result(field)
+        class(cone_corrected), intent(in) :: self
+        real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
+        real(real64) :: field
+        type(curvature_corrected) :: local
+        if (r < self%join_radius_m .or. r <= 0 .or. nr <= 0) error stop 'Invalid cone point'
+        ! The cone has principal curvatures 0 and nr/r. Reuse the spherical
+        ! extrapolation with the same mean curvature, 1/R_eff = nr/(2*r).
+        local%radius_m = 2*r/nr
+        field = local%evaluate(v,h,r,z,nr,nz)
+    end function
+
     function samples(v,h,r,z,nr,nz,steps) result(p)
         real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
         integer, intent(in) :: steps(3)
@@ -98,8 +115,9 @@ contains
             x = r/h + steps(k)*nr
             y = z/h + steps(k)*nz
             i = floor(x)
-            j = floor(y)
-            if (i < 0 .or. i+2 > ubound(v,1) .or. j < 1 .or. j+2 > ubound(v,2)) &
+            ! Near the grounded base use axial nodes 0:3 for the first cell.
+            j = max(1,floor(y))
+            if (i < 0 .or. i+2 > ubound(v,1) .or. y < 0 .or. j+2 > ubound(v,2)) &
                 error stop 'Normal field stencil outside mesh'
             ! Reflect negative radial indices using axial symmetry.
             do m = -1, 2

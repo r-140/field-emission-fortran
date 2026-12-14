@@ -8,7 +8,7 @@ Evaluate the analytic field $U/d$ for three gaps at fixed voltage. This is the r
 
 ```bash
 mkdir -p build
-gfortran -std=f2008 -Wall -Wextra parallel_plates.f90 -o build/parallel_plates
+gfortran -std=f2008 -Wall -Wextra example/parallel_plates.f90 -o build/parallel_plates
 ./build/parallel_plates
 ```
 

@@ -1,0 +1,175 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Fortran: Cap convergence",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/cap_convergence",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Laplace vs cosine",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/cap_laplace",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Tip field (intersections)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/tip_laplace",
+      "args": [
+        "intersections"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Tip field (staircase)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/tip_laplace",
+      "args": [
+        "staircase"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Material sweep",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/cap_sweep",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Planar emission (4 GV/m, 4.55 eV)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/field-emission-fortran",
+      "args": [
+        "4.0e9",
+        "4.55"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Parallel plates",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/parallel_plates",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
+      "name": "Fortran: Choose a test",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/${input:testProgram}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testProgram",
+      "type": "pickString",
+      "description": "Fortran test program",
+      "options": [
+        "test_cap_current",
+        "test_laplace",
+        "test_normal_field",
+        "test_planar_emitter",
+        "test_relaxation",
+        "test_spheres",
+        "test_tip_geometry",
+        "test_tip_grid",
+        "test_triangular_barrier"
+      ],
+      "default": "test_tip_grid"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "fortran.linter.includePaths": [
+    "${workspaceFolder}/build/modules"
+  ],
+  "fortran.linter.modOutput": "${workspaceFolder}/build/lint"
+}

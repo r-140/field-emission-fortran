@@ -148,6 +148,17 @@
         "setup"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Emission: Build debug targets",
+      "detail": "Build the CLI, examples and tests with GDB symbols and no optimization.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "debug"
+      ],
+      "problemMatcher": []
     }
   ]
 }

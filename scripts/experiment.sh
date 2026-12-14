@@ -7,7 +7,11 @@ mkdir -p build
 work=$(mktemp -d build/task.XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 compiler=${FC:-gfortran}
-flags=(-O3 -std=f2008 -Wall -Wextra -fcheck=all -J "$work" -I "$work")
+optimization=(-O3)
+if [[ $action == debug ]]; then
+    optimization=(-O0 -g3 -gdwarf-4 -fno-omit-frame-pointer -fbacktrace)
+fi
+flags=("${optimization[@]}" -std=f2008 -Wall -Wextra -fcheck=all -J "$work" -I "$work")
 python=python3
 if [[ -x .venv/bin/python ]]; then python=.venv/bin/python; fi
 
@@ -17,6 +21,14 @@ compile_modules() {
     for source in geometry laplace tip_grid experiment_parameters materials emission cap_current normal_field; do
         "$compiler" "${flags[@]}" -c "src/$source.f90" -o "$work/$source.o"
         objects+=("$work/$source.o")
+    done
+
+    # Publish only after every module compiled. Keep the linter's own output separate.
+    mkdir -p build/modules build/lint
+    local mod
+    for mod in "$work"/*.mod; do
+        cp "$mod" "$work/export.mod"
+        mv -f "$work/export.mod" "build/modules/${mod##*/}"
     done
 }
 
@@ -68,16 +80,27 @@ esac
 
 compile_modules
 case "$action" in
-    build)
-        mkdir -p build/bin
+    modules)
+        echo "Updated Fortran interfaces in $PWD/build/modules" ;;
+    build|debug)
+        destination=build/bin
+        if [[ $action == debug ]]; then destination=build/debug; fi
+        mkdir -p "$destination"
         link_program field-emission-fortran app/main.f90
-        mv "$work/field-emission-fortran" build/bin/
+        mv "$work/field-emission-fortran" "$destination/"
         for source in example/*.f90; do
             name=$(basename "$source" .f90)
             link_program "$name" "$source"
-            mv "$work/$name" build/bin/
+            mv "$work/$name" "$destination/"
         done
-        echo "Built CLI and examples in $PWD/build/bin" ;;
+        if [[ $action == debug ]]; then
+            for source in test/*.f90; do
+                name=$(basename "$source" .f90)
+                link_program "$name" "$source"
+                mv "$work/$name" "$destination/"
+            done
+        fi
+        echo "Built $action targets in $PWD/$destination" ;;
     test)
         count=0
         for source in test/*.f90; do

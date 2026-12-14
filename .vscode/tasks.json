@@ -1,0 +1,153 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "presentation": {
+    "reveal": "always",
+    "panel": "dedicated",
+    "clear": true
+  },
+  "tasks": [
+    {
+      "label": "Emission: Build all",
+      "detail": "Compile the CLI and all examples into build/bin.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "build"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Emission: Run all tests",
+      "detail": "Compile and run each Fortran test. Stop at the first failure.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "test"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Emission: Convergence and plot",
+      "detail": "Solve eight grids, save the CSV and open the field and current plots.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "convergence"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Replot convergence",
+      "detail": "Use the last local CSV without solving again.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "plot"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Preview reference curves",
+      "detail": "Plot the published repository CSV without running Fortran.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "reference"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Laplace vs cosine",
+      "detail": "Compare cap currents on four meshes.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "cap"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Tip field with staircase boundary",
+      "detail": "Run mesh and domain sensitivity checks.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "staircase"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Tip field with intersections",
+      "detail": "Run mesh and domain sensitivity checks.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "intersections"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Material sweep and Madanat comparison",
+      "detail": "Run the W, Mo and Pt sweep and open the comparison plot.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "sweep"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Planar emission",
+      "detail": "Build the CLI and open the barrier and emission plots.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "planar"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Parallel plates",
+      "detail": "Print the analytic fields for three gaps.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "plates"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Emission: Set up plotting environment",
+      "detail": "Create .venv if missing and install requirements.txt.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "setup"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

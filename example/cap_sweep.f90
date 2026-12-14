@@ -5,20 +5,13 @@
 !> and integrated cap current (A). See experiments/cap-sweep.md.
 program cap_sweep
     use iso_fortran_env, only: real64
-    use geometry, only: rounded_tip, valid_tip, surface_point
+    use geometry, only: valid_tip, surface_point
     use emission, only: log_current_density
+    use materials, only: metals
+    use experiment_parameters, only: tip => cap_tip, intervals, start_gv_m, increment_gv_m, field_steps
     implicit none
 
-    integer, parameter :: intervals = 8192
     real(real64), parameter :: pi = acos(-1.0_real64)
-
-    character(2), parameter :: metals(*) = ['W ', 'Mo', 'Pt']
-
-    ! Representative work functions in eV, in the same order as metals: W, Mo, Pt.
-    ! All three values are listed in Table III of Michaelson (1977), https://doi.org/10.1063/1.323539.
-    real(real64), parameter :: work_functions_ev(*) = [4.55_real64, 4.60_real64, 5.65_real64]
-
-    type(rounded_tip), parameter :: tip = rounded_tip(10.0e-6_real64, 100.0e-9_real64, pi / 12.0_real64)
     real(real64) :: field, phi_ev, ds, s, r, z, normal_r, normal_z, current
     integer :: metal_index, field_index, ring
 
@@ -27,9 +20,9 @@ program cap_sweep
 
     print '(a)', 'metal,work_function_ev,apex_field_v_m,current_a'
     do metal_index = 1, size(metals)
-        phi_ev = work_functions_ev(metal_index)
-        do field_index = 0, 40
-            field = (3.0_real64 + 0.05_real64 * field_index) * 1.0e9_real64
+        phi_ev = metals(metal_index)%work_function_ev
+        do field_index = 0, field_steps
+            field = (start_gv_m + increment_gv_m * field_index) * 1.0e9_real64
             current = 0.0_real64
             ! Apply midpoint quadrature over the spherical cap, using one sample per ring.
             do ring = 1, intervals
@@ -39,7 +32,7 @@ program cap_sweep
                 ! Recover J from ln(J) and multiply by the ring area 2*pi*r*ds.
                 current = current + exp(log_current_density(field * normal_z, phi_ev)) * (2.0_real64 * pi * r * ds)
             end do
-            print '(a,3(",",es24.16e3))', trim(metals(metal_index)), phi_ev, field, current
+            print '(a,3(",",es24.16e3))', trim(metals(metal_index)%symbol), phi_ev, field, current
         end do
     end do
 end program cap_sweep

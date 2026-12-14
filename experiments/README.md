@@ -2,6 +2,10 @@
 
 Run the commands from the repository root. The Fortran examples and checks use GNU Fortran.
 
+Edit `src/materials.f90` for metal symbols and work functions. Set the two tip geometries, field sweep, anode voltage and mesh parameters in `src/experiment_parameters.f90`, then recompile. The anode coordinate is measured from the cathode plane. Leave at least two mesh steps above the apex.
+
+Run the independent voltage scaling check with `fpm test test_tip_grid`.
+
 ## Parallel-plate reference
 
 Evaluate the analytic field $U/d$ for three gaps at fixed voltage. This is the reference for the numerical parallel-plate test below.
@@ -52,7 +56,8 @@ With the Python environment above:
 ```bash
 mkdir -p build
 gfortran -std=f2008 -Wall -Wextra -J build \
-    src/geometry.f90 src/emission.f90 example/cap_sweep.f90 -o build/cap_sweep
+    src/geometry.f90 src/emission.f90 src/materials.f90 src/experiment_parameters.f90 \
+    example/cap_sweep.f90 -o build/cap_sweep
 ./build/cap_sweep > build/cap-sweep.csv
 .venv/bin/python viz/analyze_experiments.py build/cap-sweep.csv
 ```
@@ -67,7 +72,8 @@ The sweep CSV records 41 apex fields per metal. The analyzer writes `build/exper
 ```bash
 mkdir -p build/laplace
 gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/geometry.f90 src/laplace.f90 example/tip_laplace.f90 -o build/laplace/tip_laplace
+    src/geometry.f90 src/laplace.f90 src/tip_grid.f90 src/experiment_parameters.f90 \
+    example/tip_laplace.f90 -o build/laplace/tip_laplace
 ./build/laplace/tip_laplace staircase > build/laplace/staircase.csv
 ./build/laplace/tip_laplace intersections > build/laplace/intersections.csv
 ```

@@ -66,7 +66,8 @@ gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
     src/laplace.f90 test/test_laplace.f90 -o build/laplace/test_laplace &&
 ./build/laplace/test_laplace &&
 gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/geometry.f90 src/laplace.f90 example/tip_laplace.f90 -o build/laplace/tip_laplace &&
+    src/geometry.f90 src/laplace.f90 src/tip_grid.f90 src/experiment_parameters.f90 \
+    example/tip_laplace.f90 -o build/laplace/tip_laplace &&
 ./build/laplace/tip_laplace
 ```
 

@@ -64,7 +64,7 @@ physical model error.
 **Question.** How much does image-charge attraction change the predicted current
 and the extent of the emitting region when the vacuum field is held fixed?
 Start with the zero-temperature, locally planar model described in the
-[theory notes](docs/theory.md) and [Murphy and Good (1956)](https://doi.org/10.1103/PhysRev.102.1464).
+[barrier and current derivation](docs/theory/murphy-good.md) and [Murphy and Good (1956)](https://doi.org/10.1103/PhysRev.102.1464).
 
 1. [ ] **Separate the emission law from the field strategy.** Inject a log-density function into the [ring integrator](src/cap_current.f90). Keep elementary FN as the default. Preserve all ten existing tests and reproduce the FN reference rows.
 2. [ ] **Check the barrier in the planar case.** Implement the Schottky–Nordheim barrier, its two turning points and the scaled field. Document units, validity range and handling of zero field and barrier suppression. Plot both barriers at identical field and work function.

@@ -57,5 +57,6 @@ On a curved surface, the field varies along the profile. The local barrier model
 - [Biswas, The anode proximity effect for generic smooth field emitters](https://arxiv.org/abs/1811.10259)
 
 ## Related topics
+- [From image charge to cold Murphy–Good emission](theory/murphy-good.md) — derive both correction factors and reproduce the tungsten apex calculation.
 
 - [Spindt Field Emitter Arrays](theory/spindt.md) — gated field emission, dielectric polarization, surface charging and mutual electrostatic screening.

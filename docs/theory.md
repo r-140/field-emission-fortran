@@ -55,3 +55,7 @@ On a curved surface, the field varies along the profile. The local barrier model
 
 - [Biswas et al., The cosine law of field enhancement factor variation: generic emitter shapes](https://arxiv.org/abs/1810.11830)
 - [Biswas, The anode proximity effect for generic smooth field emitters](https://arxiv.org/abs/1811.10259)
+
+## Related topics
+
+- [Spindt Field Emitter Arrays](theory/spindt.md) — gated field emission, dielectric polarization, surface charging and mutual electrostatic screening.

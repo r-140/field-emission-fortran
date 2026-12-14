@@ -1,10 +1,35 @@
 module normal_field
     use iso_fortran_env, only: real64
     use cap_current, only: field_model
+    use ieee_arithmetic, only: ieee_is_finite
     implicit none
     private
     public :: grounded_field, laplace_field
+    public :: normal_derivative, forward_derivative, curvature_corrected
+    type, abstract :: normal_derivative
+    contains
+        procedure(estimate), deferred :: evaluate
+    end type
+    abstract interface
+        function estimate(self,v,h,r,z,nr,nz) result(field)
+            import :: normal_derivative, real64
+            class(normal_derivative), intent(in) :: self
+            real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
+            real(real64) :: field
+        end function
+    end interface
+    type, extends(normal_derivative) :: forward_derivative
+        integer :: stride = 3
+    contains
+        procedure :: evaluate => forward
+    end type
+    type, extends(normal_derivative) :: curvature_corrected
+        real(real64) :: radius_m = 0  !! Radius of the grounded spherical cap in meters.
+    contains
+        procedure :: evaluate => corrected
+    end type
     type, extends(field_model) :: laplace_field
+        class(normal_derivative), allocatable :: derivative
         real(real64), allocatable :: potential(:,:) !! Grounded solution in volts, indexed from zero.
         real(real64) :: step_m                     !! Square mesh spacing in meters.
     contains
@@ -15,7 +40,11 @@ contains
         class(laplace_field), intent(inout) :: self
         real(real64), intent(in) :: r,z,nr,nz
         real(real64) :: f
-        f = grounded_field(self%potential,self%step_m,r,z,nr,nz)
+        if (allocated(self%derivative)) then
+            f = self%derivative%evaluate(self%potential,self%step_m,r,z,nr,nz)
+        else
+            f = grounded_field(self%potential,self%step_m,r,z,nr,nz)
+        end if
     end function
 
     ! Cubic Lagrange weights on nodes -1, 0, 1, 2 relative to floor(x).
@@ -29,12 +58,45 @@ contains
     ! Requires a vacuum stencil and a unit outward normal on a square mesh.
     function grounded_field(v, h, r, z, nr, nz) result(field)
         real(real64), intent(in) :: v(0:,0:), h, r, z, nr, nz
-        real(real64) :: field, x, y, p(3), row(4)
-        integer :: k, i, j, m
-        ! Start three cells away so the interpolation stencil clears the convex metal.
+        real(real64) :: field
+        type(forward_derivative) :: baseline
+        field = baseline%evaluate(v,h,r,z,nr,nz)
+    end function
+
+    function forward(self,v,h,r,z,nr,nz) result(field)
+        class(forward_derivative), intent(in) :: self
+        real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
+        real(real64) :: field, p(3)
+        integer :: k
+        if (self%stride < 3) error stop 'Insufficient stencil clearance'
+        p = samples(v,h,r,z,nr,nz,[(k*self%stride,k=1,3)])
+        ! Third-order forward difference with V(0)=0.
+        field = (18*p(1) - 9*p(2) + 2*p(3)) / (6*self%stride*h)
+    end function
+
+    function corrected(self,v,h,r,z,nr,nz) result(field)
+        class(curvature_corrected), intent(in) :: self
+        real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
+        integer, parameter :: steps(3) = [3,4,6]
+        real(real64) :: field, p(3), d(3), g(3)
+        if (.not. ieee_is_finite(self%radius_m) .or. self%radius_m <= 0) error stop 'Invalid cap radius'
+        p = samples(v,h,r,z,nr,nz,steps)
+        d = steps*h
+        ! On a grounded sphere V''(0) = -2 V'(0)/R along the outward normal.
+        ! Multiplying V(d)/d by (1+d/R) cancels its linear term.
+        g = (1 + d/self%radius_m)*p/d
+        ! Extrapolate G to zero with weights for distances 3h, 4h and 6h.
+        field = 8*g(1) - 9*g(2) + 2*g(3)
+    end function
+
+    function samples(v,h,r,z,nr,nz,steps) result(p)
+        real(real64), intent(in) :: v(0:,0:), h,r,z,nr,nz
+        integer, intent(in) :: steps(3)
+        real(real64) :: x,y,p(3),row(4)
+        integer :: k,i,j,m
         do k = 1, 3
-            x = r/h + 3*k*nr
-            y = z/h + 3*k*nz
+            x = r/h + steps(k)*nr
+            y = z/h + steps(k)*nz
             i = floor(x)
             j = floor(y)
             if (i < 0 .or. i+2 > ubound(v,1) .or. j < 1 .or. j+2 > ubound(v,2)) &
@@ -45,7 +107,5 @@ contains
             end do
             p(k) = dot_product(weights(x-i), row)
         end do
-        ! Forward derivative at zero with V(0)=0 and sample spacing 3h.
-        field = (18*p(1) - 9*p(2) + 2*p(3)) / (18*h)
-    end function grounded_field
+    end function
 end module normal_field

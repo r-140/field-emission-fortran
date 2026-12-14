@@ -2,7 +2,7 @@ module tip_grid
     use iso_fortran_env, only: real64
     use ieee_arithmetic, only: ieee_is_finite
     use geometry, only: rounded_tip, valid_tip, surface_point
-    use laplace, only: solve_axisymmetric_laplace
+    use laplace, only: solve_axisymmetric_laplace, gauss_seidel
     implicit none
     private
     public :: run_grid
@@ -10,7 +10,8 @@ contains
     !> Grounded rounded cone below a positive planar anode. cells counts steps
     !> per apex radius, nr counts radial steps. Both heights must align with
     !> the mesh. Use field (V/m) and beta only when converged is true.
-    subroutine run_grid(tip, voltage, anode_z_m, cells, nr, use_cuts, tolerance_v, max_sweeps, field, beta, converged, mesh)
+    subroutine run_grid(tip, voltage, anode_z_m, cells, nr, use_cuts, tolerance_v, max_sweeps, field, beta, converged, &
+                        mesh, method, sweeps)
         type(rounded_tip), intent(in) :: tip
         real(real64), intent(in) :: voltage, anode_z_m, tolerance_v
         integer, intent(in) :: cells, nr, max_sweeps
@@ -19,6 +20,8 @@ contains
         logical, intent(out) :: converged
         ! Optional potential in volts, indexed from zero in r and z.
         real(real64), allocatable, optional, intent(out) :: mesh(:,:)
+        class(gauss_seidel), optional, intent(in) :: method
+        integer, optional, intent(out) :: sweeps
         real(real64) :: radius
         real(real64), allocatable :: potential(:,:)
         real(real64), allocatable :: cuts(:,:,:)
@@ -29,6 +32,7 @@ contains
         integer :: i, j, apex, nz
 
         converged = .false.
+        if (present(sweeps)) sweeps = 0
         if (.not. valid_tip(tip) .or. cells < 1 .or. nr < 2) return
         if (.not. all(ieee_is_finite([voltage, anode_z_m]))) return
         if (voltage <= 0 .or. anode_z_m <= tip%height_m) return
@@ -88,9 +92,10 @@ contains
                     cuts(2,i,j) = max(epsilon(step), min(1.0_real64, (j * step - surface_height) / step))
                 end do
             end do
-            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, cuts)
+            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, cuts, method, sweeps)
         else
-            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed)
+            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, &
+                                            method=method, sweeps=sweeps)
         end if
         if (.not. converged) return
 

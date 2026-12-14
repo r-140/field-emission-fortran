@@ -1,5 +1,27 @@
 # Tungsten cap current from the vacuum potential
 
+## Question
+
+The [material sweep](../cap-sweep.md) prescribed $F(\theta)=F_{\rm apex}\cos\theta$ over the whole spherical cap. If two profiles agree exactly at the pole, how much does the field away from the pole change the emitted current?
+
+Here both profiles refer to the **same 400 nm tungsten tip**. We hold geometry, voltage, work function and quadrature fixed within each row. Comparing currents across the two separate experiments would also change tip height and field strength.
+
+## From potential to current
+
+1. [Solve once per mesh](../../example/cap_laplace.f90#L23-L29). The [grid builder](../../src/tip_grid.f90#L13) sets the grounded metal and the anode. The [solver](../../src/laplace.f90#L18) computes $\nabla^2 V=0$ in vacuum.
+2. [Reconstruct the normal field](../../src/normal_field.f90#L30). For the outward normal into vacuum, $\mathbf E=-\nabla V$ points toward the metal here. The extracting magnitude is $F_n=|\mathbf E\cdot\mathbf n|=\partial V/\partial n$.
+3. [Match the pole fields](../../example/cap_laplace.f90#L29-L36). The [cosine model](../../src/cap_current.f90#L38) uses $F_n(0)n_z$. Use `normal_at_apex_v_m` for this normalization. Using `apex_v_m` would mix a derivative error into the profile comparison.
+4. [Integrate both profiles](../../src/cap_current.f90#L57) with the same [elementary emission law](../../src/emission.f90#L16). At arc length $s$, a ring of radius $r(s)$ contributes area $2\pi r(s)\,ds$. The pole sets the normalization but has zero ring area.
+
+$$
+I_{\rm cap}=2\pi\int_0^{s_{\rm join}} J(F(s),\phi)\,r(s)\,ds,
+\qquad J(F,\phi)=\frac{A F^2}{\phi}\exp\left(-\frac{B\phi^{3/2}}{F}\right).
+$$
+
+The [measurement wrapper](../../src/cap_current.f90#L47) records the peak ring field. See the [derivative check](../../test/test_normal_field.f90) and [wrapper check](../../test/test_cap_current.f90).
+
+## Reproduce the comparison
+
 Run from the repository root with GNU Fortran and Bash.
 
 ```bash
@@ -50,7 +72,10 @@ The old prescribed-field sweep uses the cosine strategy directly.
 | 24 | 4.1667 | 1.16859 | 2.0251e-28 | 1.1011e-28 |
 | 32 | 3.125 | 1.17357 | 2.5862e-28 | 1.4182e-28 |
 
-Relative to 24 cells, the last refinement changes the normal at the pole
-by 0.43% and the integrated cap current by 27.7%. Only the field meets
-its mesh-change target. The current ratio of 1.82 at 32 cells is preliminary.
-Check finer meshes and derivative spacing before interpreting absolute currents.
+## Interpreting the reference run
+
+At 32 cells per radius, the numerical profile gives $2.58625\times10^{-28}$ A and the cosine profile gives $1.41822\times10^{-28}$ A. The numerical current is about **82% higher at matched pole field**. This compares two calculations. Neither value is an experimental measurement.
+
+From 24 to 32 cells the pole field rises by only 0.43%, yet the current rises by 27.7%. The exponential term explains the sensitivity. The local logarithmic derivative $d\ln J/d\ln F=2+B\phi^{3/2}/F$ is about 58 near the pole. This local estimate describes sensitivity, not a bound on the integrated current error.
+
+The [mesh targets](../../ROADMAP.md#2-tip-geometry) are 1% for field and 5% for current. **Current convergence remains open.** The [reference CSV](reference.csv) preserves both derivatives and the ring maximum for all four meshes.

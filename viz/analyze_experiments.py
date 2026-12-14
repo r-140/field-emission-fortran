@@ -19,7 +19,7 @@ def read_rows(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sweep", type=Path)
-    parser.add_argument("--slopes", type=Path, default=Path("experiments/madanat-slopes.csv"))
+    parser.add_argument("--slopes", type=Path, default=Path("experiments/tungsten-madanat/data/slopes.csv"))
     parser.add_argument("--output", type=Path, default=Path("build/experiments"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)

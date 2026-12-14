@@ -45,7 +45,7 @@ The plot is saved to `build/planar-emission.png`.
 ## Rounded-cap sweep and tungsten slope comparison
 
 - [Rounded-cap material sweep](cap-sweep.md) — compare integrated currents for W, Mo, and Pt at the same prescribed apex fields and geometry.
-- [Tungsten slope comparison from Madanat et al.](tungsten-madanat.md) — calibrate radius-only slope scaling on W1 and test it on W2. The same Python analyzer runs this comparison.
+- [Tungsten slope comparison from Madanat et al.](tungsten-madanat/README.md) — calibrate radius-only slope scaling on W1 and test it on W2. The same Python analyzer runs this comparison.
 
 With the Python environment above:
 

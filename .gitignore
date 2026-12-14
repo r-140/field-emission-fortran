@@ -1,5 +1,6 @@
 # Fortran and fpm build artifacts
 /build/
+/parallel_plates
 *.o
 *.mod
 *.smod

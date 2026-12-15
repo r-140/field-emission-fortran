@@ -94,7 +94,77 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Import the [tungsten nanogap](experiments/tungsten-nanogap.md) data and test how changing the anode gap affects the current.
 - [ ] Import the [gated molybdenum](experiments/molybdenum-gated.md) data and run the comparison once the geometry includes the extraction gate.
 
-## 5. Semiconductors and Nanotubes
+### Geometry, temperature and thermal stability
+
+- [ ] Sweep height h, base diameter D and apex radius r_a for W, Mo and Pt. Report h/D and h/r_a separately, together with field enhancement, total current and effective emission area.
+- [ ] Compare the finite-temperature Murphy–Good correction with numerical integration over electron energies. Recover the cold limit and map the field and temperature range where the current error stays below 5%.
+- [ ] Validate steady heat conduction against a cylinder with a fixed base temperature, insulated sides and a prescribed heat flux at the top.
+- [ ] Solve for the vector current density inside the tip. With the outward normal n and positive emitted current density J, impose j·n = −J. Check current conservation at the base before adding volumetric Joule heating ρ(T)|j|².
+- [ ] Add Nottingham heat flux at the surface. Compare apex temperatures with and without this term and locate any change in its sign.
+- [ ] Couple emission and heat transport under DC and pulsed bias. Track I(t) and peak temperature after a small thermal perturbation. Verify energy balance, mesh and time-step convergence before classifying a growing perturbation as thermal runaway.
+
+## 5. Spindt field emitter arrays
+
+### Separate gate and dielectric effects in one Mo cell
+
+- [ ] Compare three axisymmetric cross sections at fixed tip geometry, work function, anode gap and anode voltage.
+
+| Case | Geometry | Comparison |
+|---|---|---|
+| A | Tip and anode in vacuum | Reference field and current |
+| B | Add a gate with a circular aperture and vacuum beneath it | B versus A isolates the gate |
+| C | Add SiO₂ beneath the gate, leaving a vacuum cavity around the tip | C versus B isolates dielectric polarization before charging |
+
+- [ ] Sweep the same gate voltages in B and C. Plot field lines, surface current density and electron trajectories. Check continuity of potential and normal electric displacement at the uncharged interface in C.
+- [ ] Track emitted, gate, wall and anode currents separately. Compare the measured quantity in the [gated Mo experiment](experiments/molybdenum-gated.md) with its simulated counterpart. Record geometry and bias uncertainties.
+
+### Surface charging and vacuum flashover
+
+- [ ] Start C with zero surface charge. Update wall charge from electron impacts and leakage, then solve the field again. For n pointing into vacuum, enforce n·(D_vac − D_oxide) = σ. Check charge balance, time-step convergence and recovery of C with charging disabled. If no electrons hit the wall, test relaxation of an imposed charge.
+- [ ] Compare SiO₂, Si₃N₄, Al₂O₃, AlN and HfO₂. Vary permittivity first, then conductivity, trap properties and thermal conductivity. Document surface preparation, temperature, sources and parameter uncertainty.
+- [ ] Compare a conventional cone and a post-supported cone. Track tangential wall fields and fields at fixed physical distances from the cathode triple junction. Test sensitivity to edge rounding.
+- [ ] Add energy- and angle-dependent secondary electron yield. Compare decay and multiplication after identical seed pulses. Recover the no-secondary case at zero yield.
+- [ ] Introduce desorption, gas ionization and space charge in stages. Distinguish avalanche onset from a conducting discharge. Report risk indicators until flashover voltage and delay have been validated against comparable measurements.
+
+### Screening, thermal coupling and manufacturing variation
+
+- [ ] Use a 3D periodic square cell. Sweep pitch p at fixed tip and aperture dimensions. Compare gated and ungated screening against their isolated limits. Plot apex field, emitted current per tip and collected anode current per area versus p/h.
+- [ ] Compare isothermal tips, independently heated tips and a shared substrate. Measure the temperature response of neighboring tips when the central current changes.
+- [ ] Replace one 20 nm apex with an 18 nm apex. Then sample radii, heights and aperture sizes. Report peak temperature, largest single-tip current fraction and the distribution of collected current.
+- [ ] Compare the pitch maximizing collected current density with the optimum subject to thermal stability, wall charging and validated breakdown constraints. State the operating duration and justify each limit.
+
+## 6. Semiconductors and Nanotubes
 
 - [ ] Start with 6H-SiC. Describe band bending, doping, state occupancy, and electron supply to the surface. Add electrostatics within the material and validate the planar case before modeling a tip.
 - [ ] For carbon nanotubes, describe the geometry, electron supply, one-dimensional density of states, and the influence of chirality. Compare with the metal model under the same macroscopic conditions.
+
+## 7. Crystal defects and emission
+
+For each material, pair a defective tip with a clean control at the same macroscopic geometry, orientation, bias and base temperature. Compare local field and emission maps, I–V curves and current ratios. Vary surface relief, electronic structure and strain separately before combining them.
+
+### Metals — W, then Mo and Pt
+
+- [ ] Compare clean facets with edge and screw dislocations. Move the surface intersection from the apex to the flank in 3D.
+- [ ] Test a surface step at fixed work function, a local work-function map on a smooth surface and both together. Avoid counting the surface dipole twice. Check screening against atomistic potential profiles.
+- [ ] Sweep strain and thermal cycling. Track local work function, resistance, stress and temperature. Assess irreversible shape changes only with material and size dependent mechanical data.
+
+### Silicon defect benchmark
+
+- [ ] Compare Si(100), Si(110) and Si(111) with controlled surface termination. Sweep n- and p-type doping. Couple Poisson and carrier transport equations and compare band bending, carrier supply and emission before and after passivation.
+- [ ] Begin with an axial line charge of finite core radius. Vary sign and magnitude and recover the clean limit at zero charge with other defect effects disabled. Check sensitivity to core radius.
+- [ ] Reproduce the axial result in 3D, then move the line off axis. Determine when its current change falls below numerical uncertainty.
+- [ ] Compare edge and screw dislocation strain fields and band shifts from deformation potentials. Separate strain from core charge.
+- [ ] Add trapping, release and trap-assisted tunneling. Distinguish carrier transport to the surface from escape into vacuum. Compare temperature dependence and emitted electron energy spectra.
+
+### Material data and atomistic calculations
+
+- [ ] Test vacancies, interstitials, impurities, surface defects and oxide inclusions one at a time in both material families. Sweep depth and lateral position. Compare grain boundaries with single-crystal controls for both orientations.
+- [ ] Converge DFT slab and supercell sizes. Extract facet work functions, local vacuum-level shifts for metals and defect charge-transition levels for Si. Export parameters to Fortran with units, energy references, provenance and uncertainty.
+- [ ] Benchmark VQE on H₂ against exact diagonalization, then repeat for a small active space containing a localized defect state. Propagate energy-difference errors to the current. Retain DFT or measured inputs until the mapping is validated.
+
+## 8. Defects in Spindt arrays
+
+- [ ] Place a dislocation in the central tip of a group of Mo cells in case C. Compare clean, axial and offset configurations. Increase the group size until the nearest-neighbor response converges. Repeat for W, Pt and Si after validating each material model.
+- [ ] Switch wall charging and shared-substrate heating on separately and together. Track changes in neighboring fields, temperatures, current partition and wall charge. Verify charge balance including secondaries and leakage.
+- [ ] For independent straight dislocations, test the sampler against P(at least one intersection) = 1 − exp(−D_l A), using projected area A and intersection density D_l. Test a 20 nm radius over 10⁶–10¹⁰ cm⁻², then use measured densities and examine clustering.
+- [ ] Compare ideal arrays, geometry variation alone, defects alone and both together. Reuse random samples across thermal models. Check convergence of current and temperature distributions and instability rates. Report defect incidence separately from failure probability given a defect.

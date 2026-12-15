@@ -160,6 +160,64 @@ $$
 
 Setting both correction factors to one recovers the elementary equation. At zero field set the current to zero directly. For $f\geq1$ the present two-turning-point calculation does not apply.
 
+### 6.1. Where the two derivations diverge
+
+Here **FN** means the elementary equation for an exactly triangular barrier. The wider Fowler–Nordheim family also includes image-corrected equations. We keep the same metal, local field and zero-temperature population of incident electrons throughout. Only the potential energy in vacuum changes.
+
+Read down either column to follow one derivation, or across a row to isolate a correction. Write $G_0=G_{\mathrm{ET}}$, $\alpha_0=3G_0/(2\Phi)$ and $P=AF^2/\phi$. The energy width $d=1/\alpha$ measures how far below the Fermi level electrons can contribute appreciably.
+
+| Step | Elementary FN | Cold MG |
+|:---|:---|:---|
+| Energy in vacuum | $\Phi-eFx$ | $\Phi-eFx-C/x$ |
+| Forbidden interval | $0$ to $x_0$ | $x_1$ to $x_2$ |
+| Width | $x_0$ | $x_0\sqrt{1-f}$ |
+| WKB exponent | $G_0$ | $vG_0$ |
+| Transmission at $E_F$ | $e^{-G_0}$ | $e^{-vG_0}$ |
+| Energy derivative | $\alpha_0$ | $t\alpha_0$ |
+| Energy width | $1/\alpha_0$ | $1/(t\alpha_0)$ |
+| Current density | $P e^{-G_0}$ | $(P/t^2)e^{-vG_0}$ |
+
+**Why the exponential changes.** In the triangle the inner boundary is the metal surface. Image attraction moves the inner turning point into vacuum and brings the outer one closer. It also lowers the barrier throughout the remaining interval. At the tungsten pole in section 8 the width shrinks by only 4.2%, yet the action falls by 11.8%. An electron at the Fermi level gains a factor of $\exp(56.25204-49.60276)\simeq772$ in transmission.
+
+**Why changing the exponent alone is insufficient.** For the triangle, differentiating $H^{3/2}$ gives the entire energy dependence. For the rounded barrier the shape changes with $H$ even at fixed field. Compare the linear terms for an electron with normal energy deficit $\epsilon$:
+
+$$
+G_{\mathrm{ET}}(\Phi+\epsilon)\simeq G_0+\alpha_0\epsilon,
+$$
+
+$$
+G_{\mathrm{SN}}(\Phi+\epsilon)\simeq vG_0+
+\left(v-\frac43 f v'(f)\right)\alpha_0\epsilon.
+$$
+
+Freezing $v$ at its Fermi-level value would predict $d_{\mathrm{MG}}/d_{\mathrm{FN}}=1/v>1$. Including the derivative gives $1/t\simeq0.981$ here. Even the **direction** of the width change would be wrong. The same supply integral in section 5 weights this width quadratically.
+
+| Calculation at the pole | Density (A/m²) | Relative to FN |
+|:---|---:|---:|
+| Elementary FN | 1.749 × 10⁻¹³ | 1 |
+| Change only the Fermi-level transmission | 1.350 × 10⁻¹⁰ | 772.22 |
+| Include the energy width as well | 1.299 × 10⁻¹⁰ | 743.14 |
+
+The middle row isolates one effect for comparison. It is an intermediate calculation.
+
+### 6.2. Can a straight FN plot distinguish the models?
+
+Take $X=1/F$ and $Y=\ln[(J/F^2)/(A/\phi)]$ at fixed work function. The normalization makes the logarithm dimensionless and shifts only the vertical origin. With $K=B\phi^{3/2}$ the two predictions are
+
+$$
+Y_{\mathrm{FN}}=-KX,\qquad
+Y_{\mathrm{MG}}=-KXv(f)-2\ln t(f).
+$$
+
+The elementary model predicts a straight line of slope $-K$. Since $f$ is proportional to $1/X$, the local MG slope is
+
+$$
+\frac{dY_{\mathrm{MG}}}{dX}
+=-K[v(f)-fv'(f)]+\frac{2f}{X}\frac{t'(f)}{t(f)}.
+$$
+
+For the exponential term alone, the slope relative to FN is $v-fv'=(v+3t)/4\simeq0.985$ at the pole. The last term above accounts for the field dependence of the prefactor. The **vertical separation** of the full curves at that same field is $\ln(743.14)\simeq6.61$. A short field sweep can therefore look nearly linear while the elementary model severely underestimates the absolute density. If the local field is independently known, compare the vertical position as well as the slope.
+
 ## 7. Numerical evaluation without endpoint singularities
 
 Differentiating the action integral with respect to $H$ gives another way to compute $t$. The integrand of the original action vanishes at both moving endpoints, so the endpoint terms vanish:

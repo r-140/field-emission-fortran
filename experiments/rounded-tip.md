@@ -19,12 +19,8 @@ Solve $\nabla^2 V=0$ in vacuum. Enhancement is $\beta=F_{\rm apex}/(U/H)$, where
 3. Compare identical rows between modes. The staircase grounds grid nodes inside the metal. The [intersection stencil](../src/tip_grid.f90) also uses distances to the curved boundary. A small change on refinement alone cannot rule out a boundary bias.
 
 ```bash
-mkdir -p build/laplace
-gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/geometry.f90 src/laplace.f90 src/tip_grid.f90 src/experiment_parameters.f90 \
-    example/tip_laplace.f90 -o build/laplace/tip_laplace
-./build/laplace/tip_laplace staircase > build/laplace/staircase.csv
-./build/laplace/tip_laplace intersections > build/laplace/intersections.csv
+bash scripts/experiment.sh staircase
+bash scripts/experiment.sh intersections
 ```
 
 ## Implementation

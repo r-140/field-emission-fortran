@@ -1,2 +1,7 @@
 name = "field-emission-fortran"
 version = "0.1.0"
+
+[build]
+auto-executables = true
+auto-examples = true
+auto-tests = true

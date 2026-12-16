@@ -13,7 +13,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Does the derivative converge? | [Cap convergence](cap-convergence/README.md) | Current and observed order |
 | Where does emission originate? | [Full surface](surface-profile/README.md) | Cone fraction and s99 |
 
-Run the commands from the repository root. The Fortran examples and checks use GNU Fortran.
+Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.
 
 Edit [materials](../src/materials.f90) for metal symbols and work functions. Set the two tip geometries, field sweep, anode voltage and mesh parameters in [experiment parameters](../src/experiment_parameters.f90), then recompile. The anode coordinate is measured from the cathode plane. The axial derivative requires two mesh steps above the apex. The cap profile also needs room for a nine-step sampling ray and its interpolation stencil.
 
@@ -24,9 +24,7 @@ Run the independent voltage scaling check with `fpm test test_tip_grid`.
 [Experiment report](parallel-plates.md)
 
 ```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build src/parallel_plates.f90 example/parallel_plates.f90 -o build/parallel_plates
-./build/parallel_plates
+bash scripts/experiment.sh plates
 ```
 
 ## Planar emission and numerical checks
@@ -34,27 +32,14 @@ gfortran -std=f2008 -Wall -Wextra -J build src/parallel_plates.f90 example/paral
 [Experiment report](planar-emission.md)
 
 ```bash
-mkdir -p build/checks
-(
-for test in test_planar_emitter test_triangular_barrier test_tip_geometry test_laplace test_tip_grid test_normal_field test_cap_current; do
-    gfortran -std=f2008 -Wall -Wextra -fcheck=all -J build/checks \
-        src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
-        "test/${test}.f90" \
-        -o "build/checks/${test}" &&
-        "build/checks/${test}" || exit 1
-done
-)
+fpm test
 ```
 
 To plot the planar barrier, current density, and Fowler–Nordheim curve:
 
 ```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build \
-    src/emission.f90 app/main.f90 -o build/field-emission-fortran
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python viz/plot_planar.py ./build/field-emission-fortran
+bash scripts/experiment.sh setup
+bash scripts/experiment.sh planar
 ```
 
 The plot is saved to `build/planar-emission.png`.
@@ -67,12 +52,7 @@ The plot is saved to `build/planar-emission.png`.
 With the Python environment above:
 
 ```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build \
-    src/geometry.f90 src/emission.f90 src/materials.f90 src/experiment_parameters.f90 \
-    src/cap_current.f90 example/cap_sweep.f90 -o build/cap_sweep
-./build/cap_sweep > build/cap-sweep.csv
-.venv/bin/python viz/analyze_experiments.py build/cap-sweep.csv
+bash scripts/experiment.sh sweep
 ```
 
 The sweep CSV records 41 apex fields per metal. The analyzer writes `build/experiments/slope-comparison.csv` and `build/experiments/experiment-comparison.png`.
@@ -82,12 +62,8 @@ The sweep CSV records 41 apex fields per metal. The analyzer writes `build/exper
 [Experiment report](rounded-tip.md)
 
 ```bash
-mkdir -p build/laplace
-gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/geometry.f90 src/laplace.f90 src/tip_grid.f90 src/experiment_parameters.f90 \
-    example/tip_laplace.f90 -o build/laplace/tip_laplace
-./build/laplace/tip_laplace staircase > build/laplace/staircase.csv
-./build/laplace/tip_laplace intersections > build/laplace/intersections.csv
+bash scripts/experiment.sh staircase
+bash scripts/experiment.sh intersections
 ```
 
 ## Surface field and current

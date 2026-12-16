@@ -59,7 +59,7 @@ The [grid solver](../../src/tip_grid.f90) uses the intersection stencil with
 SOR. Each mesh supplies a single potential for the whole surface.
 
 Select **Emission: Surface profile** in VS Code or run the following from the
-repository root with GNU Fortran and the Python plotting dependencies installed.
+repository root with fpm, GNU Fortran and the Python plotting dependencies installed.
 
 ```bash
 bash scripts/experiment.sh surface

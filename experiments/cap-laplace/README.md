@@ -32,14 +32,10 @@ per coordinate and even reflection about the axis. The forward derivative
 derivative is the magnitude of the inward electric field. The mesh must
 accommodate the sampling ray and interpolation stencil in vacuum.
 
-Run from the repository root with GNU Fortran and Bash.
+Run from the repository root with fpm, GNU Fortran and Bash.
 
 ```bash
-mkdir -p build
-gfortran -O3 -std=f2008 -Wall -Wextra -fcheck=all -J build \
-    src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
-    example/cap_laplace.f90 -o build/cap_laplace
-./build/cap_laplace | tee build/cap-laplace.csv
+bash scripts/experiment.sh cap
 ```
 
 ## Implementation

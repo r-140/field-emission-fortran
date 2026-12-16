@@ -8,7 +8,7 @@ The Fortran solver will construct the tip profile and solve Laplace's equation i
 
 Open the [VS Code task guide](docs/vscode.md) for builds, tests and plot previews.
 
-See the [experiment index](experiments/README.md) for the goal and GNU Fortran commands for each runnable case.
+See the [experiment index](experiments/README.md) for the goal and run commands for each runnable case.
 Compare [normal derivatives and cap current convergence](experiments/cap-convergence/README.md) on the same Laplace solution.
 
 ## Project Documents
@@ -24,36 +24,24 @@ Compare [normal derivatives and cap current convergence](experiments/cap-converg
 
 The Fortran 2008 CLI evaluates the elementary Fowler–Nordheim equation at a specified extracting field in V/m and work function in eV. It prints one CSV row with the base-10 logarithm of the current density in A/m². For zero field, the logarithm is negative infinity.
 
-With GNU Fortran and fpm installed, run:
+Install GNU Fortran and fpm (tested with 0.14.0). On Ubuntu, run `sudo apt install gfortran pipx`, `pipx install fpm` and `pipx ensurepath`, then open a new terminal.
+
+fpm discovers the library, CLI, examples and tests. Run these commands from the repository root:
 
 ```bash
-fpm run --flag "-std=f2008" -- 3.0e9 4.5
-```
-
-With GNU Fortran alone:
-
-```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 app/main.f90 -o build/field-emission-fortran
-./build/field-emission-fortran 3.0e9 4.5
+fpm build --profile release
+fpm run --profile release -- 3.0e9 4.5
 ```
 
 For these inputs, the expected logarithm is approximately `3.04923`. See the [roadmap](ROADMAP.md) for the next steps toward modeling a rounded tip.
 
 ### Plot the Planar Model
 
-From the repository root, build `build/field-emission-fortran` using the GNU Fortran command above. Create the Python environment once:
+From the repository root, set up Python once and run the experiment.
 
 ```bash
-python3 -m venv .venv
-```
-
-Activate it in each new terminal, install the plotting dependencies, and run the script:
-
-```bash
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python viz/plot_planar.py ./build/field-emission-fortran
+bash scripts/experiment.sh setup
+bash scripts/experiment.sh planar
 ```
 
 The script saves the three plots to `build/planar-emission.png`. On Ubuntu, if creating the environment fails because `ensurepip` is unavailable, install `python3-venv` and retry.
@@ -65,16 +53,8 @@ The test sweeps 1–5 GV/m at a fixed work function of 4.5 eV. It checks that cu
 With fpm:
 
 ```bash
-fpm test --flag "-std=f2008"
+fpm test
+fpm test test_planar_emitter
 ```
 
 The [plate suite](test/test_parallel_plates.f90) uses [test-drive v0.5.0](https://github.com/fortran-lang/test-drive/tree/fd66b4bca683c5fa5d92536075734f0792824d37). Its source and MIT license are in test/support for offline builds. Run `fpm test test_parallel_plates` for signed gradients and scaling or `fpm test test_tip_grid` for 50, 100 and 200 nm apex clearances. The tip enhancement uses the full base-to-anode distance. The decreasing apex field is a regression check for this geometry.
-
-
-With GNU Fortran alone:
-
-```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build src/emission.f90 test/test_planar_emitter.f90 -o build/test_planar_emitter
-./build/test_planar_emitter
-```

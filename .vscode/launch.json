@@ -180,6 +180,7 @@
         "test_cap_current",
         "test_laplace",
         "test_normal_field",
+        "test_parallel_plates",
         "test_planar_emitter",
         "test_relaxation",
         "test_spheres",

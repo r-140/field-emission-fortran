@@ -17,9 +17,7 @@ With no space charge, $V(z)=Uz/d$ between ideal plates at 0 and $U$. The field m
 Hold the bias at 1000 V. Run from the repository root for three gaps.
 
 ```bash
-mkdir -p build
-gfortran -std=f2008 -Wall -Wextra -J build src/parallel_plates.f90 example/parallel_plates.f90 -o build/parallel_plates
-./build/parallel_plates
+bash scripts/experiment.sh plates
 ```
 
 ## Implementation

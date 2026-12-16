@@ -61,14 +61,7 @@ The example uses a 400 nm high cone with a 100 nm apex radius and a 15° half-an
 Run from the repository root:
 
 ```bash
-mkdir -p build/laplace &&
-gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/laplace.f90 test/test_laplace.f90 -o build/laplace/test_laplace &&
-./build/laplace/test_laplace &&
-gfortran -O2 -std=f2008 -Wall -Wextra -fcheck=all -J build/laplace \
-    src/geometry.f90 src/laplace.f90 src/tip_grid.f90 src/experiment_parameters.f90 \
-    example/tip_laplace.f90 -o build/laplace/tip_laplace &&
-./build/laplace/tip_laplace
+fpm test test_laplace && bash scripts/experiment.sh staircase
 ```
 
 The CSV reports the mesh resolution, outer radius, apex field, and apex enhancement. The first four cases use 8, 16, 24, and 32 cells per apex radius at a fixed outer radius of 800 nm. To isolate the outer-boundary effect, compare the three cases at 16 cells per apex radius and outer radii of 800, 1200, and 1600 nm. Compare each field change relative to the finer mesh or larger domain in the pair. This experiment assesses apex field sensitivity. Surface field and current convergence require separate checks.

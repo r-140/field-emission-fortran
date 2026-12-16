@@ -1,8 +1,7 @@
 # VS Code tasks on Linux
 
 Open the repository root as the workspace. The [tasks](../.vscode/tasks.json)
-run [Bash commands](../scripts/experiment.sh) with GNU Fortran and Python 3.
-No VS Code extensions or fpm installation are required.
+use fpm and GNU Fortran. Plotting also requires Python 3. Restart VS Code after adding fpm to PATH.
 
 - **Ctrl+Shift+B** builds the CLI and examples with the default VS Code shortcuts.
 - **Ctrl+Shift+P** → **Tasks: Run Test Task** runs all Fortran tests.
@@ -15,13 +14,11 @@ Plots prefer .venv/bin/python and otherwise use python3. No activation is needed
 
 ## Choosing a task
 
-Each task label starts with **Emission:**. To run it in a terminal use
+Each task label starts with **Emission:**. Build with `fpm build --profile release` and test with `fpm test`. For experiments use
 `bash scripts/experiment.sh ACTION` with the action from the table.
 
 | Task | Action | Result under build/ |
 | --- | --- | --- |
-| Build all | build | bin/ with the CLI and all examples |
-| Run all tests | test | Pass count in the terminal |
 | Preview reference curves | reference | reference.png from the checked-in convergence CSV |
 | Convergence and plot | convergence | cap-convergence.csv and convergence.png |
 | Replot convergence | plot | convergence.png from the most recent local CSV |
@@ -54,11 +51,8 @@ Fortran editing support. If the editor does not let you set breakpoints in
 .f90 files, enable **Debug: Allow Breakpoints Everywhere** in VS Code settings.
 
 Open **Run and Debug** and select a [launch configuration](../.vscode/launch.json).
-F5 first runs **Emission: Build debug targets**. It compiles the CLI, examples
-and tests with symbols, runtime checks, backtraces and optimization disabled
-in build/debug. To build manually use `bash scripts/experiment.sh debug`.
-Ctrl+Shift+B still builds optimized programs in build/bin. F5 runs a Fortran
-program directly, so experiment CSV goes to the terminal without plotting.
+F5 runs **Emission: Build debug targets** via `bash scripts/vscode.sh`.
+The task runs `fpm build --tests --profile debug --build-dir build/ide` and links executables into build/debug. GDB runs the selected program directly, so experiment CSV goes to the terminal without plotting.
 Set a breakpoint before launching. The program runs to completion otherwise.
 
 ### First session: verify that voltage doubles the field
@@ -99,9 +93,7 @@ stops debugging. These are the default shortcuts. Keymap extensions may override
 
 ## Modern Fortran diagnostics
 
-Run `bash scripts/experiment.sh modules` from the repository root after checkout
-or a compiler change. This refreshes the module interfaces without linking or
-replacing any executable. Build, debug and test tasks also refresh them.
+Run **Emission: Build debug targets** after checkout and after changing module interfaces. This updates build/modules for the linter. The regular release build and test tasks use separate fpm configurations.
 After changing workspace settings, reopen the affected source file.
 
 The workspace reads interfaces from build/modules and directs lint output

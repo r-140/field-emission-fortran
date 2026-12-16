@@ -38,15 +38,10 @@ $$
 
 ## Experimental design
 
-Use Bash, GNU Fortran and a Python environment with the repository requirements.
+Use Bash, fpm, GNU Fortran and a Python environment with the repository requirements.
 
 ```bash
-mkdir -p build
-gfortran -O3 -std=f2008 -Wall -Wextra -fcheck=all -J build \
-    src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
-    example/cap_convergence.f90 -o build/cap_convergence &&
-    ./build/cap_convergence > build/cap-convergence.csv &&
-    python3 viz/plot_convergence.py build/cap-convergence.csv
+bash scripts/experiment.sh convergence
 ```
 
 ### Independent tests
@@ -67,11 +62,7 @@ The stopping threshold is a maximum applied update of 1e-10 V per sweep.
 This is not a bound on the solution error. To run both tests:
 
 ```bash
-for name in test_spheres test_relaxation; do
-    gfortran -O3 -std=f2008 -Wall -Wextra -fcheck=all -J build \
-        src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
-        test/"$name".f90 -o build/"$name" && build/"$name" || break
-done
+fpm test test_spheres test_relaxation
 ```
 
 ## Implementation

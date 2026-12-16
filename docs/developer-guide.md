@@ -31,7 +31,7 @@ The `pure elemental` declaration lets callers evaluate one pair of scalar inputs
 Build the program using the commands in the [README](../README.md), then run
 
 ```bash
-./build/field-emission-fortran 3.0e9 4.5
+fpm run -- 3.0e9 4.5
 ```
 
 With $F=3.0\times10^9$ V/m and $\phi=4.5$ eV, the core calculation gives $\ln J\approx7.02112$. The CLI prints $\log_{10}J\approx3.04923$ in the third column. This corresponds to $J\approx1.12\times10^3$ A/m².

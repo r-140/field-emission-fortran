@@ -18,7 +18,7 @@ if [[ -x .venv/bin/python ]]; then python=.venv/bin/python; fi
 compile_modules() {
     local source
     objects=()
-    for source in geometry laplace tip_grid experiment_parameters materials emission cap_current normal_field; do
+    for source in parallel_plates geometry laplace tip_grid experiment_parameters materials emission cap_current normal_field; do
         "$compiler" "${flags[@]}" -c "src/$source.f90" -o "$work/$source.o"
         objects+=("$work/$source.o")
     done
@@ -79,6 +79,11 @@ case "$action" in
 esac
 
 compile_modules
+if [[ $action == test || $action == debug ]]; then
+    "$compiler" "${flags[@]}" -c test/support/testdrive.F90 -o "$work/testdrive.o"
+    objects+=("$work/testdrive.o")
+    cp "$work/testdrive.mod" build/modules/
+fi
 case "$action" in
     modules)
         echo "Updated Fortran interfaces in $PWD/build/modules" ;;

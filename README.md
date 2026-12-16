@@ -68,6 +68,9 @@ With fpm:
 fpm test --flag "-std=f2008"
 ```
 
+The [plate suite](test/test_parallel_plates.f90) uses [test-drive v0.5.0](https://github.com/fortran-lang/test-drive/tree/fd66b4bca683c5fa5d92536075734f0792824d37). Its source and MIT license are in test/support for offline builds. Run `fpm test test_parallel_plates` for signed gradients and scaling or `fpm test test_tip_grid` for 50, 100 and 200 nm apex clearances. The tip enhancement uses the full base-to-anode distance. The decreasing apex field is a regression check for this geometry.
+
+
 With GNU Fortran alone:
 
 ```bash

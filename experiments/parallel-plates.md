@@ -18,13 +18,13 @@ Hold the bias at 1000 V. Run from the repository root for three gaps.
 
 ```bash
 mkdir -p build
-gfortran -std=f2008 -Wall -Wextra example/parallel_plates.f90 -o build/parallel_plates
+gfortran -std=f2008 -Wall -Wextra -J build src/parallel_plates.f90 example/parallel_plates.f90 -o build/parallel_plates
 ./build/parallel_plates
 ```
 
 ## Implementation
 
-The [analytic example](../example/parallel_plates.f90) converts millimeters to meters. The [numerical test](../test/test_laplace.f90) independently checks the linear solution of the [axisymmetric solver](../src/laplace.f90).
+The [example](../example/parallel_plates.f90) converts millimeters to meters and calls [electric_field](../src/parallel_plates.f90), covered by [parameterized tests](../test/test_parallel_plates.f90). The [numerical test](../test/test_laplace.f90) independently checks the linear solution of the [axisymmetric solver](../src/laplace.f90).
 
 ## Assumptions and trade-offs
 

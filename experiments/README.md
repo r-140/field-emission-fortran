@@ -25,7 +25,7 @@ Run the independent voltage scaling check with `fpm test test_tip_grid`.
 
 ```bash
 mkdir -p build
-gfortran -std=f2008 -Wall -Wextra example/parallel_plates.f90 -o build/parallel_plates
+gfortran -std=f2008 -Wall -Wextra -J build src/parallel_plates.f90 example/parallel_plates.f90 -o build/parallel_plates
 ./build/parallel_plates
 ```
 

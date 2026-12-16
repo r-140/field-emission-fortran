@@ -1,38 +1,17 @@
 # Where does the current originate?
 
+## Problem statement
+
 The [cap convergence study](../cap-convergence/README.md) included the cone in the
 electrostatic solution but counted electrons from the cap alone. Does the larger
 area of the cone compensate for its weaker field? Hold the geometry, voltage and
 emission law fixed and integrate the two surfaces independently.
 
-## Reproduce
+## Objective
 
-Select **Emission: Surface profile** in VS Code or run the following from the
-repository root with GNU Fortran and the Python plotting dependencies installed.
+Measure the cone fraction, effective area and arc length supplying 99% of total current.
 
-```bash
-bash scripts/experiment.sh surface
-```
-
-The [driver](../../example/surface_profile.f90) writes one CSV row per ring.
-The task saves these to `build/profile.csv`. The [Python analysis](../../viz/plot_surface.py)
-writes `build/surface-summary.csv` and plots the finest mesh in `build/surface.png`.
-To plot again, run `python3 viz/plot_surface.py build/profile.csv` using the
-environment with Matplotlib. For GDB choose **Fortran: Surface profile**.
-The raw executable prints all 49,152 rows to stdout.
-
-## Geometry and field
-
-Use the [100 V configuration](../../src/experiment_parameters.f90) with a 400 nm
-high grounded W tip of radius R = 100 nm and cone half-angle α = 15°.
-The anode is 600 nm above the cathode plane. The outer boundary is at 800 nm.
-The [grid solver](../../src/tip_grid.f90) uses the intersection stencil with
-SOR. Each mesh supplies a single potential for the whole surface.
-
-The [surface coordinates](../../src/geometry.f90#L49) use meridional arc length
-s from the pole. The junction occurs at $s_j=R(\pi/2-\alpha)=130.90$ nm.
-The tangent is continuous there. The curvature changes discontinuously.
-We sample on either side and never exactly on the junction or the base edge.
+## Theory
 
 On a smooth equipotential, with positive curvature for a convex sphere and
 distance d measured along the outward normal, Laplace's equation gives
@@ -44,16 +23,14 @@ $$
 
 On the sphere both curvatures equal $1/R$. On a straight cone the meridional
 curvature vanishes and the azimuthal curvature is $n_r/r=\cos\alpha/r$.
-The [cone strategy](../../src/normal_field.f90#L97) therefore uses
+The [cone strategy](../../src/normal_field.f90) therefore uses
 $R_{\rm eff}=1/H=2r/n_r$ in the existing extrapolator. Both strategies use
 $8G(3h)-9G(4h)+2G(6h)$. In the first axial cell the interpolation uses
 nodes 0 through 3 to stay above the cathode. Local errors can be larger near
 the junction and base because smooth-surface expansions do not hold at edges.
 
-## From density to current
-
-The [elementary Fowler–Nordheim law](../../src/emission.f90#L16) uses a uniform
-[work function](../../src/materials.f90) of 4.55 eV. The [band integrator](../../src/cap_current.f90#L76)
+The [elementary Fowler–Nordheim law](../../src/emission.f90) uses a uniform
+[work function](../../src/materials.f90) of 4.55 eV. The [band integrator](../../src/cap_current.f90)
 uses 8192 midpoint rings on each side of the junction.
 
 $$
@@ -73,6 +50,43 @@ along the curved surface. Accumulate the cone independently: subtracting the
 cap from the rounded total loses its contribution in double precision.
 Near the base the exponential can underflow to zero. The CSV retains ln(J).
 
+## Experimental design
+
+Use the [100 V configuration](../../src/experiment_parameters.f90) with a 400 nm
+high grounded W tip of radius R = 100 nm and cone half-angle α = 15°.
+The anode is 600 nm above the cathode plane. The outer boundary is at 800 nm.
+The [grid solver](../../src/tip_grid.f90) uses the intersection stencil with
+SOR. Each mesh supplies a single potential for the whole surface.
+
+Select **Emission: Surface profile** in VS Code or run the following from the
+repository root with GNU Fortran and the Python plotting dependencies installed.
+
+```bash
+bash scripts/experiment.sh surface
+```
+
+## Implementation
+
+The [surface coordinates](../../src/geometry.f90) use meridional arc length
+s from the pole. The junction occurs at $s_j=R(\pi/2-\alpha)=130.90$ nm.
+The tangent is continuous there. The curvature changes discontinuously.
+We sample on either side and never exactly on the junction or the base edge.
+
+The [driver](../../example/surface_profile.f90) writes one CSV row per ring.
+The task saves these to `build/profile.csv`. The [Python analysis](../../viz/plot_surface.py)
+writes `build/surface-summary.csv` and plots the finest mesh in `build/surface.png`.
+To plot again, run `python3 viz/plot_surface.py build/profile.csv` using the
+environment with Matplotlib. For GDB choose **Fortran: Surface profile**.
+The raw executable prints all 49,152 rows to stdout.
+
+The [surface test](../../test/test_surface.f90) checks the analytic frustum area
+under a uniform cone density, ring sums, the cap interface and a manufactured
+radial profile near the base. It does not validate the physical barrier model.
+
+## Assumptions and trade-offs
+
+The integration covers the protruding metal only. The cone remains part of the grounded boundary even if its direct emission is negligible. The calculation uses a uniform work function and the elementary barrier model.
+
 ## Results
 
 [Reference summary](reference.csv) for the fixed demonstration domain:
@@ -85,12 +99,8 @@ Near the base the exponential can underflow to zero. The CSV retains ln(J).
 
 From 48 to 72 cells the total changes by 0.91% and the cone alone by
 about 5.84%. The latter misses the 5% criterion. Treat its fraction of
-roughly 4e-21 as an order estimate. The cap-only current is adequate here.
-The cone must still be included in the electrostatic boundary. Other biases,
-shapes, local work functions and barrier laws require separate checks.
-The calculation excludes the planar cathode and describes model currents,
-not measured emission.
+roughly 4e-21 as an order estimate.
 
-The [surface test](../../test/test_surface.f90) checks the analytic frustum area
-under a uniform cone density, ring sums, the cap interface and a manufactured
-radial profile near the base. It does not validate the physical barrier model.
+## Conclusion
+
+At 72 cells per radius, 99% of the current comes from within 51.45 nm of the pole along the surface. Integrating just the cap is adequate for this configuration. Recheck the cone contribution after changing geometry, bias, work function or barrier model.

@@ -1,35 +1,16 @@
 # Does curvature improve convergence of the emitted current?
 
+## Problem statement
+
 The [original cap study](../cap-laplace/README.md) found a 27.7% current change
 from 24 to 32 cells per apex radius despite a pole field change below 1%.
 Can we reduce the error in the normal derivative without changing the potential?
 
-The [driver](../../example/cap_convergence.f90) solves once per mesh and passes
-the same potential to two [derivative strategies](../../src/normal_field.f90).
-The [integrator](../../src/cap_current.f90) uses the same 8192 rings and
-[W work function](../../src/materials.f90) of 4.55 eV in both cases.
-The [geometry and bias](../../src/experiment_parameters.f90) are unchanged:
-100 nm radius, 400 nm height, 15° half-angle, 600 nm anode coordinate,
-800 nm outer radius and 100 V. Only the spherical cap emits in this calculation.
+## Objective
 
-## Reproduce from the repository root
+Test both strategies against the 1% field and 5% current refinement targets and estimate the limiting cap current.
 
-Use Bash, GNU Fortran and a Python environment with the repository requirements.
-
-```bash
-mkdir -p build
-gfortran -O3 -std=f2008 -Wall -Wextra -fcheck=all -J build \
-    src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
-    example/cap_convergence.f90 -o build/cap_convergence &&
-    ./build/cap_convergence > build/cap-convergence.csv &&
-    python3 viz/plot_convergence.py build/cap-convergence.csv
-```
-
-The [analysis script](../../viz/plot_convergence.py) prints signed relative changes,
-observed orders and limiting values in SI units. It writes `build/convergence.png`.
-To skip the solve, pass [reference.csv](reference.csv) to the same script.
-
-## Surface derivative
+## Theory
 
 Let d be distance into the vacuum along a unit normal. For a smooth spherical
 equipotential of radius R, the tangential Laplacian vanishes at the surface.
@@ -47,13 +28,28 @@ $$
 F_n \approx 8G(3h)-9G(4h)+2G(6h).
 $$
 
-This comparison changes both the distances and the curvature term. It measures
-their combined effect. Both formulas have third-order truncation error on smooth
-exact data. The observed order also depends on the mesh solution and interpolation.
-Use the correction only on spherical portions of a grounded equipotential with
-vacuum outside. The radius is the local sphere radius, not the cone radius.
+For three increasing resolutions with common ratio q and monotone, contracting
+increments, assume $I(h)=I_0+C h^p$ to leading order. Then
 
-## Independent tests
+$$
+p=\frac{\ln[(I_2-I_1)/(I_3-I_2)]}{\ln q},\qquad
+I_0\approx I_3+\frac{I_3-I_2}{q^p-1}.
+$$
+
+## Experimental design
+
+Use Bash, GNU Fortran and a Python environment with the repository requirements.
+
+```bash
+mkdir -p build
+gfortran -O3 -std=f2008 -Wall -Wextra -fcheck=all -J build \
+    src/{geometry,laplace,tip_grid,experiment_parameters,materials,emission,cap_current,normal_field}.f90 \
+    example/cap_convergence.f90 -o build/cap_convergence &&
+    ./build/cap_convergence > build/cap-convergence.csv &&
+    python3 viz/plot_convergence.py build/cap-convergence.csv
+```
+
+### Independent tests
 
 The [concentric spheres test](../../test/test_spheres.f90) bypasses the solver.
 For a grounded sphere of radius R inside a shell at radius 2R and voltage U,
@@ -78,7 +74,31 @@ for name in test_spheres test_relaxation; do
 done
 ```
 
-## Results and Richardson estimate
+## Implementation
+
+The [driver](../../example/cap_convergence.f90) solves once per mesh and passes
+the same potential to two [derivative strategies](../../src/normal_field.f90).
+The [integrator](../../src/cap_current.f90) uses the same 8192 rings and
+[W work function](../../src/materials.f90) of 4.55 eV in both cases.
+The [geometry and bias](../../src/experiment_parameters.f90) are unchanged:
+100 nm radius, 400 nm height, 15° half-angle, 600 nm anode coordinate,
+800 nm outer radius and 100 V. Only the spherical cap emits in this calculation.
+
+The [analysis script](../../viz/plot_convergence.py) prints signed relative changes,
+observed orders and limiting values in SI units. It writes `build/convergence.png`.
+To skip the solve, pass [reference.csv](reference.csv) to the same script.
+
+## Assumptions and trade-offs
+
+This comparison changes both the distances and the curvature term. It measures
+their combined effect. Both formulas have third-order truncation error on smooth
+exact data. The observed order also depends on the mesh solution and interpolation.
+Use the correction only on spherical portions of a grounded equipotential with
+vacuum outside. The radius is the local sphere radius, not the cone radius.
+
+Richardson extrapolation assumes a dominant power of mesh spacing over each triplet.
+
+## Results
 
 Changes below use the coarser value as denominator.
 
@@ -92,19 +112,13 @@ The corrected strategy passes the 1% field and 5% current mesh-change targets
 even for the 1.5-fold refinement from 48 to 72. At 72 cells the corrected
 cap current is $3.29570\times10^{-28}$ A.
 
-For three increasing resolutions with common ratio q and monotone, contracting
-increments, assume $I(h)=I_0+C h^p$ to leading order. Then
-
-$$
-p=\frac{\ln[(I_2-I_1)/(I_3-I_2)]}{\ln q},\qquad
-I_0\approx I_3+\frac{I_3-I_2}{q^p-1}.
-$$
-
 | Cells | Corrected current order | Estimated limit (A) |
 | --- | ---: | ---: |
 | 24, 36, 54 | 2.1703 | 3.31787e-28 |
 | 36, 48, 64 | 2.2486 | 3.31567e-28 |
 | 32, 48, 72 | 2.2585 | 3.31546e-28 |
+
+## Conclusion
 
 The last estimate is about 0.6% above the finest calculation. This is a
 discretization estimate for this fixed domain and emission law. It does not

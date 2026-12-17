@@ -1,4 +1,48 @@
-# From Quantum Tunneling to Tip Emission
+# Physics of Electron Emission: Theory and Numerical Modeling
+
+Follow an electron from an occupied state in a metal to a measurable tip current. For a first pass read parts I and II. For a simulation start with [the reports](../experiments/README.md) and follow their theory links.
+
+[Notation and units](theory/appendices/notation.md) · [Detailed Murphy–Good derivation](theory/murphy-good.md) · [Spindt schematic and theory](theory/spindt.md) · [Roadmap](../ROADMAP.md)
+
+## Part I. Quantum mechanics for emission
+
+1. [Stationary states and flux](theory/foundations/stationary-states.md)
+2. [Transmission through a rectangular barrier](theory/foundations/quantum-tunneling.md)
+3. [From local decay to the WKB action](theory/foundations/wkb.md)
+4. [A linear field and the triangular barrier](theory/foundations/triangular-barrier.md)
+
+## Part II. Electron emission from metals
+
+5. [Which electrons reach the surface?](theory/metals/free-electron-gas.md)
+6. [The metal–vacuum energy reference](theory/metals/work-function.md)
+7. [Counting incident states](theory/metals/electron-supply.md)
+8. [The elementary Fowler–Nordheim equation](theory/metals/fowler-nordheim.md)
+9. [How a conductor reshapes the barrier](theory/metals/schottky-nordheim.md)
+10. [Why Murphy–Good changes both factors](theory/metals/murphy-good.md)
+11. [One energy integral across emission regimes](theory/metals/thermal-field-emission.md)
+
+## Part III. Electrostatics and emitter geometry
+
+12. [From electrode voltage to extracting field](theory/electrostatics/laplace-equation.md)
+13. [Field enhancement and shape](theory/electrostatics/rounded-tip.md)
+14. [Where the current originates](theory/electrostatics/surface-integration.md)
+
+## Part IV. Numerical methods
+
+15. [Quadrature for currents and actions](theory/numerical-methods/quadrature.md)
+16. [Solving the axisymmetric field](theory/numerical-methods/finite-differences.md)
+17. [Convergence and numerical range](theory/numerical-methods/convergence.md)
+
+## Part V. Field emitter arrays
+
+18. [From an isolated tip to a gated array](theory/arrays/spindt.md)
+
+## Future chapters
+
+- **VI. Semiconductors.** Band structure, effective mass, electron affinity, band bending, carrier supply, surface states, crystal faces and defects.
+- **VII. Nanoscale emitters.** Dimensionality, confinement, carbon nanotube chirality, nanowires and quantum transport.
+
+## Compact review and original reading list
 
 ## The Time-Independent Schrödinger Equation
 

@@ -1,5 +1,7 @@
 # Tungsten cap current from the vacuum potential
 
+Theory · [Field enhancement and shape](../../docs/theory/electrostatics/rounded-tip.md) · [Where the current originates](../../docs/theory/electrostatics/surface-integration.md)
+
 ## Problem statement
 
 The [material sweep](../cap-sweep.md) prescribed $F(\theta)=F_{\rm apex}\cos\theta$ over the whole spherical cap. If two profiles agree exactly at the pole, how much does the field away from the pole change the emitted current?

@@ -1,5 +1,7 @@
 # Planar emission and numerical checks
 
+Theory · [A linear field and the triangular barrier](../docs/theory/foundations/triangular-barrier.md) · [The elementary Fowler–Nordheim equation](../docs/theory/metals/fowler-nordheim.md)
+
 ## Problem statement
 
 Does the current-density implementation reproduce the triangular-barrier exponent?

@@ -1,5 +1,7 @@
 # Field Emission Experiments
 
+Theory · [Stationary states and flux](../docs/theory/foundations/stationary-states.md) · [The elementary Fowler–Nordheim equation](../docs/theory/metals/fowler-nordheim.md) · [From electrode voltage to extracting field](../docs/theory/electrostatics/laplace-equation.md)
+
 Start with the exact field between plates, check the emission law, then add curvature and solve for the field on the metal. The final studies test convergence and locate the emitting region. Use the [report template](TEMPLATE.md) for new experiments.
 
 | Physical question | Experiment | Quantity to inspect |

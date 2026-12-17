@@ -276,3 +276,5 @@ The next [surface comparison](../../experiments/surface-profile/README.md) can r
 - [Murphy and Good (1956), Thermionic Emission, Field Emission, and the Transition Region](https://doi.org/10.1103/PhysRev.102.1464) develops the emission theory across temperature regimes.
 - [Forbes (2019), The Murphy–Good plot](https://pmc.ncbi.nlm.nih.gov/articles/PMC6936271/) gives the modern scaled-field notation in equations 1.1 and 1.2.
 - [Tutorial: The equations of electron emission and their evaluation](https://pubs.aip.org/aip/jap/article/135/11/111101/3278236/Tutorial-The-equations-of-electron-emission-and) compares evaluation methods and notation.
+
+[Return to the textbook](../theory.md)

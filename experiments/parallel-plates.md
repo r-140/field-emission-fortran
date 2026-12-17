@@ -1,5 +1,7 @@
 # Parallel-plate reference
 
+Theory · [From electrode voltage to extracting field](../docs/theory/electrostatics/laplace-equation.md)
+
 ## Problem statement
 
 Can we recover a known field before introducing tip curvature?

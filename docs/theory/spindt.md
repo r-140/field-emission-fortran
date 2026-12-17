@@ -75,3 +75,5 @@ For a square array with pitch $p$, the mean emitted current density is $I_{\math
 
 1. C. A. Spindt et al. (1976). [Physical properties of thin-film field emission cathodes with molybdenum cones](https://ntrs.nasa.gov/citations/19770033755). *Journal of Applied Physics*, 47, 5248–5263.
 2. N. Zhu and J. Chen (2017). [Design, Fabrication and Characterization of Molybdenum Field Emitter Arrays (Mo-FEAs)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6190477/). See the discussion of gate height and oxide thickness.
+
+[Return to the textbook](../theory.md)

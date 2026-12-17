@@ -1,5 +1,7 @@
 # Gated Molybdenum Tips (planned)
 
+Theory · [From an isolated tip to a gated array](../docs/theory/arrays/spindt.md)
+
 ## Problem statement
 
 How does the extraction gate affect the current reaching the collector?

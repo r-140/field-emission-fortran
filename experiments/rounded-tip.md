@@ -1,5 +1,7 @@
 # Rounded-tip electrostatics
 
+Theory · [Field enhancement and shape](../docs/theory/electrostatics/rounded-tip.md) · [Solving the axisymmetric field](../docs/theory/numerical-methods/finite-differences.md)
+
 ## Problem statement
 
 How much does the numerical representation of the tip affect the apex field?

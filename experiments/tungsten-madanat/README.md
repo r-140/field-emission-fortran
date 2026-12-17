@@ -1,5 +1,7 @@
 # Tungsten Micropoints
 
+Theory · [The elementary Fowler–Nordheim equation](../../docs/theory/metals/fowler-nordheim.md) · [Why Murphy–Good changes both factors](../../docs/theory/metals/murphy-good.md)
+
 ## Problem statement
 
 Can a model calibrated on one tungsten tip predict the slope magnitude of a second tip from its radius alone?

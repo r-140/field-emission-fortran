@@ -18,7 +18,7 @@ Compare [normal derivatives and cap current convergence](experiments/cap-converg
 | [ROADMAP.md](ROADMAP.md) | Milestones, tasks, and acceptance criteria |
 | [docs/architecture.md](docs/architecture.md) | Repository layout, boundary-value problem, and data contract |
 | [docs/developer-guide.md](docs/developer-guide.md) | CLI flow, Fowler–Nordheim implementation, and a worked example |
-| [docs/theory.md](docs/theory.md) | The Schrödinger equation, models of metals, derivation of the Fowler–Nordheim exponent, and references |
+| [docs/theory.md](docs/theory.md) | Physics of Electron Emission · 18 chapters from stationary states to gated arrays, with worked examples and numerical checks |
 
 ## Planar Emitter Example
 

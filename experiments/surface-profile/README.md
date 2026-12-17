@@ -1,5 +1,7 @@
 # Where does the current originate?
 
+Theory · [Where the current originates](../../docs/theory/electrostatics/surface-integration.md) · [Convergence and numerical range](../../docs/theory/numerical-methods/convergence.md)
+
 ## Problem statement
 
 The [cap convergence study](../cap-convergence/README.md) included the cone in the

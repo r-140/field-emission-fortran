@@ -1,5 +1,7 @@
 # Tungsten Nanotips Opposite a Gold Plate (planned)
 
+Theory · [How a conductor reshapes the barrier](../docs/theory/metals/schottky-nordheim.md) · [Field enhancement and shape](../docs/theory/electrostatics/rounded-tip.md)
+
 ## Problem statement
 
 How does moving the anode change the current for a fixed tungsten tip at the same bias?

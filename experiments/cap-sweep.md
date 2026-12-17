@@ -1,5 +1,7 @@
 # Rounded-Cap Material Sweep
 
+Theory · [The metal–vacuum energy reference](../docs/theory/metals/work-function.md) · [Quadrature for currents and actions](../docs/theory/numerical-methods/quadrature.md)
+
 ## Problem statement
 
 How much does the material change the current if the geometry and local field are held fixed?

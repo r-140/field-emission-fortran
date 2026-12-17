@@ -1,5 +1,7 @@
 # Does curvature improve convergence of the emitted current?
 
+Theory · [Quadrature for currents and actions](../../docs/theory/numerical-methods/quadrature.md) · [Convergence and numerical range](../../docs/theory/numerical-methods/convergence.md)
+
 ## Problem statement
 
 The [original cap study](../cap-laplace/README.md) found a 27.7% current change

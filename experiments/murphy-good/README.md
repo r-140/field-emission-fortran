@@ -27,6 +27,35 @@ bash scripts/experiment.sh mg
 
 Use the [original tip](../../src/experiment_parameters.f90) at 100 V, 400 nm height, 100 nm radius, 15° half-angle, 600 nm anode height and 800 nm domain radius. Keep φ = 4.55 eV. Solve once at each of 32, 48 and 72 cells per radius. Use 8192 midpoint rings on each side of the cap–cone junction.
 
+### Repeat the experiment with another metal
+
+For a controlled material comparison, keep the geometry, voltage, mesh, field recovery and ring quadrature fixed. In this cold, ideal-conductor model the only material input is the uniform work function φ. Both laws use the same φ. Changing φ changes the scaled field and the MG factors at every ring, so recompute both currents before integrating. The vacuum field is unchanged.
+
+The [material table](../../src/materials.f90) uses representative polycrystalline values from [Michaelson (1977), Table III](https://doi.org/10.1063/1.323539).
+
+| Metal | Fortran symbol | φ (eV) |
+|---|---|---:|
+| Tungsten (control) | `W` | 4.55 |
+| Molybdenum | `Mo` | 4.60 |
+| Platinum | `Pt` | 5.65 |
+
+1. Run tungsten first and compare the summary with [reference.csv](reference.csv). Archive the outputs below with `metal=W` before the next run.
+2. In [surface_profile.f90](../../example/surface_profile.f90), change the lookup to `if (metals(w)%symbol == 'Mo') exit` and update the missing-metal error message. Keep `phi = metals(w)%work_function_ev`. For another metal, first add a unique symbol and a sourced work function in eV to the material table. Preserve the existing entries and their order.
+3. In [plot_mg.py](../../viz/plot_mg.py), change the pole barrier to `energy = 4.60 - field*1e-9*z` and the figure title from `Tungsten` to `Molybdenum`. For Pt use 5.65 and Platinum. These plotting constants are independent of the Fortran calculation. The current driver selects the metal in source for both surface modes.
+4. Run and archive each case from the repository root. The shell variable below labels the archive only. The next run overwrites the working files.
+
+```bash
+metal=Mo
+fpm test &&
+    bash scripts/experiment.sh mg &&
+    mkdir -p "build/$metal" &&
+    cp build/mg.{csv,png,svg} build/mg-summary.csv "build/$metal/"
+```
+
+5. Compare pole fields and ring coordinates with W at each resolution. Check that the barrier survives (f < 1) everywhere. Repeat the 48-to-72 convergence checks for each metal. Compare pole density, total current, MG/FN ratio, effective area and s90. At fixed field the expected current ordering for both laws is W > Mo > Pt. Restore the W selection and plotting constants after the study.
+
+For comparison with an etched specimen, record the measured apex radius, cone angle, crystal orientation, etching method, cleaning and surface condition alongside the work-function source. If the measured shape changes, solve for the new field and report that case separately from the fixed-geometry comparison. Facet-dependent work functions, oxide layers and semiconductor carrier supply require additional modeling.
+
 ## Implementation
 
 The [driver](../../example/surface_profile.f90) checks identical normal fields for both passes through the [integrator](../../src/cap_current.f90). It sums J times 2πr ds separately on each band. [MG](../../src/murphy_good.f90) uses angular quadrature for both factors. The [tests](../../test/test_murphy_good.f90) independently integrate the WKB action in scaled distance and check the supply factor. The [analysis](../../viz/plot_mg.py) writes build/mg-summary.csv and plots. Subtract ln_j from mg_ln_j in build/mg.csv for local log gain where ring currents underflow.

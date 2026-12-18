@@ -153,6 +153,24 @@
       ]
     },
     {
+      "name": "Fortran: Cold MG vs FN",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/surface_profile",
+      "args": ["--mg"],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Emission: Build debug targets",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "text": "-gdb-set print elements 16"
+        }
+      ]
+    },
+    {
       "name": "Fortran: Surface profile",
       "type": "cppdbg",
       "request": "launch",
@@ -185,6 +203,7 @@
         "test_relaxation",
         "test_spheres",
         "test_surface",
+        "test_murphy_good",
         "test_tip_geometry",
         "test_tip_grid",
         "test_triangular_barrier"

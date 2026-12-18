@@ -160,6 +160,17 @@
       "problemMatcher": []
     },
     {
+      "label": "Emission: Cold MG vs FN",
+      "detail": "Compare cold Murphy–Good with elementary FN on the same tungsten tip.",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "scripts/experiment.sh",
+        "mg"
+      ],
+      "problemMatcher": []
+    },
+    {
       "label": "Emission: Surface profile",
       "detail": "Compare cap and cone currents and open the local field and current profiles.",
       "type": "process",

@@ -3,7 +3,7 @@ module emission
     use ieee_arithmetic, only: ieee_value, ieee_negative_inf, ieee_quiet_nan, ieee_is_finite
     implicit none
     private
-    public :: log_current_density
+    public :: log_current_density, fn_a, fn_b
 
     real(real64), parameter :: fn_a = 1.541434e-6_real64
     real(real64), parameter :: fn_b = 6.830890e9_real64

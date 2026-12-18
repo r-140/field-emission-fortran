@@ -261,7 +261,7 @@ $$
 \frac{J_{\mathrm{MG}}}{J_{\mathrm{FN}}}\simeq772.22\times0.96234\simeq743.14.
 $$
 
-**What remains to calculate?** At each [surface ring](../../src/cap_current.f90), the field and hence the local enhancement differ. The total current ratio is an FN-current-weighted average of the local ratios:
+**From pole to surface** At each [surface ring](../../src/cap_current.f90), the field and hence the local enhancement differ. The total current ratio is an FN-current-weighted average of the local ratios:
 
 $$
 \frac{I_{\mathrm{MG}}}{I_{\mathrm{FN}}}=
@@ -269,7 +269,7 @@ $$
 {\int J_{\mathrm{FN}}\,2\pi r\,ds}.
 $$
 
-The next [surface comparison](../../experiments/surface-profile/README.md) can reuse the same Laplace solution and ring coordinates. The curvature correction used to recover the surface field does not account for curvature of the microscopic tunneling barrier. The latter remains a separate approximation, as do finite temperature and space charge.
+The [surface comparison](../../experiments/murphy-good/README.md) gives a total gain of 753.94 on the 72-cell grid. Both laws use the same Laplace solution and ring coordinates. The curvature correction used to recover the surface field does not account for curvature of the microscopic tunneling barrier. The latter remains a separate approximation, as do finite temperature and space charge.
 
 ## Reading
 

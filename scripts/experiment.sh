@@ -71,6 +71,12 @@ case "$action" in
     cap)
         stage --example cap_laplace
         run_csv cap_laplace cap-laplace ;;
+    mg)
+        stage --example surface_profile
+        "$work/surface_profile" --mg > "$work/mg.csv"
+        mv "$work/mg.csv" build/mg.csv
+        "$python" viz/plot_mg.py
+        preview build/mg.png ;;
     surface)
         stage --example surface_profile
         echo "Solving 32, 48 and 72 cells per apex radius..."

@@ -1,6 +1,6 @@
 module cap_current
     use iso_fortran_env, only: real64
-    use ieee_arithmetic, only: ieee_is_finite
+    use ieee_arithmetic, only: ieee_is_finite, ieee_is_nan
     use geometry, only: rounded_tip, valid_tip, surface_point, tip_arc_length
     use emission, only: log_current_density
     implicit none
@@ -20,6 +20,11 @@ module cap_current
         procedure(sample), deferred :: evaluate
     end type
     abstract interface
+        pure function density(field,phi) result(lj)
+            import :: real64
+            real(real64), intent(in) :: field,phi
+            real(real64) :: lj
+        end function
         function sample(self,r,z,nr,nz) result(f)
             import :: field_model, real64
             class(field_model), intent(inout) :: self
@@ -73,11 +78,12 @@ contains
         current = integrate_band(tip,phi_ev,intervals,model,0.0_real64,join)
     end function
 
-    function integrate_band(tip,phi_ev,intervals,model,first,last,profile) result(current)
+    function integrate_band(tip,phi_ev,intervals,model,first,last,profile,law) result(current)
         type(rounded_tip), intent(in) :: tip
         real(real64), intent(in) :: phi_ev,first,last
         integer, intent(in) :: intervals
         class(field_model), intent(inout) :: model
+        procedure(density), optional :: law
         type(ring_sample), optional, intent(out) :: profile(:)
         real(real64), parameter :: pi = acos(-1.0_real64)
         real(real64) :: current,ds,s,r,z,nr,nz,f,log_j,di
@@ -96,8 +102,14 @@ contains
             call surface_point(tip,s,r,z,nr,nz)
             f = model%evaluate(r,z,nr,nz)
             if (.not. ieee_is_finite(f) .or. f < 0) error stop 'Invalid field magnitude'
-            ! Recover elementary FN density from ln(J) and sum J times ring area dA=2*pi*r*ds.
-            log_j = log_current_density(f,phi_ev)
+            ! Apply the selected local law to the same normal field.
+            if (present(law)) then
+                log_j = law(f,phi_ev)
+                if (ieee_is_nan(log_j)) error stop 'Emission law outside its domain'
+            else
+                log_j = log_current_density(f,phi_ev)
+            end if
+            ! Add local density times the midpoint ring area dA=2*pi*r*ds.
             di = exp(log_j)*(2*pi*r*ds)
             current = current + di
             if (present(profile)) profile(ring) = ring_sample(s,r,z,f,log_j,di)

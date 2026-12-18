@@ -14,6 +14,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | How much does the assumed field profile matter? | [Laplace versus cosine](cap-laplace/README.md) | Two cap currents at matched pole field |
 | Does the derivative converge? | [Cap convergence](cap-convergence/README.md) | Current and observed order |
 | Where does emission originate? | [Full surface](surface-profile/README.md) | Cone fraction and s99 |
+| How does the image barrier change emission? | [Cold MG vs FN](murphy-good/README.md) | Current gain and emission footprint |
 
 Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.
 

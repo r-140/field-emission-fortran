@@ -138,7 +138,45 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Start with 6H-SiC. Describe band bending, doping, state occupancy, and electron supply to the surface. Add electrostatics within the material and validate the planar case before modeling a tip.
 - [ ] For carbon nanotubes, describe the geometry, electron supply, one-dimensional density of states, and the influence of chirality. Compare with the metal model under the same macroscopic conditions.
 
-## 7. Crystal defects and emission
+## 7. Virtual microscopy and image interpretation
+
+Begin after validating metal field emission, including Murphy–Good theory, and completing the semiconductor and carbon nanotube benchmarks. Start with a tungsten tip of known shape and orientation. For each image, ask which surface features explain the contrast and which measurements could distinguish competing explanations.
+
+### Field emission microscopy (FEM) and field ion microscopy (FIM)
+
+- [ ] Trace electrons from a spherical emitter through the computed vacuum field. Start with radial trajectories in concentric spheres. Check energy conservation and convergence of impact positions before varying launch energy and angle.
+- [ ] Build a virtual FEM screen. Weight trajectories by emitted current per surface element. Check that collected and lost currents sum to the emitted current. Compare the surface current map with the screen image before and after detector blur.
+- [ ] Map W (100), (110), (111), (211) and (310) poles onto a smooth apex. Vary orientation-dependent work function alone, then facet geometry alone, then both. Compare symmetry, angular separation and brightness across a voltage sweep.
+- [ ] Introduce a single adsorbate, an adsorbate island, a step, a surface dislocation, a protrusion and an oxide patch one at a time. Compare each with a clean tip. Track changes in local field, current density and projected spot position.
+- [ ] For FIM, reverse the tip polarity and model imaging-gas ionization and ion trajectories separately. Compare projected terrace rings and pole locations with the known atomic geometry before introducing a missing surface atom.
+
+### Atomic force microscopy (AFM) and electrical modes
+
+- [ ] Scan a step, ridge and trench with spherical and conical probes. Check the apparent width of a 10 nm wide, 5 nm high ridge against the geometric prediction of 36.46 nm for a 20 nm spherical radius.
+- [ ] Estimate probe shape from synthetic scans by blind tip reconstruction. Test on a separate calibration surface and mark regions the probe could not reach.
+- [ ] Compute force–distance curves from sphere–plane van der Waals attraction, then add short-range repulsion and contact mechanics. Vary cantilever stiffness and locate the jump to contact during approach.
+- [ ] For electrostatic force microscopy (EFM), compare Maxwell stress integration with the capacitance derivative at fixed voltage. Sweep gap and bias, check mesh convergence and recover the parallel-plate limit.
+- [ ] Drive a damped cantilever above a flat sample. Recover the free resonance far from the surface. Measure amplitude, phase, frequency shift and hysteresis on approach and retraction.
+- [ ] Simulate contact, tapping and noncontact scans over the same step. Vary scan speed and feedback gain. Compare forward and reverse profiles with the known height and the purely geometric scan.
+- [ ] For Kelvin probe force microscopy (KPFM), null the first harmonic of the electrostatic force over two work-function domains. Vary lift height, probe radius and domain width. Measure boundary broadening and contrast loss.
+
+### Scanning tunneling microscopy (STM)
+
+- [ ] Check the slope of log current versus gap for a rectangular barrier. Introduce a trapezoidal barrier and compare constant-height and constant-current images. Use the Tersoff–Hamann approximation at low bias to isolate contrast from the local density of states.
+- [ ] Sweep gap and bias between two electrodes. Track barrier turning points, transmission and current through the crossover from direct tunneling to field emission. Check the low-bias and wide-gap limits against the corresponding reference models.
+
+### Scanning electron microscopy (SEM)
+
+- [ ] Use the validated emission model as the electron source. First test the sample response with a prescribed beam, then include the source energy and angular distributions. Compare beam footprints.
+- [ ] Simulate elastic scattering and energy loss by Monte Carlo transport. Score secondary and backscattered electrons separately. Vary beam energy, sample tilt and detector position, then introduce dielectric charging. Report sampling uncertainty.
+
+### Inverse problems and the Microscopy Interpretation Guide
+
+- [ ] Fit synthetic FEM data for apex radius, local field enhancement and work-function variation. Compare a single image with a voltage series, temperature series and measured total current. Report indistinguishable parameter sets and test predictions at a withheld bias.
+- [ ] Study the same modeled tungsten apex as an emitter in FEM and as a specimen in SEM, AFM, STM and KPFM. Register images to common surface landmarks and document inaccessible regions for each probe.
+- [ ] Build a reproducible atlas. Pair the true geometry, facet labels, work function, field and current or force maps with ideal and noisy images, reconstructions and error maps. For each feature, explain alternative causes and propose a measurement that can separate them.
+
+## 8. Crystal defects and emission
 
 For each material, pair a defective tip with a clean control at the same macroscopic geometry, orientation, bias and base temperature. Compare local field and emission maps, I–V curves and current ratios. Vary surface relief, electronic structure and strain separately before combining them.
 
@@ -162,7 +200,7 @@ For each material, pair a defective tip with a clean control at the same macrosc
 - [ ] Converge DFT slab and supercell sizes. Extract facet work functions, local vacuum-level shifts for metals and defect charge-transition levels for Si. Export parameters to Fortran with units, energy references, provenance and uncertainty.
 - [ ] Benchmark VQE on H₂ against exact diagonalization, then repeat for a small active space containing a localized defect state. Propagate energy-difference errors to the current. Retain DFT or measured inputs until the mapping is validated.
 
-## 8. Defects in Spindt arrays
+## 9. Defects in Spindt arrays
 
 - [ ] Place a dislocation in the central tip of a group of Mo cells in case C. Compare clean, axial and offset configurations. Increase the group size until the nearest-neighbor response converges. Repeat for W, Pt and Si after validating each material model.
 - [ ] Switch wall charging and shared-substrate heating on separately and together. Track changes in neighboring fields, temperatures, current partition and wall charge. Verify charge balance including secondaries and leakage.

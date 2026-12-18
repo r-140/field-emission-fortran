@@ -135,7 +135,24 @@ two CLI configurations and viewed in the Python interface.
 
 ## 6. Semiconductors and Nanotubes
 
+### Historical experiment — chemically etched p-SiC and n-GaAs
+
+- [ ] Reconstruct the original pair of emitters. The confirmed inputs are p-type SiC, n-type GaAs and chemical etching. The etchant, SiC polytype, crystal faces, dopant densities, illumination and measured current behavior remain unknown. Keep the 6H-SiC benchmark separate from the historical sample until its polytype is confirmed.
+- [ ] If the thesis or lab records become available, cite pages and figures for preparation, cleaning, contacts, geometry, gap, vacuum, temperature and bias history. Digitize available I–V curves and micrographs with calibration uncertainties. Label each input as measured, sourced, fitted or assumed. Until then, publish sensitivity ranges and simulated predictions only.
+- [ ] Run the historical pair first at matched geometry and bias, then with the measured geometry of each sample when available. Compare onset at a common stated current, I–V curves, emission maps and any observed saturation. Reserve an independent curve or bias interval for validation. Report which observations cannot be reproduced.
+
+### Electron supply, illumination and surface states
+
 - [ ] Start with 6H-SiC. Describe band bending, doping, state occupancy, and electron supply to the surface. Add electrostatics within the material and validate the planar case before modeling a tip.
+- [ ] Add GaAs and cross material with conductivity type. Compare p-SiC with n-SiC and p-GaAs with n-GaAs at matched net ionized dopant density, orientation within each material, geometry and temperature. Compare materials at fixed conductivity type. The historical pair alone changes both factors.
+- [ ] Sweep donor or acceptor density separately. Couple Poisson's equation to electron and hole continuity with drift, diffusion, generation, recombination and an emitting boundary. Check equilibrium band profiles, charge conservation and balance between contact and emitted currents. Track quasi-Fermi levels, depletion width and possible surface inversion.
+- [ ] Test for electron supply limitation, especially in p-SiC. Compare a barrier-only calculation with self-consistent transport. Vary minority-carrier lifetime, contact resistance and generation independently. Check whether a plateau persists and distinguish it from voltage loss or vacuum space charge.
+- [ ] Compare darkness with controlled illumination. Sweep photon energy across each absorption edge and photon flux at fixed lattice temperature. Record the change in current, surface electron density and saturation onset. Switch the light off to probe recombination and trap release.
+- [ ] Sweep temperature in the dark and under fixed illumination. Separate dopant ionization, carrier generation and transport from thermal changes in barrier transmission. Compare at fixed local field as well as fixed voltage.
+- [ ] Compare a clean surface with controlled trap densities, oxide thicknesses, surface dipoles and recombination velocities. Add steps and dislocations separately, then combine with the [etched profiles](#10-tip-fabrication-and-etching). Compare passivated and untreated surfaces at identical geometry before changing the shape.
+
+### Carbon nanotubes
+
 - [ ] For carbon nanotubes, describe the geometry, electron supply, one-dimensional density of states, and the influence of chirality. Compare with the metal model under the same macroscopic conditions.
 
 ## 7. Virtual microscopy and image interpretation
@@ -206,3 +223,25 @@ For each material, pair a defective tip with a clean control at the same macrosc
 - [ ] Switch wall charging and shared-substrate heating on separately and together. Track changes in neighboring fields, temperatures, current partition and wall charge. Verify charge balance including secondaries and leakage.
 - [ ] For independent straight dislocations, test the sampler against P(at least one intersection) = 1 − exp(−D_l A), using projected area A and intersection density D_l. Test a 20 nm radius over 10⁶–10¹⁰ cm⁻², then use measured densities and examine clustering.
 - [ ] Compare ideal arrays, geometry variation alone, defects alone and both together. Reuse random samples across thermal models. Check convergence of current and temperature distributions and instability rates. Report defect incidence separately from failure probability given a defect.
+
+## 10. Tip fabrication and etching
+
+How much of the change in emission after preparation comes from the apex shape, and how much comes from the electronic state of the surface?
+
+### Literature and material-specific controls
+
+The examples below are independent benchmarks. None identifies the original etchant used for p-SiC or n-GaAs.
+
+- [ ] Build a source table for each material, face and process. Record etchant composition, temperature, bias, illumination, agitation, exposure, cleaning, measured rates, microscopy and chemical evidence. Distinguish observed products from proposed intermediates. Flag missing parameters and conflicting reports.
+- [ ] **SiC.** Reproduce orientation and defect effects in [molten KOH etch pits](https://doi.org/10.1149/1.1393930). Separately test carrier selectivity against [photoelectrochemical SiC undercutting](https://www.sciencedirect.com/science/article/pii/S0167577X10008967). Check polytype, polarity and doping before transferring data to p-SiC. Neither benchmark establishes a tip profile.
+- [ ] **GaAs.** Compare [phosphoric acid and hydrogen peroxide](https://doi.org/10.1166/jnn.2012.4557) with [citric acid and hydrogen peroxide](https://doi.org/10.1149/1.2069311). Check planar rates and directional profiles where available. Test facet formation, undercut and residual films on n-GaAs. Require tip-specific measurements before claiming a sharpening method.
+- [ ] **Tungsten.** Compare static and [dynamic drop-off etching](https://www.jstage.jst.go.jp/article/ejssnt/5/0/5_0_94/_article). Start with a [KOH electrolyte](https://www.nanoqam.ca/help/Multimode/Content/Electrochemistry/Based%20on%20004-1016/STMTipPreparation.htm). Track meniscus position, current distribution, neck thinning, separation and subsequent blunting.
+- [ ] **Pt–Ir.** Compare [mechanical cutting and electrochemical sharpening](https://mediatum.ub.tum.de/doc/1311564/442480.pdf#page=45), including the reported calcium chloride finishing step. Use measured profiles for the cut control. Keep alloy properties distinct from pure platinum.
+
+### From surface reactions to emission
+
+- [ ] Start with a measured normal recession rate for a flat surface. Recover linear depth versus time at constant rate. Add orientation-dependent rates and advance a moving boundary. Check spatial and time-step convergence, volume loss and sensitivity to the initial shape.
+- [ ] Compare candidate mechanisms for oxidation, dissolution, transport through a surface film and passivation. Enforce elemental and charge balance. Use thermodynamics to screen hypotheses and independent rate or surface-composition data to discriminate between them. Retain multiple mechanisms if the evidence cannot resolve them.
+- [ ] Couple surface fluxes to diffusion and flow. For electrochemical cases include electrolyte potential, ion migration and current efficiency. For semiconductors test carrier availability and illumination. Vary agitation and bias separately to distinguish transport limitations from interface kinetics.
+- [ ] Fit rates on one set of conditions and predict held-out profiles. Compare apex radius, cone angle, roughness, facet area, preparation time and variability across specimens. Report yields only for a stated acceptance threshold and sample size.
+- [ ] Transfer each shape to the electrostatic solver. Compare shape alone, surface chemistry alone and both together against a common control. Use cold MG for metals and the validated semiconductor supply model for SiC and GaAs. Report apex field, I–V curves, effective area and uncertainty. Feed predicted maps into the virtual microscopy experiments.

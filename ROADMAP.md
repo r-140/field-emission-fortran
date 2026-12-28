@@ -103,7 +103,19 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Add Nottingham heat flux at the surface. Compare apex temperatures with and without this term and locate any change in its sign.
 - [ ] Couple emission and heat transport under DC and pulsed bias. Track I(t) and peak temperature after a small thermal perturbation. Verify energy balance, mesh and time-step convergence before classifying a growing perturbation as thermal runaway.
 
+### Physical model validity and selection
+
+Separate the image interaction of a tunnelling electron with the metal from screening by the emitted beam. First prescribe the local normal field, then fix electrode voltages and let the field respond. Use elementary triangular-barrier FN and zero-temperature Murphy–Good (MG) with the Schottky–Nordheim barrier and full prefactor. Hold the supply model and emitting surface fixed. MG provides a comparison within these assumptions.
+
+- [ ] **MV-01 · Material and barrier sweep.** Start with W, Mo and Pt using the project work functions. Extend to Au, Cu, Al, LaB₆ and Cs with documented surface conditions where the metallic model applies. Sweep work function from 2 to 6 eV and local field from 0.1 to 10 V/nm. Record scaled field f = 1.439965 F/φ² in these units. Mask f ≥ 1 and flag failures of the tunnelling or planar approximations. Check barrier actions against numerical WKB integration between turning points. Equal work functions must give equal predictions in this model.
+- [ ] **MV-02 · Absolute current density.** Compute log J for both laws and log₁₀(J_MG/J_FN) before exponentiating. Refine every crossing of 1%, 5%, 10% and 50% absolute relative error against MG. Distinguish no acceptable interval from unresolved or negligible current. Record the chosen current floor.
+- [ ] **MV-03 · FN plots.** Differentiate ln(J/F²) with respect to 1/F and fit identical finite windows. Recover the analytic FN slope −bφ^(3/2), check step and window sensitivity, and map slope error and curvature separately. Test whether scaling by f collapses the material curves. A slope pass never qualifies absolute current.
+- [ ] **MV-04 · Geometry.** Apply both laws to the same converged Laplace field on plates, a spherical cap, a rounded cone, a gated Spindt cell and finally arrays. Compare surface profiles, cap and cone contributions and total I = ∫ J dA. Recover I = JA on uniform plates.
+- [ ] **MV-05 · Emitting area.** Compare I/J_apex and the meridional distances enclosing 50%, 90% and 99% of current from the apex on axisymmetric tips. Refine surface quadrature independently of the field grid. For arrays report per-tip current and peak-normalized area.
+
 ### Vacuum space charge and automatic solver selection
+
+**MV-06 · Laplace versus Poisson.** Run the following checks separately for each emission law. Use the same law on both sides of each solver comparison.
 
 Keep the fixed-field comparison above as the control. Follow the [Poisson derivation](docs/theory/electrostatics/poisson.md) and [cold emission workflow](docs/theory/electrostatics/coupling.md). Each step below is planned.
 
@@ -114,7 +126,18 @@ Keep the fixed-field comparison above as the control. Follow the [Poisson deriva
 - [ ] **Follow trajectories around a rounded tip.** Validate ballistic trajectories against planar flight times and energy conservation. Deposit charge by residence time, then iterate Poisson. Sweep apex radius, height, cone angle and anode distance. Compare apex field, cap and cone currents, total current and effective area.
 - [ ] **Extend to a gated Mo Spindt cell and arrays.** Vary gate bias, aperture and pitch. Separate geometric screening from beam overlap by pairing charged and empty gaps at identical voltages. Balance emitted, intercepted and collected currents.
 - [ ] **Test thermal feedback.** Compare cold, prescribed-temperature and coupled heating runs with vacuum charge off and on. Record peak temperature and current at matched bias.
-- [ ] **Validate automatic selection.** Support forced Laplace, forced Poisson and automatic vacuum modes. Start with a configurable 5% current tolerance. Compare automatic decisions with converged Poisson on withheld geometries and materials. Report false acceptances, runtime and fallback reasons. Enable each geometry only after validation.
+
+### Joint validity maps and model selection
+
+- [ ] **MV-07 · Interaction of both effects.** At each matched geometry, gap and bias run Laplace + FN, Laplace + MG, Poisson + FN and Poisson + MG. Recompute the charge self-consistently for each Poisson run. For each law evaluate |I_L − I_P|/|I_P|. Mark cases where FN passes the vacuum tolerance but MG fails. Quantify interaction by ln(I_P,MG/I_P,FN) − ln(I_L,MG/I_L,FN) for positive resolved currents. Check that it vanishes in the zero-charge limit.
+  - [ ] **MV-07A · Locate coincidences.** Sweep bias at fixed gap and work function for planar W, Mo and Pt before testing tips. Write LF, LM, PF and PM for the four positive resolved currents in the order above. Find zeros of G = ln(LF) − ln(PM). Refine sign changes and check minima of |G| for tangencies. Keep no-root cases. Separate formal extrapolations from validated points and require relativistic transport where needed.
+  - [ ] **MV-07B · Measure interval widths.** For ε = 1%, 5%, 10% and 20%, refine both boundaries of every interval satisfying |expm1(G)| ≤ ε. Report bias limits, width, truncation by validity limits and uncertainty under grid and bias refinement.
+  - [ ] **MV-07C · Test stability.** Perturb bias, gap, work function and tip radius independently around each match without refitting. Report mismatch at the original bias and shifts or loss of the matching point. Repeat for temperature only with consistent finite-temperature models.
+  - [ ] **MV-07D · Diagnose cancellation.** Split G into ln(LF/LM) + ln(LM/PM) and cross-check via PF. Flag strong cancellation when the total passes but both contributions have opposite signs and each separately fails the same relative tolerance beyond numerical uncertainty. Record path dependence. Compare cathode field, potential and charge profiles, dI/dV, surface current distribution, effective area and, when coupled, peak temperature. Export flags to MV-08. MV-09 must reject a shortcut if either individual check fails or remains unresolved.
+- [ ] **MV-08 · Validity maps.** Compare each combination directly with converged Poisson + MG at fixed bias. Map local J and slope against (F, φ), then total current, apex field and area against (bias, gap) by material and geometry. Export all four predictions, signed deviations, numerical uncertainties, validity flags and crossing intervals. Flag cancellation between errors. Require each approximation and the combined result to pass before recommending a simpler model.
+- [ ] **MV-09 · Automatic selection.** Allow independent forced or automatic choices for the barrier and vacuum solver. Default to MG for absolute metal current and start with a configurable 5% current tolerance. Use observable-specific bounds including numerical uncertainty. Fall back to converged Poisson + MG for unvalidated shortcuts within its domain. Return an explicit unsupported or unconverged status elsewhere. Compare decisions with the reference on withheld materials, biases and geometries. Report false acceptances, runtime and reasons for fallback. Enable each geometry only after validation.
+
+For semiconductors repeat MV-06 through MV-09 with a validated semiconductor emission law and the internal charge controls below. Keep internal Poisson and carrier transport active in production runs. Only the vacuum solver may use the metal study’s Laplace shortcut after separate validation.
 
 ## 5. Spindt field emitter arrays
 

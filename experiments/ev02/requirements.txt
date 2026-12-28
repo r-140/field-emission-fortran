@@ -1,0 +1,2 @@
+-r ../ev01/requirements.txt
+scipy>=1.10

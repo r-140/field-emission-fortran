@@ -37,11 +37,16 @@ the input path to both commands, without opening and resaving it.
 ```bash
 bash scripts/experiment.sh setup
 .venv/bin/python -m pip install -r experiments/ev01/requirements.txt
-mkdir -p build/ev01
-curl -fL https://pmc-oa-opendata.s3.amazonaws.com/PMC12219010.1/41467_2025_60607_MOESM3_ESM.rar -o build/ev01/li.rar
-EV01_SOURCE=build/ev01/li.rar .venv/bin/python -m unittest test.test_ev01
-.venv/bin/python viz/ev01.py build/ev01/li.rar
+.venv/bin/python viz/ev01.py
+EV01_SOURCE=data/ev01/li.rar .venv/bin/python -m unittest discover -s test -p 'test_ev01.py'
 ```
+
+The importer stores the archive and points.csv in the Git-ignored
+`data/ev01/` directory, which survives `fpm clean`. It reuses a local
+li.rar or li.xlsx, then checks build/ev01/li.rar before downloading
+the original release. Pass an explicit RAR or XLSX path to import a
+local copy. For an XLSX-only installation set EV01_SOURCE=data/ev01/li.xlsx.
+Plots and summary.csv stay in build/ev01 unless --output is specified.
 
 ## Implementation
 
@@ -51,7 +56,7 @@ requires finite numbers and increasing voltages. It reads only the named
 member in memory. [Tests](../../test/test_ev01.py) cover data integrity,
 units, invalid points, alignment, interpolation and the complete release.
 
-In `build/ev01/points.csv`, filter series=measured for Vm and Im.
+In `data/ev01/points.csv`, filter series=measured for Vm and Im.
 Series author_MG holds VMG-eff and IMG. Each has its own voltage grid.
 The source_row field locates the I–V pair in Excel. The importer keeps
 negative currents, records -- as blank and stores both nA and A. It

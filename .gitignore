@@ -10,3 +10,6 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local Li et al. source files and imported measurements
+/data/ev01/

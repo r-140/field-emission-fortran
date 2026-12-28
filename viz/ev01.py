@@ -6,7 +6,13 @@ import io
 import math
 from pathlib import Path
 
-import openpyxl
+import tempfile
+from urllib.request import urlopen
+
+DATA = Path("data/ev01")
+LEGACY = Path("build/ev01")
+URL = "https://pmc-oa-opendata.s3.amazonaws.com/PMC12219010.1/41467_2025_60607_MOESM3_ESM.rar"
+
 
 MEMBER = "Source Data/Figure 2 a-b.xlsx"
 RAR = "15b966b21072ac698201196ba4f41fe51370dfc036a137144e4ff51ae65b798d"
@@ -23,6 +29,7 @@ def checked(data, expected):
 
 
 def workbook(path):
+    import openpyxl
     data = path.read_bytes()
     if data.startswith(b"Rar!"):
         import libarchive
@@ -140,16 +147,50 @@ def plots(out, curves):
         plt.close(fig)
 
 
+def cache_source(source=None):
+    """Keep verified inputs outside the disposable fpm build tree."""
+    DATA.mkdir(parents=True, exist_ok=True)
+    if source is None or source == LEGACY/"li.rar":
+        for candidate in (DATA/"li.rar", DATA/"li.xlsx", LEGACY/"li.rar"):
+            if candidate.is_file():
+                source = candidate
+                break
+        else:
+            source = None
+    if source is None:
+        print("EV-01: downloading Li et al. source data")
+        with urlopen(URL, timeout=60) as response:
+            data = checked(response.read(2_000_000), RAR)
+    else:
+        data = source.read_bytes()
+        checked(data, RAR if data.startswith(b"Rar!") else XLSX)
+    dest = DATA/("li.rar" if data.startswith(b"Rar!") else "li.xlsx")
+    if dest != source:
+        with tempfile.TemporaryDirectory(dir=DATA) as tmp:
+            staged = Path(tmp)/dest.name
+            staged.write_bytes(data)
+            staged.replace(dest)
+    return dest
+
+
+def import_points(source=None):
+    curves = import_sheet(workbook(cache_source(source)))
+    records = [p for points in curves.values() for p in points]
+    with tempfile.TemporaryDirectory(dir=DATA) as tmp:
+        staged = Path(tmp)/"points.csv"
+        save(staged, records)
+        staged.replace(DATA/"points.csv")
+    return curves, records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Original RAR or unmodified Figure 2 a-b.xlsx")
+    parser.add_argument("source", nargs="?", type=Path, help="Original RAR or unmodified Figure 2 a-b.xlsx")
     parser.add_argument("--output", type=Path, default=Path("build/ev01"))
     args = parser.parse_args()
-    curves = import_sheet(workbook(args.source))
+    curves, records = import_points(args.source)
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
-    records = [p for points in curves.values() for p in points]
-    save(out/"points.csv", records)
     summary = []
     for gap in COUNTS:
         pts = curves[gap, "measured"]

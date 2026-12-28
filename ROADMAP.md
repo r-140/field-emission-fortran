@@ -106,6 +106,9 @@ two CLI configurations and viewed in the Python interface.
 
 ### Physical model validity and selection
 
+- [x] [EV-02](experiments/ev02/README.md) · Compare uncorrected FN and cold MG with Li et al. at eight gaps using a sphere-on-cone Laplace solution.
+- [ ] Quantify sensitivity to tip shape, barrier curvature and voltage losses before attributing the discrepancy to a single cause.
+
 Separate the image interaction of a tunnelling electron with the metal from screening by the emitted beam. First prescribe the local normal field, then fix electrode voltages and let the field respond. Use elementary triangular-barrier FN and zero-temperature Murphy–Good (MG) with the Schottky–Nordheim barrier and full prefactor. Hold the supply model and emitting surface fixed. MG provides a comparison within these assumptions.
 
 - [ ] **MV-01 · Material and barrier sweep.** Start with W, Mo and Pt using the project work functions. Extend to Au, Cu, Al, LaB₆ and Cs with documented surface conditions where the metallic model applies. Sweep work function from 2 to 6 eV and local field from 0.1 to 10 V/nm. Record scaled field f = 1.439965 F/φ² in these units. Mask f ≥ 1 and flag failures of the tunnelling or planar approximations. Check barrier actions against numerical WKB integration between turning points. Equal work functions must give equal predictions in this model.

@@ -91,7 +91,8 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Assess curvature of the tunneling barrier at small radii separately from the numerical surface derivative.
 - [ ] Digitize the published tungsten I–V curves and compare the slopes and absolute currents. Report sensitivity to the apex radius and work function.
 - [ ] For a single-crystal tungsten tip, reuse the same surface field to compare emission with a constant work function and with a work function that depends on the local surface orientation relative to the crystal lattice. Compare the surface current density maps, the location of peak emission, and the total currents.
-- [ ] Import the [tungsten nanogap](experiments/tungsten-nanogap.md) data and test how changing the anode gap affects the current.
+- [x] [EV-01](experiments/ev01/README.md) · Import Li et al. Fig. 2a–b, verify FN coordinates and compare measured voltages at fixed current.
+- [ ] Predict the [tungsten nanogap](experiments/tungsten-nanogap.md) traces independently across gaps.
 - [ ] Import the [gated molybdenum](experiments/molybdenum-gated.md) data and run the comparison once the geometry includes the extraction gate.
 
 ### Geometry, temperature and thermal stability

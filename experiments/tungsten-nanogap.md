@@ -30,7 +30,7 @@ Use only overlapping voltage ranges. Record the radius, gap and uncertainty for 
 
 ## Results
 
-Measurements are pending import. No model–data comparison is available yet.
+[EV-01](ev01/README.md) reproduces measured curves and the authors’ corrected MG series for a 4 nm tip. A comparison with independent project predictions remains open.
 
 ## Conclusion
 

@@ -6,6 +6,7 @@ Start with the exact field between plates, check the emission law, then add curv
 
 | Physical question | Experiment | Quantity to inspect |
 | --- | --- | --- |
+| How does gap affect measured tungsten emission? | [EV-01 · Li et al.](ev01/README.md) | Measured I–V and FN plots |
 | Does the field scale inversely with separation? | [Parallel plates](parallel-plates.md) | Field in V/m |
 | Can two emission laws agree in slope but differ in density? | [MV-03](mv03.md) | Local and fitted FN slopes |
 | Does the barrier give the expected emission law? | [Planar emitter and WKB](planar-emission.md) | Slope and barrier exponent |
@@ -87,5 +88,5 @@ bash scripts/experiment.sh intersections
 
 ## Planned benchmarks
 
-- [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. Awaiting data import.
+- [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. [EV-01](ev01/README.md) covers the experimental data. Independent simulations remain open.
 - [Gated molybdenum benchmark](molybdenum-gated.md) — compare collected current with gate-voltage measurements. Requires extraction-gate geometry and data import.

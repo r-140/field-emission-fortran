@@ -7,6 +7,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Physical question | Experiment | Quantity to inspect |
 | --- | --- | --- |
 | Does the field scale inversely with separation? | [Parallel plates](parallel-plates.md) | Field in V/m |
+| Can two emission laws agree in slope but differ in density? | [MV-03](mv03.md) | Local and fitted FN slopes |
 | Does the barrier give the expected emission law? | [Planar emitter and WKB](planar-emission.md) | Slope and barrier exponent |
 | How much does the work function change the current? | [Material sweep](cap-sweep.md) | Cap current at fixed apex field |
 | Can radius alone explain two measured slopes? | [Madanat tungsten tips](tungsten-madanat/README.md) | Prediction error on W2 |

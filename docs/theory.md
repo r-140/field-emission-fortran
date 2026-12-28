@@ -24,6 +24,8 @@ Follow an electron from an occupied state in a metal to a measurable tip current
 ## Part III. Electrostatics and emitter geometry
 
 12. [From electrode voltage to extracting field](theory/electrostatics/laplace-equation.md)
+    - [12a. Poisson’s equation and vacuum space charge](theory/electrostatics/poisson.md)
+    - [12b. Coupling electrostatics to cold emission](theory/electrostatics/coupling.md)
 13. [Field enhancement and shape](theory/electrostatics/rounded-tip.md)
 14. [Where the current originates](theory/electrostatics/surface-integration.md)
 

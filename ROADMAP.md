@@ -103,6 +103,19 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Add Nottingham heat flux at the surface. Compare apex temperatures with and without this term and locate any change in its sign.
 - [ ] Couple emission and heat transport under DC and pulsed bias. Track I(t) and peak temperature after a small thermal perturbation. Verify energy balance, mesh and time-step convergence before classifying a growing perturbation as thermal runaway.
 
+### Vacuum space charge and automatic solver selection
+
+Keep the fixed-field comparison above as the control. Follow the [Poisson derivation](docs/theory/electrostatics/poisson.md) and [cold emission workflow](docs/theory/electrostatics/coupling.md). Each step below is planned.
+
+- [ ] **Verify Poisson.** Recover Laplace at zero charge and the quadratic plate solution at prescribed uniform charge. Refine the cathode mesh and check field, potential and integrated charge independently.
+- [ ] **Verify electron transport.** Impose the Child–Langmuir current and recover the four-thirds potential profile. At intermediate imposed currents compare the cathode field with the planar Forbes relation.
+- [ ] **Couple cold emission to transport.** Solve for the field and emitted current together. Compare the iterative solver with a scalar root for both elementary FN and cold MG. Track residuals and current conservation.
+- [ ] **Map the validity of Laplace.** Start with W, Mo and Pt at gaps of 0.1, 0.5, 1, 5 and 10 µm. Sweep nominal field from 1 to 8 V/nm in 0.05 V/nm steps within model validity. Flag invalid barrier or relativistic regimes. Refine crossings of 1%, 5% and 10% current error. Report field error separately and retain intervals with no crossing.
+- [ ] **Follow trajectories around a rounded tip.** Validate ballistic trajectories against planar flight times and energy conservation. Deposit charge by residence time, then iterate Poisson. Sweep apex radius, height, cone angle and anode distance. Compare apex field, cap and cone currents, total current and effective area.
+- [ ] **Extend to a gated Mo Spindt cell and arrays.** Vary gate bias, aperture and pitch. Separate geometric screening from beam overlap by pairing charged and empty gaps at identical voltages. Balance emitted, intercepted and collected currents.
+- [ ] **Test thermal feedback.** Compare cold, prescribed-temperature and coupled heating runs with vacuum charge off and on. Record peak temperature and current at matched bias.
+- [ ] **Validate automatic selection.** Support forced Laplace, forced Poisson and automatic vacuum modes. Start with a configurable 5% current tolerance. Compare automatic decisions with converged Poisson on withheld geometries and materials. Report false acceptances, runtime and fallback reasons. Enable each geometry only after validation.
+
 ## 5. Spindt field emitter arrays
 
 ### Separate gate and dielectric effects in one Mo cell
@@ -150,6 +163,12 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Compare darkness with controlled illumination. Sweep photon energy across each absorption edge and photon flux at fixed lattice temperature. Record the change in current, surface electron density and saturation onset. Switch the light off to probe recombination and trap release.
 - [ ] Sweep temperature in the dark and under fixed illumination. Separate dopant ionization, carrier generation and transport from thermal changes in barrier transmission. Compare at fixed local field as well as fixed voltage.
 - [ ] Compare a clean surface with controlled trap densities, oxide thicknesses, surface dipoles and recombination velocities. Add steps and dislocations separately, then combine with the [etched profiles](#10-tip-fabrication-and-etching). Compare passivated and untreated surfaces at identical geometry before changing the shape.
+
+### Separate charge in the semiconductor from charge in the gap
+
+- [ ] For p-SiC and n-GaAs, run the [four controlled cases](docs/theory/electrostatics/coupling.md#semiconductor-cathodes) at matched contact bias, geometry and surface chemistry. Vary doping, illumination and gap independently. Repeat a gap sweep at fixed nominal vacuum field to isolate transit effects.
+- [ ] Track surface band bending, quasi-Fermi levels, carrier flux, vacuum field and collected current. Test whether a plateau shifts with carrier generation or with gap length. Quantify interaction between the two charge regions and check contact-to-collector current balance.
+- [ ] Validate automatic vacuum selection against the fully coupled solution. Keep semiconductor Poisson and transport active in both production modes.
 
 ### Carbon nanotubes
 

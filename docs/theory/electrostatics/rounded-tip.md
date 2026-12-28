@@ -14,4 +14,4 @@ Along the normal, $V(s)-V(0)=Fs+V''(0)s^2/2+\cdots$ on an extracting patch. Comp
 
 ---
 
-[Contents](../../theory.md) · [Symbols](../appendices/notation.md) · [Previous · From electrode voltage to extracting field](laplace-equation.md) · [Next · Where the current originates](surface-integration.md)
+[Contents](../../theory.md) · [Symbols](../appendices/notation.md) · [Previous · Coupling electrostatics to cold emission](coupling.md) · [Next · Where the current originates](surface-integration.md)

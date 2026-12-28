@@ -10,4 +10,4 @@ With $V(0)=0$ and $V(d)=V_a$, integration of $V''=0$ gives $V=V_a x/d$. A positi
 
 ---
 
-[Contents](../../theory.md) · [Symbols](../appendices/notation.md) · [Previous · One energy integral across emission regimes](../metals/thermal-field-emission.md) · [Next · Field enhancement and shape](rounded-tip.md)
+[Contents](../../theory.md) · [Symbols](../appendices/notation.md) · [Previous · One energy integral across emission regimes](../metals/thermal-field-emission.md) · [Next · Poisson’s equation](poisson.md)

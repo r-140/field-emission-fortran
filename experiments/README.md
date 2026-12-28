@@ -16,6 +16,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Does the derivative converge? | [Cap convergence](cap-convergence/README.md) | Current and observed order |
 | Where does emission originate? | [Full surface](surface-profile/README.md) | Cone fraction and s99 |
 | How does the image barrier change emission? | [Cold MG vs FN](murphy-good/README.md) | Current gain and emission footprint |
+| How does geometry change total FN and MG emission? | [MV-04](mv04/README.md) | Matched fields and surface integrals |
 | When does FN reproduce the absolute MG density? | [MV-02](mv02.md) | Relative error above a density floor |
 
 Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.

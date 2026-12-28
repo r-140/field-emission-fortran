@@ -112,6 +112,7 @@ Separate the image interaction of a tunnelling electron with the metal from scre
 - [x] **[MV-02 · Absolute current density](experiments/mv02.md).** Compute log J for both laws and log₁₀(J_MG/J_FN) before exponentiating. Refine every crossing of 1%, 5%, 10% and 50% absolute relative error against MG. Distinguish no acceptable interval from unresolved or negligible current. Record the chosen current floor.
 - [ ] **MV-03 · FN plots.** Differentiate ln(J/F²) with respect to 1/F and fit identical finite windows. Recover the analytic FN slope −bφ^(3/2), check step and window sensitivity, and map slope error and curvature separately. Test whether scaling by f collapses the material curves. A slope pass never qualifies absolute current.
 - [ ] **MV-04 · Geometry.** Apply both laws to the same converged Laplace field on plates, a spherical cap, a rounded cone, a gated Spindt cell and finally arrays. Compare surface profiles, cap and cone contributions and total I = ∫ J dA. Recover I = JA on uniform plates.
+  - [x] [MV-04 comparison](experiments/mv04/README.md) with analytic controls, a rounded cone, an ideal annular gate and a circular array-cell approximation. Finite 3D arrays remain open.
 - [ ] **MV-05 · Emitting area.** Compare I/J_apex and the meridional distances enclosing 50%, 90% and 99% of current from the apex on axisymmetric tips. Refine surface quadrature independently of the field grid. For arrays report per-tip current and peak-normalized area.
 
 ### Vacuum space charge and automatic solver selection

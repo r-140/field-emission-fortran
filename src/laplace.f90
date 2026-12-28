@@ -34,12 +34,14 @@ contains
     !> Relax the vacuum potential in place on a uniform (r,z) mesh.
     !> Index i=0 is the symmetry axis. The first and last z planes and outer
     !> radial column hold the prescribed potentials. Other entries are initial guesses.
+    !> With mirror enabled, free outer nodes instead enforce zero radial flux.
     !> Convergence uses the maximum applied update in volts.
     !> If supplied, fixed marks additional nodes whose potentials are prescribed.
     !> Grounded cuts describe the fractional distance to a grounded inward or lower
     !> neighbor (components 1 and 2). A value of one uses the ordinary grid neighbor.
     !> The apex must lie on an axial grid plane when using these cuts.
-    subroutine solve_axisymmetric_laplace(potential, dr, dz, tolerance, max_sweeps, converged, fixed, grounded_cuts, method, sweeps)
+    subroutine solve_axisymmetric_laplace(potential, dr, dz, tolerance, max_sweeps, converged, fixed, grounded_cuts, &
+                                           method, sweeps, mirror)
         real(real64), intent(inout) :: potential(0:,0:)
         real(real64), intent(in) :: dr, dz, tolerance
         integer, intent(in) :: max_sweeps
@@ -48,6 +50,8 @@ contains
         real(real64), intent(in), optional :: grounded_cuts(1:,0:,0:)
         class(gauss_seidel), optional, intent(in) :: method
         integer, optional, intent(out) :: sweeps
+        logical, optional, intent(in) :: mirror
+        logical :: reflect
         real(real64) :: omega
         logical :: held(0:ubound(potential,1),0:ubound(potential,2))
         integer :: nr, nz, i, j, sweep
@@ -66,6 +70,8 @@ contains
         if (.not. all(ieee_is_finite([dr, dz, tolerance]))) return
         if (min(dr, dz, tolerance) <= 0.0_real64) return
         if (.not. all(ieee_is_finite(potential))) return
+        reflect = .false.
+        if (present(mirror)) reflect = mirror
         held = .false.
         if (present(fixed)) then
             if (any(shape(fixed) /= shape(potential))) return
@@ -125,6 +131,14 @@ contains
                     if (present(method)) potential(i,j) = previous + omega*(potential(i,j) - previous)
                     max_update = max(max_update, abs(potential(i,j) - previous))
                 end do
+                ! Even ghost extension imposes zero radial flux on the outer cell wall.
+                if (reflect .and. .not. held(nr,j)) then
+                    previous = potential(nr,j)
+                    potential(nr,j) = (2*radial*potential(nr-1,j)+axial*(potential(nr,j-1)+potential(nr,j+1))) &
+                                      /(2*(radial+axial))
+                    potential(nr,j) = previous+omega*(potential(nr,j)-previous)
+                    max_update = max(max_update,abs(potential(nr,j)-previous))
+                end if
             end do
             if (.not. ieee_is_finite(max_update)) return
             if (max_update <= tolerance) then

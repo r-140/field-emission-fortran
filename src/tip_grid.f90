@@ -5,13 +5,16 @@ module tip_grid
     use laplace, only: solve_axisymmetric_laplace, gauss_seidel
     implicit none
     private
-    public :: run_grid
+    public :: run_grid, annular_gate
+    type :: annular_gate
+        real(real64) :: height_m, opening_m, bias_v
+    end type
 contains
     !> Grounded rounded cone below a positive planar anode. cells counts steps
     !> per apex radius, nr counts radial steps. Both heights must align with
     !> the mesh. Use field (V/m) and beta only when converged is true.
     subroutine run_grid(tip, voltage, anode_z_m, cells, nr, use_cuts, tolerance_v, max_sweeps, field, beta, converged, &
-                        mesh, method, sweeps)
+                        mesh, method, sweeps, mirror, gate)
         type(rounded_tip), intent(in) :: tip
         real(real64), intent(in) :: voltage, anode_z_m, tolerance_v
         integer, intent(in) :: cells, nr, max_sweeps
@@ -22,6 +25,9 @@ contains
         real(real64), allocatable, optional, intent(out) :: mesh(:,:)
         class(gauss_seidel), optional, intent(in) :: method
         integer, optional, intent(out) :: sweeps
+        logical, optional, intent(in) :: mirror
+        type(annular_gate), optional, intent(in) :: gate
+        integer :: ig,jg
         real(real64) :: radius
         real(real64), allocatable :: potential(:,:)
         real(real64), allocatable :: cuts(:,:,:)
@@ -72,6 +78,18 @@ contains
             where (fixed(:,j)) potential(:,j) = 0.0_real64
         end do
 
+        ! A zero-thickness annular electrode occupies fixed vacuum nodes above the apex.
+        if (present(gate)) then
+            if (.not.all(ieee_is_finite([gate%height_m,gate%opening_m,gate%bias_v]))) return
+            if (gate%height_m>=anode_z_m .or. gate%height_m<=tip%height_m) return
+            if (gate%opening_m<=0 .or. gate%opening_m>=nr*step) return
+            ig = nint(gate%opening_m/step)
+            jg = nint(gate%height_m/step)
+            if (abs(ig*step-gate%opening_m)>16*spacing(gate%opening_m)) return
+            if (abs(jg*step-gate%height_m)>16*spacing(gate%height_m)) return
+            fixed(ig:,jg) = .true.
+            potential(ig:,jg) = gate%bias_v
+        end if
         if (use_cuts) then
             allocate(cuts(2,0:nr,0:nz))
             cuts = 1.0_real64
@@ -92,10 +110,11 @@ contains
                     cuts(2,i,j) = max(epsilon(step), min(1.0_real64, (j * step - surface_height) / step))
                 end do
             end do
-            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, cuts, method, sweeps)
+            call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, cuts, &
+                                            method, sweeps, mirror)
         else
             call solve_axisymmetric_laplace(potential, step, step, tolerance_v, max_sweeps, converged, fixed, &
-                                            method=method, sweeps=sweeps)
+                                            method=method, sweeps=sweeps, mirror=mirror)
         end if
         if (.not. converged) return
 

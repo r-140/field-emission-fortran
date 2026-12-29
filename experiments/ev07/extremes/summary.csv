@@ -1,0 +1,4 @@
+scenario,law,points,resolved,median_unmasked_to_target,median_required_fraction,min_required_fraction,max_required_fraction,all_fraction_le_one,max_apex_deficit
+w110,planar_mg,2,2,1502.660721,0.0007642234329,0.000489528523,0.001038918343,True,5.34146905e-06
+w110,curved_mg,2,2,359.9015818,0.003723576299,0.001847696639,0.005599455958,True,5.920403526e-06
+w110,energy_resolved,2,2,325.1374834,0.004104581505,0.00204947856,0.00615968445,True,5.909526173e-06

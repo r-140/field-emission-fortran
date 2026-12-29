@@ -5,6 +5,8 @@ Use the same cathode BEM, emission laws, launch approximation and circuit as
 EV-06B. This is a stationary mean-field, not time-dependent particle-in-cell.
 """
 from dataclasses import dataclass
+from functools import lru_cache
+import os
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -47,6 +49,12 @@ def ring_terms(r,z,sr,sz,soft,derivative=False):
     return value,gr*np.sign(r),gz
 
 
+@lru_cache(maxsize=2)
+def native_evaluator(path):
+    from ev06d_native import NativeRing
+    return NativeRing(path)
+
+
 class RingField:
     """Vvac minus the single-layer magnitude from cathode and beam.
 
@@ -57,8 +65,13 @@ class RingField:
         self.gap=gap;self.v=v
         self.r=np.asarray(r);self.z=np.asarray(z)
         self.soft=np.asarray(soft);self.weight=np.asarray(weight)
+        # Explicit opt-in; default and all earlier reference rows remain SciPy.
+        path=os.environ.get('EV06D_NATIVE')
+        self.native=native_evaluator(path) if path else None
 
     def evaluate(self,r,z,derivative=False):
+        if self.native is not None:
+            return self.native.evaluate(self.gap,self.v,r,z,self.r,self.z,self.soft,self.weight,derivative)
         a=ring_terms(r,z,self.r,self.z,self.soft,derivative)
         b=ring_terms(r,z,self.r,2*self.gap-self.z,self.soft,derivative)
         if derivative:

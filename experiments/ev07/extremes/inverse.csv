@@ -1,0 +1,7 @@
+gap_nm,target_na,law,contact_mode,inverse_status,required_phi_ev,lower_phi_ev,upper_phi_ev
+5,10,planar_mg,coupled,root,8.665530415,8.5,9
+5,10,curved_mg,coupled,root,7.626749526,7.5,8
+5,10,energy_resolved,coupled,root,7.600668501,7.5,8
+80,10,planar_mg,coupled,root,7.771455552,7.5,8
+80,10,curved_mg,coupled,root,6.85266994,6.5,7
+80,10,energy_resolved,coupled,root,6.83262206,6.5,7

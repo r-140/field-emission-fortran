@@ -125,7 +125,7 @@ def image_profiles(s,x,n,gap):
     return result
 
 
-def cap_barrier(mode,field,voltage,drop,anode):
+def cap_barrier(mode,field,voltage,drop,anode,phi=PHI):
     def barrier(x):
         x=np.asarray(x)
         # Compare nonlinear electrostatic potential drop with the local linear field.
@@ -133,7 +133,7 @@ def cap_barrier(mode,field,voltage,drop,anode):
         image=planar_image(x) if mode=='field' else sphere_image(x,RADIUS)
         if mode=='both_anode':
             image=image+anode(x)
-        return PHI-external+image
+        return phi-external+image
     return barrier
 
 

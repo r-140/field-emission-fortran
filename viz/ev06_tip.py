@@ -145,13 +145,13 @@ def trace(s,n,groups=12,segments=16,launch=.16):
 
 class LocalEmission:
     """Common EV-06 emission evaluator for fixed and moving sources."""
-    def local_fields(self,law,f,profile_drop):
+    def local_fields(self,law,f,profile_drop,phi=PHI):
         s=self.s;n=self.n
-        if np.any(f<=0) or np.any(4*Q*f/PHI**2>=1):
+        if np.any(f<=0) or np.any(4*Q*f/phi**2>=1):
             raise BarrierDomain('field_outside_common_domain')
         # Local MG uses the same SN action and supply factors as EV-03.
-        g,t=sn_terms(f,PHI)
-        planar=np.exp(np.log(FN_A/PHI)+2*np.log(f*1e9)-2*np.log(t)-g)*s.area[:3*n]*1e-9
+        g,t=sn_terms(f,phi)
+        planar=np.exp(np.log(FN_A/phi)+2*np.log(f*1e9)-2*np.log(t)-g)*s.area[:3*n]*1e-9
         if law=='planar_mg':
             cap=planar[:n]
         else:
@@ -159,11 +159,11 @@ class LocalEmission:
             cap=[]
             for j in range(n):
                 profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
-                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j])
+                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi)
                 if law=='curved_mg':
-                    logj=reference_terms(f[j],PHI,quadrature(barrier,self.x[j,-1]))[2]
+                    logj=reference_terms(f[j],phi,quadrature(barrier,self.x[j,-1]))[2]
                 elif law=='energy_resolved':
-                    a=curved_supply(f[j],PHI,barrier,self.x[j,-1])
+                    a=curved_supply(f[j],phi,barrier,self.x[j,-1])
                     logj=a.log_mg+np.log(a.ratios[3])
                 else:
                     raise ValueError(law)

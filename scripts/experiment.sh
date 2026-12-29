@@ -84,6 +84,13 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev07i)
+        campaign="${EV07I_CAMPAIGN:-pilot}"
+        output="build/ev07i-$campaign"
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev07i.py --campaign "$campaign" \
+            --workers "${EV07I_WORKERS:-2}" --output "$output"
+        "$python" scripts/ev07i_report.py "$output"
+        preview "$output/group-convergence.png" ;;
     ev07h)
         campaign="${EV07H_CAMPAIGN:-pilot}"
         output="build/ev07h-$campaign"

@@ -1,0 +1,13 @@
+gap_nm,case,law,quadrature,study,levels,resolved,expected,status,current_status,charge_status,optics_status,current_fine_score,charge_fine_score,optics_fine_score
+5,pair,energy_resolved,midpoint,groups,2;4;6,3,3,fail,pass,fail,fail,0.27834574381272703,5.540077130024071,11.309000933887814
+5,pair,energy_resolved,weighted,groups,2;4;6,3,3,fail,pass,fail,fail,0.012084589139091773,1.022055994216107,2.902825273434936
+5,pair,energy_resolved,weighted,groups_fine,4;6;8,3,3,fail,pass,pass,fail,0.017955650273227073,0.3965500137119631,1.1509716048705243
+5,pair,energy_resolved,adaptive,groups,2;4;6,3,3,fail,pass,pass,fail,0.01880109508568015,0.4024637641504243,1.3660165180361121
+5,pair,energy_resolved,adaptive,groups_fine,4;6;8,3,3,fail,pass,pass,fail,0.007706778254641589,0.3220695064025349,1.1647820581212953
+80,single,energy_resolved,midpoint,groups,2;4;6,3,3,fail,pass,fail,fail,0.14096670876160677,2.6169007998611638,8.06381408158599
+80,single,energy_resolved,weighted,groups,4;6,2,2,pairwise_fail,pass,pass,fail,0.03533790651580151,0.6184031371912251,2.0874932683663467
+80,single,energy_resolved,adaptive,groups,4;6,2,2,pairwise_fail,pass,pass,fail,0.008753306711795191,0.36927702335004575,1.4640119814941044
+5,pair,energy_resolved,weighted,groups_extended,6;8;12,3,3,pass,pass,pass,pass,0.005595178693932653,0.35708471747312426,0.9805363678686813
+5,pair,energy_resolved,adaptive,groups_extended,6;8;12,3,3,pass,pass,pass,pass,0.005292270882365863,0.18232536814599506,0.5891580615087719
+5,pair,energy_resolved,adaptive,mesh,24;32;48,3,3,pass,pass,pass,pass,0.4158083847848582,0.3848503239826911,0.2300454533541718
+5,pair,energy_resolved,adaptive,angular_groups,8;12;24,3,3,fail,pass,pass,fail,0.006283764331505892,0.05969655228743598,1.746600717152763

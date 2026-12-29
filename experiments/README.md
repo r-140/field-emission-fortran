@@ -23,6 +23,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |
 | When does cold MG cease to approximate the energy-resolved semiclassical current? | [EV-04C](ev04c/README.md) | 1%, 5%, 10% accuracy map, exact smooth-barrier controls and nanogap current |
+| Can ordinary voltage losses explain the nanogap discrepancy? | [EV-05](ev05/README.md) | Three-law circuit decorator, required offset/resistance and withheld predictions |
 | When does FN reproduce the absolute MG density? | [MV-02](mv02.md) | Relative error above a density floor |
 
 Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.

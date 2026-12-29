@@ -143,7 +143,40 @@ def trace(s,n,groups=12,segments=16,launch=.16):
                  max(errors,default=np.nan),np.array(flights),tuple(fail)),membership
 
 
-class Model:
+class LocalEmission:
+    """Common EV-06 emission evaluator for fixed and moving sources."""
+    def local_fields(self,law,f,profile_drop):
+        s=self.s;n=self.n
+        if np.any(f<=0) or np.any(4*Q*f/PHI**2>=1):
+            raise BarrierDomain('field_outside_common_domain')
+        # Local MG uses the same SN action and supply factors as EV-03.
+        g,t=sn_terms(f,PHI)
+        planar=np.exp(np.log(FN_A/PHI)+2*np.log(f*1e9)-2*np.log(t)-g)*s.area[:3*n]*1e-9
+        if law=='planar_mg':
+            cap=planar[:n]
+        else:
+            d=profile_drop()
+            cap=[]
+            for j in range(n):
+                profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
+                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j])
+                if law=='curved_mg':
+                    logj=reference_terms(f[j],PHI,quadrature(barrier,self.x[j,-1]))[2]
+                elif law=='energy_resolved':
+                    a=curved_supply(f[j],PHI,barrier,self.x[j,-1])
+                    logj=a.log_mg+np.log(a.ratios[3])
+                else:
+                    raise ValueError(law)
+                # Same ring area in nm², local current density in A/m² -> nA.
+                cap.append(np.exp(logj)*s.area[j]*1e-9)
+            cap=np.array(cap)
+        group=np.bincount(self.membership,weights=cap,minlength=self.groups)
+        flank=float(planar[n:].sum())
+        return group,flank,f
+
+
+
+class Model(LocalEmission):
     def __init__(self,gap,n=64,groups=12,segments=16,launch=.16,soft=.12):
         self.gap=gap;self.n=n;self.groups=groups;self.segments=segments;self.launch=launch;self.soft=soft
         self.s,self.x,self.unit,self.profiles=cap_profiles(gap,n)
@@ -175,32 +208,9 @@ class Model:
     def local(self,law,v,q):
         s=self.s;n=self.n
         f=v*s.field[:3*n]-(self.induced@q)[:3*n]
-        if np.any(f<=0) or np.any(4*Q*f/PHI**2>=1):
-            raise BarrierDomain('field_outside_common_domain')
-        # Local MG uses the same SN action and supply factors as EV-03.
-        g,t=sn_terms(f,PHI)
-        planar=np.exp(np.log(FN_A/PHI)+2*np.log(f*1e9)-2*np.log(t)-g)*s.area[:3*n]*1e-9
-        if law=='planar_mg':
-            cap=planar[:n]
-        else:
-            d=v*self.unit[:,1:]+(self.profile_response@q).reshape(n,-1)
-            cap=[]
-            for j in range(n):
-                profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
-                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j])
-                if law=='curved_mg':
-                    logj=reference_terms(f[j],PHI,quadrature(barrier,self.x[j,-1]))[2]
-                elif law=='energy_resolved':
-                    a=curved_supply(f[j],PHI,barrier,self.x[j,-1])
-                    logj=a.log_mg+np.log(a.ratios[3])
-                else:
-                    raise ValueError(law)
-                # Same ring area in nm², local current density in A/m² -> nA.
-                cap.append(np.exp(logj)*s.area[j]*1e-9)
-            cap=np.array(cap)
-        group=np.bincount(self.membership,weights=cap,minlength=self.groups)
-        flank=float(planar[n:].sum())
-        return group,flank,f
+        # Delegate the unchanged emission law to the same evaluator used by
+        # the moving-path decorator in EV-06D.
+        return self.local_fields(law,f,lambda: v*self.unit[:,1:]+(self.profile_response@q).reshape(n,-1))
 
     def deposit(self,v,q,group):
         p=self.paths

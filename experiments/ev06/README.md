@@ -214,4 +214,4 @@ Retain all previous no-fit controls and do not infer missing physics
 solely from a small Laplace-versus-Poisson error. Before certifying
 the shortcut on tips, verify self-consistent re-traced paths, injection
 and near-surface charge, or use an independently validated transport
-method. A full automatic selection rule remains a future experiment.
+method. The [EV-06D extension](../ev06d/README.md) re-integrates the represented cap trajectories in the charged field while keeping the EV-06B results as controls. A full automatic selection rule remains a future experiment.

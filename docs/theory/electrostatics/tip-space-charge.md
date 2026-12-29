@@ -115,4 +115,27 @@ quantum transport, charging events or current noise. The first-response
 calculation is a diagnostic conditional on the adopted geometry, voltage
 and injection model, not an upper bound on all possible screening.
 
+## Self-consistent trajectories (EV-06D)
+
+The [EV-06D extension](../../../experiments/ev06d/README.md) removes the
+frozen-path direction approximation while retaining the same stationary
+regularized beam source. At each outer iteration solve for a new induced
+surface charge using the actual ring positions, evaluate the combined
+potential and its spatial gradient, then re-integrate the Newton equation
+in that field. In the discrete ring potential the radial and axial
+derivatives of the elliptic-integral kernel are evaluated analytically.
+Recompute the launch velocity from the charged potential and the
+Gauss–Legendre charge weights from actual anode flight times.
+
+Relax the current, deposited electron counts, ring locations and flight
+times until the source, paths and emission reproduce themselves. Monitor
+both motion of the charge nodes and charge magnitude: two beams with
+the same total charge need not produce the same extracting field.
+Energy conservation, anode arrival, cathode boundary residual and
+charge/residence-time identity are separate checks. This is a
+self-consistent stationary mean-field solution for the represented cap
+beam, not a time-resolved PIC or quantum-transport calculation.
+The limitations associated with the classical launch, regularization,
+unrepresented flank beam and microscopic barrier remain.
+
 [Contents](../../theory.md) · [Previous · Voltage losses](voltage-loss.md)

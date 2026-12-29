@@ -97,6 +97,7 @@ bash scripts/experiment.sh intersections
 - [EV-04C](ev04c/README.md) — validity of the cold MG tangent approximation.
 - [EV-05](ev05/README.md) — contact and Ohmic voltage losses.
 - [EV-06](ev06/README.md) — exact planar transport and fixed-path tip space-charge response.
+- [EV-06D](ev06d/README.md) — self-consistent re-traced stationary Poisson transport.
 
 ## Planned benchmarks
 

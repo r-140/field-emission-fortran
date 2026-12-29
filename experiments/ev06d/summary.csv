@@ -1,0 +1,4 @@
+law,points,resolved,median_laplace_to_target,median_fixed_to_target,median_moving_to_target,median_moving_to_fixed,max_abs_moving_to_fixed_change,max_path_shift_nm,max_energy_error_relative
+planar_mg,8,8,15909.95655,11594.99588,11595.7564,1.00007069,0.0001765440903,2.782163083,8.844819342e-06
+curved_mg,8,8,5414.793253,4641.16386,4641.241872,1.00001372,5.574186532e-05,1.018930886,7.271306253e-06
+energy_resolved,8,8,4771.769978,4168.722253,4168.756586,1.000008403,3.563958624e-05,0.9186510118,8.149247379e-06

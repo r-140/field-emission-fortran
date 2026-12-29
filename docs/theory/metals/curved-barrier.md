@@ -115,9 +115,9 @@ function and possibly a non-normal tunnelling path. The current comparison in
 
 The classical image interaction is singular at the surface and ignores atomic
 structure. The normal-path WKB and tangent-supply formula are not controlled
-near a suppressed barrier or when G is small. A future step can use a
-uniform transmission approximation and explicitly integrate the supply over
-normal energies. A small discretization error alone does not validate these
+near a suppressed barrier or when G is small. [EV-04C](energy-resolved-supply.md) uses a
+uniform transmission approximation and explicitly integrates the supply over
+normal energies, separating these errors while preserving the original barrier. A small discretization error alone does not validate these
 physical approximations.
 
 - [Biswas and Ramachandran, *Curvature correction to the field emission current* (2018)](https://arxiv.org/abs/1807.11265)

@@ -20,6 +20,7 @@ Follow an electron from an occupied state in a metal to a measurable tip current
 9. [How a conductor reshapes the barrier](theory/metals/schottky-nordheim.md)
 10. [Why Murphy–Good changes both factors](theory/metals/murphy-good.md)
     - [10a. Curvature of the tunnelling barrier](theory/metals/curved-barrier.md)
+    - [10b. Validity of the cold tangent-action current](theory/metals/energy-resolved-supply.md)
 11. [One energy integral across emission regimes](theory/metals/thermal-field-emission.md)
 
 ## Part III. Electrostatics and emitter geometry

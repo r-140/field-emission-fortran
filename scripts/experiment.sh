@@ -84,6 +84,10 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev04c)
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev04c.py
+        preview build/ev04c/validity.png
+        preview build/ev04c/nanogap.png ;;
     ev04)
         OPENBLAS_NUM_THREADS=1 "$python" viz/ev04.py
         preview build/ev04/barriers.png

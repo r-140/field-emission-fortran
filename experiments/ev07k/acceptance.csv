@@ -1,0 +1,13 @@
+gap_nm,case,law,quadrature,levels,resolved,current_status,charge_status,optics_status,status
+5,pair,energy_resolved,adaptive,4;6;8,3,pass,pass,fail,fail
+5,pair,energy_resolved,adaptive,6;8;12,3,pass,pass,pass,pass
+5,pair,energy_resolved,moment,4;6;8,3,pass,pass,pass,pass
+5,pair,energy_resolved,moment,6;8;12,3,pass,pass,pass,pass
+5,pair,energy_resolved,moment_leverage,4;6;8,3,pass,pass,pass,pass
+5,pair,energy_resolved,moment_leverage,6;8;12,3,pass,pass,pass,pass
+80,single,energy_resolved,adaptive,4;6;8,1,incomplete,incomplete,incomplete,incomplete
+80,single,energy_resolved,adaptive,6;8;12,1,incomplete,incomplete,incomplete,incomplete
+80,single,energy_resolved,moment,4;6;8,1,incomplete,incomplete,incomplete,incomplete
+80,single,energy_resolved,moment,6;8;12,1,incomplete,incomplete,incomplete,incomplete
+80,single,energy_resolved,moment_leverage,4;6;8,0,incomplete,incomplete,incomplete,incomplete
+80,single,energy_resolved,moment_leverage,6;8;12,0,incomplete,incomplete,incomplete,incomplete

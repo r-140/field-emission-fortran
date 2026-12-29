@@ -2,7 +2,7 @@
 
 Why can the same tungsten tip at the same voltage give two very different predictions for the current? The Laplace solution fixes the local field. The barrier model then determines how electrons respond to that field.
 
-At the pole of our 100 nm tip, image attraction reduces the tunneling exponent from 56.25 to 49.60. The predicted **local current density increases by a factor of about 743**. This chapter derives that number. The corresponding change in integrated current remains a [separate experiment](../../ROADMAP.md#next-experiment).
+At the pole of our 100 nm tip, image attraction reduces the tunneling exponent from 56.25 to 49.60. The predicted **local current density increases by a factor of about 743**. This chapter derives that number. The corresponding change in integrated current is investigated in the [controlled surface comparison](../../experiments/mv04/README.md).
 
 ![Triangular and Schottky–Nordheim barriers for the tungsten pole, with a close-up of the inner turning point](figures/murphy-good.svg)
 

@@ -1,11 +1,10 @@
 # Roadmap
 
-**Next experiment: [cold Murphy–Good versus elementary Fowler–Nordheim](#next-experiment).**
-Keep the tungsten tip and its electrostatic solution fixed. Change only the local emission law.
+**Current development: EV-07 source convergence; [MV series audit](experiments/mv-audit/README.md).**
+Keep the historical FN/MG controls and distinguish physical validation from numerical convergence.
 
-Status as of 14 December 2026. Checked items describe completed calculations or
-implemented features. The full-surface results include the separately tested
-`surface-profile.patch`, pending integration on top of `0b52778`.
+Status as of 29 December 2026. Checked items describe completed calculations or
+implemented features within their stated domain, not unrestricted experimental accuracy.
 
 ## 0. Documentation and development
 
@@ -57,7 +56,7 @@ physical model error.
 - [x] Run the [W, Mo and Pt sweep](experiments/cap-sweep.md) over 3–5 GV/m and plot the integrated currents.
 - [x] Calibrate [Madanat radius scaling](experiments/tungsten-madanat/README.md) on W1. The W2 prediction exceeds the reported slope magnitude by 68.53%. Absolute I–V validation remains open.
 
-## Next experiment
+## Original FN/MG experiment plan
 
 ### Cold Murphy–Good emission from the same tungsten tip
 
@@ -66,14 +65,13 @@ and the extent of the emitting region when the vacuum field is held fixed?
 Start with the zero-temperature, locally planar model described in the
 [barrier and current derivation](docs/theory/murphy-good.md) and [Murphy and Good (1956)](https://doi.org/10.1103/PhysRev.102.1464).
 
-1. [ ] **Separate the emission law from the field strategy.** Inject a log-density function into the [ring integrator](src/cap_current.f90). Keep elementary FN as the default. Preserve all ten existing tests and reproduce the FN reference rows.
-2. [ ] **Check the barrier in the planar case.** Implement the Schottky–Nordheim barrier, its two turning points and the scaled field. Document units, validity range and handling of zero field and barrier suppression. Plot both barriers at identical field and work function.
-3. [ ] **Validate the cold Murphy–Good (MG) law.** Include the barrier factor v in the exponent and the t⁻² prefactor. Compare the barrier exponent with independent numerical WKB integration, check the prefactor against reference values and recover elementary FN when both factors are set to one. Record errors and approximation limits.
-4. [ ] **Run the paired surface experiment.** On each of the 32, 48 and 72 grids, solve Laplace once. Evaluate both laws on identical rings using the same normal field and uniform work function. Keep the electrostatic curvature correction fixed. Accumulate cap and cone currents independently.
-5. [ ] **Compare and publish.** Plot local log density and cumulative current against arc length. Tabulate pole density, cap, cone and total currents, MG/FN current ratio, effective area and distances supplying 50%, 90% and 99% of current. Use log ratios where currents underflow.
-6. [ ] **Check convergence independently for MG.** Report 48-to-72 changes against the 1% and 5% targets. Refine further if either fails. Include the experiment README, source links, reference CSV, plots, tests and VS Code run/debug entries.
+The original plan has been superseded by the controlled MV sequence:
+- The [ring integrator](src/cap_current.f90) accepts an optional emission-law callback; FN remains the default.
+- [MV-01](experiments/mv01.md) and [MV-02](experiments/mv02.md) implement planar SN roots, action/prefactor and local-density comparisons; the [MG tests](test/test_murphy_good.f90) cover the numerical controls.
+- [MV-03](experiments/mv03.md) provides the independent slope and curvature calculation.
+- [MV-04](experiments/mv04/README.md) and [MV-05](experiments/mv05/README.md) provide matched-field surface profiles, cap/flank integrals, effective areas and current quantiles, with separate grid and surface-quadrature checks.
 
-The immediate deliverable is a controlled comparison of two emission laws.
+The original 32/48/72-grid calculation is not implied by the later 16/32/48 matched-field controls; repeat that particular baseline only if needed for a direct historical comparison. Remaining work is tracked in the [MV audit](experiments/mv-audit/README.md), not a duplicate next-experiment checklist.
 Curvature of the tunneling barrier, finite temperature and space charge are
 separate extensions. Agreement between models is not an acceptance criterion.
 
@@ -129,7 +127,7 @@ two CLI configurations and viewed in the Python interface.
   - [x] [EV-07H · Independent 3D convergence and sensitivity runner](experiments/ev07h/README.md). Three levels per control, independent current/charge/optics gates, stationary-residual validation and checkpointed pilot; retain all three laws in the full campaign.
   - [x] [EV-07I · Current-weighted/adaptive launch quadrature](experiments/ev07i/README.md). Preserve the geometric midpoint source; update flux-weighted positions and weights self-consistently, concentrate adaptive blocks in active regions, and compare the EV-07H optical gates with matched launch references. The 5 nm 6/8/12 meridional and 24/32/48 mesh studies pass at fixed angular grouping; angular compression remains limiting.
   - [x] [EV-07J · Coupled angular/meridional source convergence pilot](experiments/ev07j/README.md). Independently refine K, trajectory angular grouping including unmerged cells, and the Fejer harmonic density; evaluate long-gap meridional resolution, a targeted coupled study, and additive full-covariance contributions of peripheral source groups. Separate stationary-solver success from optical acceptance.
-  - [ ] EV-07K · Moment-aware meridional source quadrature. Compare the EV-07I adaptive first-moment representative with positive multi-node quadrature preserving within-block meridional variance and a monitor based on the vacuum impact second-moment leverage. Compare at equal trajectory budgets before increasing resolution.
+  - [x] [EV-07K · Moment-aware meridional source quadrature pilot](experiments/ev07k/README.md). Two positive nodes per block preserve discrete arc moments through degree three; compare equal node budgets and a fixed vacuum leverage monitor. All new 5 nm 4/6/8 and 6/8/12 optical studies pass. 80 nm equal-budget check only; independent long-gap moment refinement, coupled unmerged angle/meridian reference, and all-law matrix remain open.
   - [ ] Complete the EV-07J full cross-law/cross-gap matrix and joint source controls, refine the low-current tails and independently validate launch offset/energy and regularization. Expand the 2/10/50 nA sweep before claiming optical convergence; introduce measured microscopic orientation/work-function maps and validate emitting area. Retain no-fit forward and inverse cases separately.
 
 Separate the image interaction of a tunnelling electron with the metal from screening by the emitted beam. First prescribe the local normal field, then fix electrode voltages and let the field respond. Use elementary triangular-barrier FN and zero-temperature Murphy–Good (MG) with the Schottky–Nordheim barrier and full prefactor. Hold the supply model and emitting surface fixed. MG provides a comparison within these assumptions.
@@ -137,7 +135,7 @@ Separate the image interaction of a tunnelling electron with the metal from scre
 - [ ] **MV-01 · Material and barrier sweep.** Start with W, Mo and Pt using the project work functions. Extend to Au, Cu, Al, LaB₆ and Cs with documented surface conditions where the metallic model applies. Sweep work function from 2 to 6 eV and local field from 0.1 to 10 V/nm. Record scaled field f = 1.439965 F/φ² in these units. Mask f ≥ 1 and flag failures of the tunnelling or planar approximations. Check barrier actions against numerical WKB integration between turning points. Equal work functions must give equal predictions in this model.
   - [x] [MV-01.1 and MV-01.2](experiments/mv01.md) · W, Mo, Pt and uniform work-function grids with SN barrier masking.
 - [x] **[MV-02 · Absolute current density](experiments/mv02.md).** Compute log J for both laws and log₁₀(J_MG/J_FN) before exponentiating. Refine every crossing of 1%, 5%, 10% and 50% absolute relative error against MG. Distinguish no acceptable interval from unresolved or negligible current. Record the chosen current floor.
-- [ ] **MV-03 · FN plots.** Differentiate ln(J/F²) with respect to 1/F and fit identical finite windows. Recover the analytic FN slope −bφ^(3/2), check step and window sensitivity, and map slope error and curvature separately. Test whether scaling by f collapses the material curves. A slope pass never qualifies absolute current.
+- [x] **[MV-03 · FN plots](experiments/mv03.md).** Differentiate ln(J/F²) with respect to 1/F and fit identical finite windows. Recover the analytic FN slope −bφ^(3/2), check step and window sensitivity, and map slope error and curvature separately. Test whether scaling by f collapses the material curves. Implemented sampled-field and scaled-field maps, local derivatives and finite-window fits; exact threshold refinement is optional follow-up. A slope pass never qualifies absolute current.
 - [ ] **MV-04 · Geometry.** Apply both laws to the same converged Laplace field on plates, a spherical cap, a rounded cone, a gated Spindt cell and finally arrays. Compare surface profiles, cap and cone contributions and total I = ∫ J dA. Recover I = JA on uniform plates.
   - [x] [MV-04 comparison](experiments/mv04/README.md) with analytic controls, a rounded cone, an ideal annular gate and a circular array-cell approximation. Finite 3D arrays remain open.
 - [x] **[MV-05 · Emitting area](experiments/mv05/README.md).** Compare I/J_apex and the meridional distances enclosing 50%, 90% and 99% of current from the apex on axisymmetric tips. Refine surface quadrature independently of the field grid. For arrays report per-tip current and peak-normalized area.
@@ -148,23 +146,30 @@ Separate the image interaction of a tunnelling electron with the metal from scre
 
 Keep the fixed-field comparison above as the control. Follow the [Poisson derivation](docs/theory/electrostatics/poisson.md) and [cold emission workflow](docs/theory/electrostatics/coupling.md). [EV-06](experiments/ev06/README.md) supplies the exact planar branch, prescribed-charge finite-difference and flight-time checks, partial planar validity scan, and the first tip fixed-path calculations. The remaining general validation steps below are not closed by that benchmark.
 
-- [ ] **Verify Poisson.** Recover Laplace at zero charge and the quadratic plate solution at prescribed uniform charge. Refine the cathode mesh and check field, potential and integrated charge independently.
-- [ ] **Verify electron transport.** Impose the Child–Langmuir current and recover the four-thirds potential profile. At intermediate imposed currents compare the cathode field with the planar Forbes relation.
-- [ ] **Couple cold emission to transport.** Solve for the field and emitted current together. Compare the iterative solver with a scalar root for both elementary FN and cold MG. Track residuals and current conservation.
-- [ ] **Map the validity of Laplace.** Start with W, Mo and Pt at gaps of 0.1, 0.5, 1, 5 and 10 µm. Sweep nominal field from 1 to 8 V/nm in 0.05 V/nm steps within model validity. Flag invalid barrier or relativistic regimes. Refine crossings of 1%, 5% and 10% current error. Report field error separately and retain intervals with no crossing.
-- [ ] **Follow trajectories around a rounded tip.** Validate ballistic trajectories against planar flight times and energy conservation. Deposit charge by residence time, then iterate Poisson. Sweep apex radius, height, cone angle and anode distance. Compare apex field, cap and cone currents, total current and effective area.
+- [x] **Verify planar Poisson controls.** EV-06A recovers Laplace at zero charge and the quadratic prescribed-charge plate solution.
+- [ ] **Extend numerical Poisson checks.** Refine cathode mesh and independently check field, potential and integrated charge across target geometries.
+- [x] **Verify classical planar transport reference.** EV-06A recovers the Child–Langmuir profile and the planar Forbes branch; Fortran cross-check and high-voltage extension are separate tasks.
+- [x] **Planar emission/transport scalar reference.** EV-06A solves the FN and MG branches independently.
+- [ ] **Cross-check numerical iteration.** Compare against that scalar root for both laws; reproduce Fortran batch, track residuals and conservation.
+- [x] **Map Laplace validity in the EV-06A classical planar scan.** W, Mo, Pt and W_Li; 5–10,000 nm requested, 1–8 V/nm at 0.05 V/nm steps, ≤5 kV: resolved domains and 1/5/10% crossings are archived.
+- [ ] **Extend the planar map only outside resolved controls.** Validate high-voltage/relativistic transport as required; 5 µm has one sample and 10 µm none in the archived scan. Report field error separately; retain no-crossing and unsupported intervals.
+- [x] **Rounded-tip stationary transport reference.** EV-06B/D and EV-07G–J implement residence-time deposition, energy checks and self-consistent moving paths (three existing MG/WKB laws).
+- [ ] **General rounded-tip validity map.** Reuse those solvers with independent geometry/current/launch sweeps, including elementary FN if testing the FN shortcut. Compare apex field, cap/cone currents, area and optical moments; address uncovered or intercepted flux.
 - [ ] **Extend to a gated Mo Spindt cell and arrays.** Vary gate bias, aperture and pitch. Separate geometric screening from beam overlap by pairing charged and empty gaps at identical voltages. Balance emitted, intercepted and collected currents.
 - [ ] **Test thermal feedback.** Compare cold, prescribed-temperature and coupled heating runs with vacuum charge off and on. Record peak temperature and current at matched bias.
 
 ### Joint validity maps and model selection
 
+[Audit and archived planar cancellation screen](experiments/mv-audit/README.md): 4,276 matched EV-06A samples, zero passes at 20%; do not rerun this grid. Larger domains and continuum roots remain unvalidated. Keep historical four-model comparisons separate from the curved/energy-resolved hierarchy.
+
 - [ ] **MV-07 · Interaction of both effects.** At each matched geometry, gap and bias run Laplace + FN, Laplace + MG, Poisson + FN and Poisson + MG. Recompute the charge self-consistently for each Poisson run. For each law evaluate |I_L − I_P|/|I_P|. Mark cases where FN passes the vacuum tolerance but MG fails. Quantify interaction by ln(I_P,MG/I_P,FN) − ln(I_L,MG/I_L,FN) for positive resolved currents. Check that it vanishes in the zero-charge limit.
-  - [ ] **MV-07A · Locate coincidences.** Sweep bias at fixed gap and work function for planar W, Mo and Pt before testing tips. Write LF, LM, PF and PM for the four positive resolved currents in the order above. Find zeros of G = ln(LF) − ln(PM). Refine sign changes and check minima of |G| for tangencies. Keep no-root cases. Separate formal extrapolations from validated points and require relativistic transport where needed.
+  - [x] **MV-07A.0 · Screen archived planar samples.** [Results](experiments/mv-audit/planar-screen.csv) show no 1–20% coincidence on the resolved EV-06A grid.
+  - [ ] **MV-07A · Locate coincidences in extended validated domains.** Sweep bias at fixed gap and work function for planar W, Mo and Pt before testing tips. Write LF, LM, PF and PM for the four positive resolved currents in the order above. Find zeros of G = ln(LF) − ln(PM). Refine sign changes and check minima of |G| for tangencies. Keep no-root cases. Separate formal extrapolations from validated points and require relativistic transport where needed.
   - [ ] **MV-07B · Measure interval widths.** For ε = 1%, 5%, 10% and 20%, refine both boundaries of every interval satisfying |expm1(G)| ≤ ε. Report bias limits, width, truncation by validity limits and uncertainty under grid and bias refinement.
   - [ ] **MV-07C · Test stability.** Perturb bias, gap, work function and tip radius independently around each match without refitting. Report mismatch at the original bias and shifts or loss of the matching point. Repeat for temperature only with consistent finite-temperature models.
   - [ ] **MV-07D · Diagnose cancellation.** Split G into ln(LF/LM) + ln(LM/PM) and cross-check via PF. Flag strong cancellation when the total passes but both contributions have opposite signs and each separately fails the same relative tolerance beyond numerical uncertainty. Record path dependence. Compare cathode field, potential and charge profiles, dI/dV, surface current distribution, effective area and, when coupled, peak temperature. Export flags to MV-08. MV-09 must reject a shortcut if either individual check fails or remains unresolved.
-- [ ] **MV-08 · Validity maps.** Compare each combination directly with converged Poisson + MG at fixed bias. Map local J and slope against (F, φ), then total current, apex field and area against (bias, gap) by material and geometry. Export all four predictions, signed deviations, numerical uncertainties, validity flags and crossing intervals. Flag cancellation between errors. Require each approximation and the combined result to pass before recommending a simpler model.
-- [ ] **MV-09 · Automatic selection.** Allow independent forced or automatic choices for the barrier and vacuum solver. Default to MG for absolute metal current and start with a configurable 5% current tolerance. Use observable-specific bounds including numerical uncertainty. Fall back to converged Poisson + MG for unvalidated shortcuts within its domain. Return an explicit unsupported or unconverged status elsewhere. Compare decisions with the reference on withheld materials, biases and geometries. Report false acceptances, runtime and reasons for fallback. Enable each geometry only after validation.
+- [ ] **MV-08 · Validity maps.** Retain direct comparisons with converged Poisson + planar MG at fixed bias within the planar domain. Where curvature matters, additionally compare against converged Poisson + curved MG and energy-resolved WKB/Kemble, separately qualifying semiclassical accuracy. Export numerical/launch uncertainty and optical criteria alongside current, slope, field and area. Map local J and slope against (F, φ), then total current, apex field and area against (bias, gap) by material and geometry. Export all four predictions, signed deviations, numerical uncertainties, validity flags and crossing intervals. Flag cancellation between errors. Require each approximation and the combined result to pass before recommending a simpler model.
+- [ ] **MV-09 · Automatic selection.** Allow independent forced or automatic choices for the barrier and vacuum solver. Default to MG for absolute metal current and start with a configurable 5% current tolerance. Use observable-specific bounds including numerical uncertainty. Fall back to the appropriate converged Poisson + validated emission law for unvalidated shortcuts within its domain (planar MG is not a universal reference; use curved/energy-resolved models where justified). Return an explicit unsupported or unconverged status elsewhere. Compare decisions with the reference on withheld materials, biases and geometries. Report false acceptances, runtime and reasons for fallback. Enable each geometry only after validation.
 
 For semiconductors repeat MV-06 through MV-09 with a validated semiconductor emission law and the internal charge controls below. Keep internal Poisson and carrier transport active in production runs. Only the vacuum solver may use the metal study’s Laplace shortcut after separate validation.
 

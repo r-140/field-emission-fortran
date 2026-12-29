@@ -145,8 +145,12 @@ def trace(s,n,groups=12,segments=16,launch=.16):
 
 class LocalEmission:
     """Common EV-06 emission evaluator for fixed and moving sources."""
-    def local_fields(self,law,f,profile_drop,phi=PHI):
+    def local_rings(self,law,f,profile_drop,phi=PHI):
+        """Ring-integrated currents; scalar phi preserves all legacy defaults."""
         s=self.s;n=self.n
+        phi=np.broadcast_to(np.asarray(phi,dtype=float),f.shape)
+        if np.any(~np.isfinite(phi)) or np.any(phi<=0):
+            raise BarrierDomain('invalid_work_function')
         if np.any(f<=0) or np.any(4*Q*f/phi**2>=1):
             raise BarrierDomain('field_outside_common_domain')
         # Local MG uses the same SN action and supply factors as EV-03.
@@ -159,20 +163,23 @@ class LocalEmission:
             cap=[]
             for j in range(n):
                 profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
-                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi)
+                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi[j])
                 if law=='curved_mg':
-                    logj=reference_terms(f[j],phi,quadrature(barrier,self.x[j,-1]))[2]
+                    logj=reference_terms(f[j],phi[j],quadrature(barrier,self.x[j,-1]))[2]
                 elif law=='energy_resolved':
-                    a=curved_supply(f[j],phi,barrier,self.x[j,-1])
+                    a=curved_supply(f[j],phi[j],barrier,self.x[j,-1])
                     logj=a.log_mg+np.log(a.ratios[3])
                 else:
                     raise ValueError(law)
                 # Same ring area in nm², local current density in A/m² -> nA.
                 cap.append(np.exp(logj)*s.area[j]*1e-9)
             cap=np.array(cap)
+        return cap,planar[n:]
+
+    def local_fields(self,law,f,profile_drop,phi=PHI):
+        cap,flank=self.local_rings(law,f,profile_drop,phi)
         group=np.bincount(self.membership,weights=cap,minlength=self.groups)
-        flank=float(planar[n:].sum())
-        return group,flank,f
+        return group,float(flank.sum()),f
 
 
 

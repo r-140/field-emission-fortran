@@ -94,9 +94,10 @@ class Trajectories:
     flight:np.ndarray
     energy_error:float
     min_potential:float
+    impact_r:np.ndarray
 
 
-def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7):
+def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,max_step=.12):
     """Integrate all representatives in the updated potential, until anode hit.
 
     Independent scaled times t_k = tau * flight_guess_k permit simultaneous
@@ -128,12 +129,12 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7)
     last.direction=1;last.terminal=True
     sol=solve_ivp(rhs,(0.,2.5),np.column_stack((starts,vel)).ravel(),
                   method='DOP853',rtol=rtol,atol=rtol*.01,dense_output=True,
-                  events=[event(k) for k in range(n)]+[last],max_step=.12)
+                  events=[event(k) for k in range(n)]+[last],max_step=max_step)
     if not sol.success or any(len(sol.t_events[k])==0 for k in range(n)):
         raise BarrierDomain('trajectory_no_anode_hit')
     # Gauss-Legendre residence time quadrature along the NEW trajectories.
     x,w=roots_legendre(segments)
-    rp=[];zp=[];dt=[];times=[];errors=[];low=[]
+    rp=[];zp=[];dt=[];times=[];errors=[];low=[];impacts=[]
     for k in range(n):
         end=sol.t_events[k][0]
         if end<=0:
@@ -153,8 +154,9 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7)
         errors.append(float(np.max(abs(kin-pot))));low.append(float(pot.min()))
         rp.extend(abs(y[0]));zp.extend(y[1])
         times.append(end*scale[k]);dt.extend(w*end*scale[k]/2)
+        impacts.append(abs(sol.sol(end).reshape(n,4)[k,0]))
     return Trajectories(np.array(rp),np.array(zp),np.array(dt),
-                        np.array(times),max(errors),min(low))
+                        np.array(times),max(errors),min(low),np.array(impacts))
 
 
 class MovingModel(LocalEmission):
@@ -203,7 +205,12 @@ class MovingModel(LocalEmission):
                         np.r_[coeff[self.panel_index]*self.panel_weights,2/np.pi*COULOMB_EV_NM*q])
         return sigma,coeff,field,boundary
 
-    def solve(self,law,applied,delta=CONTACT,resistance=R_SHANK,limit=45,callback=None,initial_current=None):
+    def solve(self,law,applied,delta=CONTACT,resistance=R_SHANK,limit=45,callback=None,initial_current=None,*,
+              iteration_tolerance=2e-4,max_step=.12,diagnostics=None):
+        # Independently adjustable numerical controls; defaults reproduce EV-06D.
+        if not np.all(np.isfinite([iteration_tolerance,max_step])) or min(iteration_tolerance,max_step)<=0:
+            raise ValueError("Invalid convergence controls")
+        position_tolerance=.01*self.soft*iteration_tolerance/2e-4
         p=self.paths
         r=p.r.copy();z=p.z.copy();q=np.zeros(len(r));total=0.
         v=applied-delta
@@ -244,7 +251,7 @@ class MovingModel(LocalEmission):
                 tolerance=max(5e-5*v,1e-5)
                 for attempt in range(3):
                     paths=retrace(field,self.starts,self.normals,flight,self.segments,
-                                  outside=self.outside,rtol=self.rtol*0.1**attempt)
+                                  outside=self.outside,rtol=self.rtol*0.1**attempt,max_step=max_step)
                     if paths.energy_error<=tolerance:
                         break
                 else:
@@ -264,11 +271,17 @@ class MovingModel(LocalEmission):
             err=max(qerr,ierr,terr,pos/self.soft*.02)
             if callback:
                 callback(k+1,qerr,ierr,pos,terr,emitted,paths.energy_error)
-            if max(qerr,ierr,terr)<2e-4 and pos<.01*self.soft:
+            if max(qerr,ierr,terr)<iteration_tolerance and pos<position_tolerance:
                 expected=float(group@paths.flight*NA_FS_TO_ELECTRONS)
                 balance=abs(wanted.sum()-expected)/max(expected,1e-30)
                 displacement=float(np.max(np.hypot(paths.r-p.r,paths.z-p.z)))
                 apex_deficit=float(1-f[0]/(v*self.s.field[0]))
+                if diagnostics is not None:
+                    # Report validated final cap fields, collected represented flux,
+                    # flight times and anode radii; no flank current is invented.
+                    diagnostics(dict(cap_field=f[:self.n].copy(),groups=group.copy(),
+                                     flight=paths.flight.copy(),impact=paths.impact_r.copy(),
+                                     collected_na=float(group.sum())))
                 return dict(status='ok',iterations=k+1,poisson_na=emitted,vacuum_v=v,
                             field_v_nm=float(f[0]),field_deficit=apex_deficit,
                             charge_electrons=float(wanted.sum()),charge_residual=qerr,

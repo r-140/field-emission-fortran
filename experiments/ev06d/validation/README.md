@@ -50,17 +50,18 @@ a very small moving/frozen difference.
 
 ## Results
 
-**Partial results, not a convergence certificate.** The immutable 24 base
-10 nA rows use SciPy. Another 36 base rows at 2 and 50 nA use the optional
-native evaluator. All 60 have resolved fixed points; the 12 base rows at
-50 and 80 nm (2/50 nA, three laws) and all 12 combined refinement rows
-are still missing.
+**Completed base matrix.** The immutable 24 base 10 nA rows use SciPy.
+Another 48 base rows at 2 and 50 nA use the optional native evaluator.
+All 72 have resolved fixed points. The combined 128-panel
+refinement changing source parameters is not complete. The separate
+[three-level independent acceptance](../independent/README.md) passed 24/24
+studies at the two extreme gaps and 10 nA across all three laws.
 
 | Law | Resolved base rows | Maximum absolute moving/frozen current difference |
 |---|---:|---:|
-| Planar MG | 20 | 0.02325% |
-| Curved MG | 20 | 0.01317% |
-| Energy-resolved | 20 | 0.01017% |
+| Planar MG | 24 | 0.038695% |
+| Curved MG | 24 | 0.013165% |
+| Energy-resolved | 24 | 0.010165% |
 
 [Base reference rows](nanogap.csv) · [Summary](summary.csv)
 
@@ -73,7 +74,7 @@ were +0.000154% and −0.05639%, respectively. [Raw controls](controls.csv).
 This is a two-level control of residence-time integration, not an
 independent trajectory integrator or three-level convergence study.
 
-To resume the supplied base rows without recomputing them, initialize an
+To resume the supplied complete base rows for the separate combined source sensitivity without recomputing them, initialize an
 output directory only if it does not already contain results:
 
 ```bash
@@ -89,7 +90,7 @@ The optional C evaluator changes neither the emission law nor the source
 model. Omit `--native` and use a separate output directory for an all-SciPy
 reproduction. Each completed gap/mesh batch is saved. The previously added
 [convergence acceptance runner](../../../docs/experiments/ev-06/ev-06d-convergence-runner.md)
-still requires separate three-level studies with the other discretization
-controls held constant and conversion to its explicit CSV contract.
-Do not pass these two-level or simultaneously refined data off as such
-studies. The formal numerical acceptance remains open.
+accepts the separate [independent studies](../independent/README.md), not these
+two-level or simultaneously refined data. The selected fixed-source scalar
+acceptance is complete; combined source sensitivity and wider independent
+operating-point coverage remain open.

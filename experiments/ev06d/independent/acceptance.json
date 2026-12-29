@@ -1,0 +1,1333 @@
+{
+  "status": "pass",
+  "solver_revision": "b127d401839e37fab71efb63084737645dc52a6a+source-bab6c5c6fb45b487+native",
+  "expected_models": 6,
+  "complete_studies": 24,
+  "expected_studies": 24,
+  "scalar_checker": {
+    "status": "pass",
+    "results": [
+      {
+        "model_id": "5nm_10nA_curved_mg",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.006773307711871115,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.006773320322096301,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0038291414205594535,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.001948174065015703,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0019481770227917205,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.00023596085903232516,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_curved_mg",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 7.850250961939875e-06,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 7.85024947609349e-06,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.984984314261353e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 7.39232087551025e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 7.392317799248466e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.1945376741109882e-07,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_curved_mg",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 8.519286762384983e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 8.519243469633702e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.8694644317945613e-05,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0003096268405917918,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0003096272397111619,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0023626445553071463,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_curved_mg",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 7.74490340826429e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 7.744905034063589e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 5.242848461432324e-10,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_energy_resolved",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.006747108671460491,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0067471230400500595,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0034207040544774864,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0018372204137279517,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0018372235066683087,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0001778460890381911,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_energy_resolved",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 5.597133792232193e-06,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 5.597137991347851e-06,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 2.165951762851362e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_energy_resolved",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 7.92677958902308e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 7.926733831824186e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 8.588478105723626e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.00026979753861299736,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.00026979791351660335,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.002059153187156289,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_energy_resolved",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 3.9639757466565745e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 3.963978720534488e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_planar_mg",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.001179528907620326,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0011795326474473478,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.007016031591052878,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0011241922758349655,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.001124193443795326,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0005395510794565901,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_planar_mg",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 1.2345882506324577e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 1.2345884844772172e-05,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 2.8702463760169484e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_planar_mg",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0006166722459141645,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0006166730544735193,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0004484912873898654,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0004560853433177846,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0004560857121669142,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.004342735685179919,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "5nm_10nA_planar_mg",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 7.708618353822754e-11,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 7.70862055730133e-11,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.93919812689703e-11,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_curved_mg",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.005058411047998931,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.005059428086371383,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0012743736031778693,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0013526967178622872,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.001352931869054404,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.3933055953597535e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_curved_mg",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 3.09567237987007e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 3.0952140362216713e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.8689021216250923e-07,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 3.658377370157785e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 3.65787897475853e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.7923034041824368e-08,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_curved_mg",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.00015665746381250068,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.00015669532902272637,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0004293579809547304,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.00020881290483500475,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.00020884181765920947,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0008562809685075775,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_curved_mg",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 1.7954251642185893e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 1.7954208557807917e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.688235479380547e-10,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_energy_resolved",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.005112785100477396,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.005113924413722045,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0011472058101290488,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0013166663505204974,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0013169238185349657,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 6.45543985869217e-06,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_energy_resolved",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 2.583947429986785e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 2.5811975869280075e-07,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.7127780638808227e-07,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 2.6547405734809426e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 2.654946153616617e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.8244569101631222e-08,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_energy_resolved",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.00014350730772831846,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0001435455602219911,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.00038808266905041234,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.00018737217529684024,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.00018740114803123169,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0007649698275849748,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_energy_resolved",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 1.1798846516269819e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 1.4749699261999474e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_planar_mg",
+        "study": "grid",
+        "levels": [
+          0.03125,
+          0.015625,
+          0.010416666666666666
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.03125",
+            "fine_level": "0.015625",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0001916728053216372,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.00019188918202812694,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0029848059052128414,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.015625",
+            "fine_level": "0.010416666666666666",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0006687130283254872,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0006687871245202321,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 1.090361056324079e-05,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_planar_mg",
+        "study": "iteration",
+        "levels": [
+          0.0008,
+          0.0002,
+          5e-05
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.0008",
+            "fine_level": "0.0002",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 4.60823862271238e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 4.608532230737032e-08,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 6.7467706721298546e-09,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.0002",
+            "fine_level": "5e-05",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 6.390437979202682e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 6.390735870674059e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 2.4110622520605063e-10,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_planar_mg",
+        "study": "launch",
+        "levels": [
+          0.16666666666666666,
+          0.08333333333333333,
+          0.041666666666666664
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.16666666666666666",
+            "fine_level": "0.08333333333333333",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0005687202521467247,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0005687628080440792,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0010795348583561117,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.08333333333333333",
+            "fine_level": "0.041666666666666664",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0003526761715961123,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0003526992384068253,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0019010405219441486,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "model_id": "80nm_10nA_planar_mg",
+        "study": "trajectory",
+        "levels": [
+          0.24,
+          0.12,
+          0.06
+        ],
+        "controls_frozen": true,
+        "comparisons": [
+          {
+            "coarse_level": "0.24",
+            "fine_level": "0.12",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 0.0,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 0.0,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          },
+          {
+            "coarse_level": "0.12",
+            "fine_level": "0.06",
+            "metrics": {
+              "emitted_current_a": {
+                "relative_difference": 5.048923748023655e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "collected_current_a": {
+                "relative_difference": 5.048718377269756e-09,
+                "tolerance": 0.05,
+                "status": "pass"
+              },
+              "apex_field_v_m": {
+                "relative_difference": 5.054497317151103e-10,
+                "tolerance": 0.01,
+                "status": "pass"
+              }
+            }
+          }
+        ],
+        "status": "pass"
+      }
+    ],
+    "note": "Checks adjacent differences; not a proof of asymptotic convergence."
+  }
+}

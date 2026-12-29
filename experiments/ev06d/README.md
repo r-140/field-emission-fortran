@@ -204,3 +204,10 @@ the comparison here is moving Poisson versus frozen Poisson, not
 Poisson versus Laplace. Full-grid and independent launch/mesh refinement,
 and microscopic/discrete transport, remain necessary before certifying
 an automatic solver-selection rule.
+
+## Extended numerical validation
+
+The [complete base extension](validation/README.md) records 72/72 points. The
+[independent acceptance](independent/README.md) records 24/24 passing
+three-level studies at 5 and 80 nm, 10 nA, all three laws. The original
+checked-in 24-row reference above is unchanged.

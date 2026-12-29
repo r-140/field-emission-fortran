@@ -84,6 +84,9 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev07d)
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev07d.py --gaps 5 10 15 20 25 30 50 80 --workers "${EV07D_WORKERS:-2}"
+        preview build/ev07d/profiles.png ;;
     ev07)
         OPENBLAS_NUM_THREADS=1 "$python" viz/ev07.py --cases baseline w110 w110_fixed_contact --levels 10 --workers "${EV07_WORKERS:-1}"
         preview build/ev07/active-fraction.png ;;

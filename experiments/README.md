@@ -99,6 +99,7 @@ bash scripts/experiment.sh intersections
 - [EV-06](ev06/README.md) — exact planar transport and fixed-path tip space-charge response.
 - [EV-06D](ev06d/README.md) — self-consistent re-traced stationary Poisson transport.
 - [EV-07](ev07/README.md) — work function, contact ablation and required uniform active fraction.
+- [EV-07D](ev07d/README.md) — nonuniform work-function maps and electrostatic patch fields.
 
 ## Planned benchmarks
 

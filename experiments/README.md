@@ -21,6 +21,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | How far from the pole does emission extend? | [MV-05](mv05/README.md) | Effective area and current quantiles |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
+| How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |
 | When does FN reproduce the absolute MG density? | [MV-02](mv02.md) | Relative error above a density floor |
 
 Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.

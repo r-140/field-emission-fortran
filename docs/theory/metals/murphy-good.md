@@ -32,7 +32,7 @@ For a quick estimate use $v\simeq1-f+(f/6)\ln f$ and its consistent derivative g
 
 Here $f=0.2782$. The exponential increases the current by about 269 while the supply factor multiplies it by 0.906. The net ratio is about 244. These are approximate model predictions. The [current Fortran routine](../../../src/emission.f90) evaluates elementary FN. Keep the same field and work function when comparing future MG calculations.
 
-[Full derivation, numerical quadrature and tungsten pole](../murphy-good.md) · [Forbes et al. on approximations](https://pmc.ncbi.nlm.nih.gov/articles/PMC8074945/)
+[Curvature of the tunnelling barrier](curved-barrier.md) · [Full derivation, numerical quadrature and tungsten pole](../murphy-good.md) · [Forbes et al. on approximations](https://pmc.ncbi.nlm.nih.gov/articles/PMC8074945/)
 
 ---
 

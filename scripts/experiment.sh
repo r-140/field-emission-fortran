@@ -84,6 +84,9 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev07f)
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev07f.py --axis-check --workers "${EV07F_WORKERS:-2}"
+        preview build/ev07f/currents.png ;;
     ev07e)
         OPENBLAS_NUM_THREADS=1 "$python" viz/ev07e.py --workers "${EV07E_WORKERS:-2}"
         preview build/ev07e/sweep.png ;;

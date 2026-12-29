@@ -29,6 +29,7 @@ Follow an electron from an occupied state in a metal to a measurable tip current
     - [12a. Poisson’s equation and vacuum space charge](theory/electrostatics/poisson.md)
     - [12b. Coupling electrostatics to cold emission](theory/electrostatics/coupling.md)
     - [12c. Contact potential and series loss](theory/electrostatics/voltage-loss.md)
+    - [12d. Vacuum space charge around a metallic tip](theory/electrostatics/tip-space-charge.md)
 13. [Field enhancement and shape](theory/electrostatics/rounded-tip.md)
 14. [Where the current originates](theory/electrostatics/surface-integration.md)
 

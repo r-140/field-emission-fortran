@@ -1,0 +1,4 @@
+law,points,weak_gate_resolved,median_laplace_to_target,median_poisson_to_target,min_poisson_to_target,max_poisson_to_target,median_poisson_to_laplace,passing_5pct,max_prescribed_apex_deficit
+planar_mg,24,24,15909.95655,11594.99588,3396.539028,39652.53639,0.7284532086,0,2.066421783e-05
+curved_mg,24,24,5568.910256,4641.16386,1580.109956,14812.00346,0.8538637952,0,2.233438934e-05
+energy_resolved,24,24,4791.07509,4168.722253,1423.966616,13226.18826,0.8716601304,1,2.216375038e-05

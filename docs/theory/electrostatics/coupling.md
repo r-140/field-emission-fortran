@@ -1,6 +1,6 @@
 # 12b. Coupling electrostatics to cold emission
 
-This chapter describes the [planned experiments](../../../ROADMAP.md#vacuum-space-charge-and-automatic-solver-selection). The existing Laplace solution supplies the control.
+This chapter describes the [planned experiments](../../../ROADMAP.md#vacuum-space-charge-and-automatic-solver-selection). The existing Laplace solution supplies the control. [EV-06](../../../experiments/ev06/README.md) implements the exact planar control and a [fixed-path tip response](tip-space-charge.md); the full trajectory loop described below remains a separate validation task.
 
 ## Which field enters the barrier?
 

@@ -91,6 +91,13 @@ bash scripts/experiment.sh intersections
 
 [Where does the current originate?](surface-profile/README.md) Compare the cap and cone, locate the rings supplying 99% of the current and calculate the effective area.
 
+## Tungsten nanogap model validity
+
+- [EV-04A/B](ev04/README.md) — curvature of the tunnelling barrier.
+- [EV-04C](ev04c/README.md) — validity of the cold MG tangent approximation.
+- [EV-05](ev05/README.md) — contact and Ohmic voltage losses.
+- [EV-06](ev06/README.md) — exact planar transport and fixed-path tip space-charge response.
+
 ## Planned benchmarks
 
 - [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. [EV-01](ev01/README.md) covers the experimental data. [EV-02](ev02/README.md) provides the independent 4 nm calculation; [EV-03](ev03/README.md) probes its geometry sensitivity. Larger measured tip data sets remain open.

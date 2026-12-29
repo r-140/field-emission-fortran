@@ -39,7 +39,7 @@ def field(gap, n, **geometry):
     return normal[:3*n], area[:3*n]
 
 
-def solve_surface(r, z, gap):
+def surface_matrix(r, z, gap):
     dr, dz = np.diff(r), np.diff(z)
     r, z = r[:-1]+dr/2, z[:-1]+dz/2
     ds = np.hypot(dr, dz)
@@ -55,8 +55,13 @@ def solve_surface(r, z, gap):
         matrix += w*block
     matrix[diagonal] += (1+np.log(2))/(2*np.pi)
     matrix *= ds
+    return matrix, 2*np.pi*r*ds
+
+
+def solve_surface(r, z, gap):
+    matrix,area=surface_matrix(r,z,gap)
     # Unit cathode potential magnitude. Surface charge / epsilon0 gives field in V/nm.
-    normal = solve(matrix, np.ones(len(r)))
+    normal = solve(matrix, np.ones(len(area)))
     if not np.all(np.isfinite(normal)) or np.min(normal) < 0:
         raise ValueError("Invalid surface field")
-    return normal, 2*np.pi*r*ds
+    return normal, area

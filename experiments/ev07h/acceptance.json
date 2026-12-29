@@ -1,0 +1,47 @@
+{
+  "status": "fail",
+  "solver_input_sha256": "b2af70e3ce4896afd52ffb834084db16983adbf3cbe02fba0bcd7d59fc0a7497",
+  "expected_configurations": 26,
+  "saved_configurations": 26,
+  "valid_configurations": 26,
+  "expected_studies": 12,
+  "complete_studies": 12,
+  "limits": {
+    "current_rel": 0.01,
+    "charge_rel": 0.01,
+    "suppression_pp": 0.1,
+    "centroid_rel": 0.01,
+    "centroid_floor_nm": 0.01,
+    "cov_rel": 0.02,
+    "axis_ratio_rel": 0.01,
+    "rms_shift_rel": 0.05,
+    "rms_shift_floor_nm": 0.001,
+    "flux_moment_abs": 0.005
+  },
+  "counts": {
+    "status": {
+      "pass": 7,
+      "fail": 5,
+      "incomplete": 0,
+      "invalid": 0
+    },
+    "current_status": {
+      "pass": 12,
+      "fail": 0,
+      "incomplete": 0,
+      "invalid": 0
+    },
+    "charge_status": {
+      "pass": 9,
+      "fail": 3,
+      "incomplete": 0,
+      "invalid": 0
+    },
+    "optics_status": {
+      "pass": 8,
+      "fail": 4,
+      "incomplete": 0,
+      "invalid": 0
+    }
+  }
+}

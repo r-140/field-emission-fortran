@@ -84,6 +84,13 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev07h)
+        campaign="${EV07H_CAMPAIGN:-pilot}"
+        output="build/ev07h-$campaign"
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev07h.py --campaign "$campaign" \
+            --workers "${EV07H_WORKERS:-2}" --output "$output"
+        "$python" scripts/ev07h_report.py "$output"
+        preview "$output/convergence.png" ;;
     ev07g)
         OPENBLAS_NUM_THREADS=1 "$python" viz/ev07g.py --axis-check --compare-fixed --split-laws --workers "${EV07G_WORKERS:-2}"
         preview build/ev07g/currents.png ;;

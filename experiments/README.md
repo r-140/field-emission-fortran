@@ -103,6 +103,7 @@ bash scripts/experiment.sh intersections
 - [EV-07E](ev07e/README.md) — width, contrast, location, matched depression area and patch-aware trajectories.
 - [EV-07F](ev07f/README.md) — non-axisymmetric Fourier BEM, work-function patches and 3D ballistic anode impact.
 - [EV-07G](ev07g/README.md) — stationary 3D Fourier-Poisson, self-consistent moving and fixed paths, beam footprint.
+- [EV-07H](ev07h/README.md) — independent 3D resolution and source sensitivities; separate current, charge and footprint acceptance.
 
 ## Planned benchmarks
 

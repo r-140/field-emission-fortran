@@ -1,0 +1,13 @@
+gap_nm,case,law,study,kind,levels,resolved,attempted,expected,status,current_status,charge_status,optics_status,current_fine_score,charge_fine_score,optics_fine_score
+5,pair,energy_resolved,mesh,numerical,24;32;48,3,3,3,fail,pass,pass,fail,0.3760409670618486,0.8067812977419301,2.2236965502019483
+5,pair,energy_resolved,azimuth,numerical,24;48;72,3,3,3,pass,pass,pass,pass,0.0008396121412964405,0.0018397675298764682,0.0775214713525263
+5,pair,energy_resolved,modes,source_sensitivity,6;8;10,3,3,3,pass,pass,pass,pass,0.0044146336891740445,0.04206392428884875,0.05529422730122906
+5,pair,energy_resolved,groups,numerical,2;4;6,3,3,3,fail,pass,fail,fail,0.27834574381272703,5.540077130024071,11.309000933887814
+5,pair,energy_resolved,angular_groups,numerical,8;12;24,3,3,3,fail,pass,pass,fail,0.005868582748878737,0.055920556958355405,1.897296094933676
+5,pair,energy_resolved,segments,numerical,6;12;18,3,3,3,pass,pass,pass,pass,0.0007612864234591841,0.007254705965631381,0.005642706858040997
+5,pair,energy_resolved,soft_nm,source_sensitivity,0.18;0.12;0.08,3,3,3,pass,pass,pass,pass,0.05443115644849486,0.518412489272424,0.12934764049459674
+5,pair,energy_resolved,launch_nm,source_sensitivity,0.2;0.16;0.12,3,3,3,fail,pass,fail,pass,0.08845156090925808,1.6238104640546067,0.15158929300838722
+5,pair,energy_resolved,max_step,numerical,0.24;0.16;0.08,3,3,3,pass,pass,pass,pass,6.1083392319706135e-06,6.707467858902674e-05,0.008047246621751408
+5,pair,energy_resolved,tolerance,numerical,0.0004;0.0002;0.0001,3,3,3,pass,pass,pass,pass,1.0913985246154777e-08,3.476985366290819e-08,6.181677392191887e-09
+80,single,energy_resolved,groups,numerical,2;4;6,3,3,3,fail,pass,fail,fail,0.14096670876160677,2.6169007998611638,8.06381408158599
+80,single,energy_resolved,modes,source_sensitivity,6;8;10,3,3,3,pass,pass,pass,pass,0.005278356835972762,0.050311483018816716,0.04898530530278848

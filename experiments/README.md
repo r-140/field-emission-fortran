@@ -20,6 +20,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | How does geometry change total FN and MG emission? | [MV-04](mv04/README.md) | Matched fields and surface integrals |
 | How far from the pole does emission extend? | [MV-05](mv05/README.md) | Effective area and current quantiles |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
+| Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | When does FN reproduce the absolute MG density? | [MV-02](mv02.md) | Relative error above a density floor |
 
 Run the commands from the repository root. The Fortran examples and checks use fpm with GNU Fortran.
@@ -89,5 +90,5 @@ bash scripts/experiment.sh intersections
 
 ## Planned benchmarks
 
-- [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. [EV-01](ev01/README.md) covers the experimental data. Independent simulations remain open.
+- [Tungsten nanogap benchmark](tungsten-nanogap.md) — test the effect of anode proximity against measured currents at different gaps. [EV-01](ev01/README.md) covers the experimental data. [EV-02](ev02/README.md) provides the independent 4 nm calculation; [EV-03](ev03/README.md) probes its geometry sensitivity. Larger measured tip data sets remain open.
 - [Gated molybdenum benchmark](molybdenum-gated.md) — compare collected current with gate-voltage measurements. Requires extraction-gate geometry and data import.

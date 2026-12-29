@@ -92,7 +92,7 @@ two CLI configurations and viewed in the Python interface.
 - [ ] Digitize the published tungsten I–V curves and compare the slopes and absolute currents. Report sensitivity to the apex radius and work function.
 - [ ] For a single-crystal tungsten tip, reuse the same surface field to compare emission with a constant work function and with a work function that depends on the local surface orientation relative to the crystal lattice. Compare the surface current density maps, the location of peak emission, and the total currents.
 - [x] [EV-01](experiments/ev01/README.md) · Import Li et al. Fig. 2a–b, verify FN coordinates and compare measured voltages at fixed current.
-- [ ] Predict the [tungsten nanogap](experiments/tungsten-nanogap.md) traces independently across gaps.
+- [ ] Extend the independent [tungsten nanogap](experiments/tungsten-nanogap.md) prediction beyond the 4 nm data set in EV-02.
 - [ ] Import the [gated molybdenum](experiments/molybdenum-gated.md) data and run the comparison once the geometry includes the extraction gate.
 
 ### Geometry, temperature and thermal stability
@@ -107,7 +107,10 @@ two CLI configurations and viewed in the Python interface.
 ### Physical model validity and selection
 
 - [x] [EV-02](experiments/ev02/README.md) · Compare uncorrected FN and cold MG with Li et al. at eight gaps using a sphere-on-cone Laplace solution.
-- [ ] Quantify sensitivity to tip shape, barrier curvature and voltage losses before attributing the discrepancy to a single cause.
+- [x] [EV-03 · Geometry sensitivity](experiments/ev03/README.md) · Reuse the EV-02 electrostatic solver and emission laws. Vary apex radius, flank slope, arc extent and height individually at the EV-01 current-crossing voltages. Independent numerical reference completed; default Fortran reproduction remains open.
+- [ ] Reproduce EV-03 using its unchanged Fortran emission integrator and compare valid rows with the independent reference before closing validation.
+- [ ] **EV-04 · Curved tunnelling barrier.** Keep the reported geometry and voltage fixed. Validate the WKB action and supply correction for an isolated spherical emitter against the planar limit; then use the potential along the surface normal in the nanogap. Separate field variation from the curvature correction to the image interaction, including the anode when relevant. Compare on EV-03's crossing voltages and full EV-02 traces with no empirical correction.
+- [ ] **EV-05 · Voltage losses.** Quantify any independently supported contact potential and series resistance at the same geometry. Distinguish voltage loss from barrier-model error; if fitting is needed, declare a calibration subset and predict withheld gaps and biases without refitting.
 
 Separate the image interaction of a tunnelling electron with the metal from screening by the emitted beam. First prescribe the local normal field, then fix electrode voltages and let the field respond. Use elementary triangular-barrier FN and zero-temperature Murphy–Good (MG) with the Schottky–Nordheim barrier and full prefactor. Hold the supply model and emitting surface fixed. MG provides a comparison within these assumptions.
 

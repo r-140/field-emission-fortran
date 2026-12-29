@@ -84,6 +84,10 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    ev03)
+        OPENBLAS_NUM_THREADS=1 "$python" viz/ev03.py
+        preview build/ev03/radius.png
+        preview build/ev03/sensitivity.png ;;
     convergence)
         stage --example cap_convergence
         run_csv cap_convergence cap-convergence

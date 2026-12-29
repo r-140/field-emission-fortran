@@ -22,7 +22,7 @@ For a future comparison, choose traces for a relatively large tip at different g
 
 ## Implementation
 
-The [single-tip grid](../src/tip_grid.f90) and [normal derivative](../src/normal_field.f90) are starting points. Check mesh clearance at each gap before applying them. A dedicated measurement comparison is pending.
+The [single-tip grid](../src/tip_grid.f90) and [normal derivative](../src/normal_field.f90) are starting points. Check mesh clearance at each gap before applying them. The 4 nm benchmark now uses the dedicated sphere-on-cone BEM in [EV-02](ev02/README.md).
 
 ## Assumptions and trade-offs
 
@@ -30,7 +30,7 @@ Use only overlapping voltage ranges. Record the radius, gap and uncertainty for 
 
 ## Results
 
-[EV-01](ev01/README.md) reproduces measured curves and the authors’ corrected MG series for a 4 nm tip. A comparison with independent project predictions remains open.
+[EV-01](ev01/README.md) reproduces measured curves and the authors’ corrected MG series for a 4 nm tip. [EV-02](ev02/README.md) compares independent FN and MG predictions to the full 4 nm data. [EV-03](ev03/README.md) tests geometry sensitivity at the EV-01 crossing voltages.
 
 ## Conclusion
 

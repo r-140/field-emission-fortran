@@ -4,19 +4,22 @@ from scipy.special import ellipkm1
 from scipy.linalg import solve
 
 
-def panels(n):
+def panels(n, *, radius=4., height=1600., theta=3*np.pi/4, flank_slope=.22, flank_spacing=1.):
     # Lengths in nm. Li et al. Fig. 2 and Methods give R and H/R.
     # Approximate Supplementary Fig. 3 by a 135 degree arc and a 0.22 flank slope.
-    radius, height = 4., 1600.
-    theta = 3*np.pi/4
+    if (not np.all(np.isfinite([radius, height, theta, flank_slope, flank_spacing]))
+            or radius <= 0 or not 0 < theta < np.pi or flank_slope <= 0
+            or flank_spacing <= 0 or height <= radius*(1-np.cos(theta)) or n < 8):
+        raise ValueError("Invalid sphere-on-cone geometry or mesh")
     neck = radius*np.sin(theta)
     length = height-radius*(1-np.cos(theta))
-    base = neck+.22*length
+    base = neck+flank_slope*length
     t = np.linspace(0., 1., n+1)
     angle = theta*t
-    depth = np.geomspace(1., length+1, 2*n+1)-1
+    # Flank clustering length in nm; EV-02 uses the original 1 nm.
+    depth = np.geomspace(flank_spacing, length+flank_spacing, 2*n+1)-flank_spacing
     # Plane of the pole is z=0. Close the cathode with a non-emitting back disk.
-    r = np.r_[radius*np.sin(angle), neck+.22*depth[1:], base*(1-t[1:])]
+    r = np.r_[radius*np.sin(angle), neck+flank_slope*depth[1:], base*(1-t[1:])]
     z = np.r_[radius*(np.cos(angle)-1), -height+length-depth[1:], -height+0*t[1:]]
     return r, z
 
@@ -28,10 +31,10 @@ def kernel(r, dz, source):
     return source*ellipkm1(((r-source)**2+dz**2)/square)/(np.pi*np.sqrt(square))
 
 
-def field(gap, n):
+def field(gap, n, **geometry):
     if gap <= 0 or n < 8:
         raise ValueError("Invalid gap or mesh")
-    r, z = panels(n)
+    r, z = panels(n, **geometry)
     normal, area = solve_surface(r, z, gap)
     return normal[:3*n], area[:3*n]
 

@@ -1,0 +1,13 @@
+{
+  "expected": 3,
+  "attempted": 3,
+  "valid": 3,
+  "archive": 0,
+  "studies": {
+    "pass": 0,
+    "fail": 1,
+    "invalid": 0,
+    "incomplete": 0
+  },
+  "status": "complete"
+}

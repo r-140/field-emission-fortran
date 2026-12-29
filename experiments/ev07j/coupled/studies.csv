@@ -1,0 +1,2 @@
+gap_nm,case,law,study,kind,levels,expected,attempted,resolved,status,current_status,charge_status,optics_status,current_fine_score,charge_fine_score,optics_fine_score
+5,pair,energy_resolved,coupled_source,source_sensitivity,g4/K24/A24/M6;g6/K48/A48/M8;g8/K72/A72/M10,3,3,3,fail,pass,pass,fail,0.010477388223313564,0.20179130626290626,0.6684940291982808

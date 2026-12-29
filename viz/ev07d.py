@@ -50,23 +50,27 @@ def work_map(s,n,case):
     phi[:n]+=sign*(HIGH-LOW)/2*shape
     return MEAN,phi
 
-class PatchModel(WorkFunctionModel):
-    def configure(self,case):
-        # The map and its electrostatic response depend on geometry, not law.
-        if getattr(self,'case',None)==case:return
-        self.case=case;self.ref,self.phi_map=work_map(self.s,self.n,case)
+class PatchBoundary:
+    """Shared EV-07D boundary response for fixed and re-traced paths."""
+    def configure_map(self,ref,phi_map,enabled):
+        self.ref=float(ref);self.phi_map=np.asarray(phi_map,dtype=float)
+        if self.phi_map.shape!=self.s.field.shape or not np.all(np.isfinite(self.phi_map)) or np.any(self.phi_map<=0):
+            raise ValueError('invalid vacuum-level map')
         n=self.n;s=self.s
         self.patch_field=np.zeros(3*n);self.patch_profile=np.zeros_like(self.unit[:,1:])
         self.patch_path=np.zeros_like(self.paths.r);self.patch_boundary_residual=0.
         self.patch_field_sensitivity=0.
         self.patch_reference_field=np.zeros(3*n)
-        if not case.endswith('_patch'):return
+        self.patch_coeff=np.zeros_like(s.field)
+        self.patch_launch_surface_drop=np.zeros(self.groups)
+        if not enabled:return
         # D = phi_ref-U_vac (numerical volts); D(s)=-delta_phi, D(anode)=Vvac.
         # Solve the linear single-layer response to the boundary voltage jump.
         # Positive local work function means negative D on the surface.
         rn,zn=panels(n);mat,_=surface_matrix(rn,zn,self.gap)
         dphi=self.phi_map-self.ref
         coeff=solve(mat,dphi)
+        self.patch_coeff=coeff
         self.patch_boundary_residual=float(np.max(abs(mat@coeff-dphi)))
         # Reuse the same panel quadrature as the reference potential. A single
         # layer with a nonconstant boundary does NOT have field=surface charge:
@@ -98,7 +102,17 @@ class PatchModel(WorkFunctionModel):
         # vacuum-level offset (not the cap mean) in the kinetic energy.
         picks=[np.flatnonzero(self.membership==j)[np.sum(self.membership==j)//2]
                for j in range(self.groups)]
+        self.patch_launch_surface_drop=-dphi[picks]
         self.patch_path=patch.drop(self.paths.r,self.paths.z)+dphi[picks][self.paths.group]
+
+
+
+class PatchModel(PatchBoundary,WorkFunctionModel):
+    def configure(self,case):
+        # The map and its electrostatic response depend on geometry, not law.
+        if getattr(self,'case',None)==case:return
+        self.case=case;ref,phi_map=work_map(self.s,self.n,case)
+        self.configure_map(ref,phi_map,case.endswith('_patch'))
 
     def local_at(self,law,v,q,phi):
         n=self.n;s=self.s

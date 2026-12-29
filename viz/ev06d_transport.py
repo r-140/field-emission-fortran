@@ -97,7 +97,7 @@ class Trajectories:
     impact_r:np.ndarray
 
 
-def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,max_step=.12):
+def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,max_step=.12,surface_drop=None):
     """Integrate all representatives in the updated potential, until anode hit.
 
     Independent scaled times t_k = tau * flight_guess_k permit simultaneous
@@ -109,7 +109,12 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,
     n=len(starts);scale=np.asarray(flight_guess)
     if np.any(scale<=0) or not np.all(np.isfinite(scale)):
         raise BarrierDomain('invalid_flight_guess')
-    u=field.drop(starts[:,0],starts[:,1])
+    # D(s_k) is the local vacuum-side boundary value. Each launch group
+    # conserves K-D+D(s_k), not K-D when the work function is nonuniform.
+    origins=np.zeros(n) if surface_drop is None else np.asarray(surface_drop,dtype=float)
+    if origins.shape!=(n,) or not np.all(np.isfinite(origins)):
+        raise ValueError('invalid launch surface potential')
+    u=field.drop(starts[:,0],starts[:,1])-origins
     if np.any(u<=0) or not np.all(np.isfinite(u)):
         raise BarrierDomain('nonpositive_launch_energy')
     vel=np.sqrt(2*ACCEL*u)[:,None]*normals
@@ -147,7 +152,7 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,
         yr=sol.sol(sample).reshape(n,4,len(sample))[k]
         if outside is not None and not outside(yr[0],yr[1]):
             raise BarrierDomain('trajectory_cathode_hit')
-        pot=field.drop(yr[0],yr[1])
+        pot=field.drop(yr[0],yr[1])-origins[k]
         kin=(yr[2]**2+yr[3]**2)/(2*ACCEL)
         if np.any(pot<=0) or not np.all(np.isfinite(pot)):
             raise BarrierDomain('nonpositive_transport_energy')
@@ -205,6 +210,15 @@ class MovingModel(LocalEmission):
                         np.r_[coeff[self.panel_index]*self.panel_weights,2/np.pi*COULOMB_EV_NM*q])
         return sigma,coeff,field,boundary
 
+    def emission(self,law,f,profile_drop):
+        return self.local_fields(law,f,profile_drop)
+
+    def launch_surface_drop(self):
+        return None
+
+    def empty_apex_field(self,v):
+        return v*self.s.field[0]
+
     def solve(self,law,applied,delta=CONTACT,resistance=R_SHANK,limit=45,callback=None,initial_current=None,*,
               iteration_tolerance=2e-4,max_step=.12,diagnostics=None):
         # Independently adjustable numerical controls; defaults reproduce EV-06D.
@@ -224,7 +238,7 @@ class MovingModel(LocalEmission):
             if v<=0:
                 return dict(status='nonpositive_vacuum_voltage',iterations=0)
             try:
-                group,flank,_=self.local_fields(law,v*self.s.field[:3*self.n],lambda:v*self.unit[:,1:])
+                group,flank,_=self.emission(law,v*self.s.field[:3*self.n],lambda:v*self.unit[:,1:])
             except BarrierDomain as ex:
                 return dict(status=str(ex),iterations=0)
             q=NA_FS_TO_ELECTRONS*group[self.group]*(total/(group.sum()+flank))*p.dt/np.sqrt(v)
@@ -240,7 +254,7 @@ class MovingModel(LocalEmission):
                 def profile():
                     response=self.influence@sigma-ring_kernel(self.pr,self.pz,r,z,self.gap,self.soft)@q
                     return v*self.unit[:,1:]+response.reshape(self.n,-1)
-                group,flank,f=self.local_fields(law,coeff[:3*self.n],profile)
+                group,flank,f=self.emission(law,coeff[:3*self.n],profile)
                 emitted=group.sum()+flank
                 if not np.isfinite(emitted) or emitted<=0:
                     raise BarrierDomain('invalid_emission_current')
@@ -251,7 +265,8 @@ class MovingModel(LocalEmission):
                 tolerance=max(5e-5*v,1e-5)
                 for attempt in range(3):
                     paths=retrace(field,self.starts,self.normals,flight,self.segments,
-                                  outside=self.outside,rtol=self.rtol*0.1**attempt,max_step=max_step)
+                                  outside=self.outside,rtol=self.rtol*0.1**attempt,max_step=max_step,
+                                  surface_drop=self.launch_surface_drop())
                     if paths.energy_error<=tolerance:
                         break
                 else:
@@ -275,12 +290,13 @@ class MovingModel(LocalEmission):
                 expected=float(group@paths.flight*NA_FS_TO_ELECTRONS)
                 balance=abs(wanted.sum()-expected)/max(expected,1e-30)
                 displacement=float(np.max(np.hypot(paths.r-p.r,paths.z-p.z)))
-                apex_deficit=float(1-f[0]/(v*self.s.field[0]))
+                apex_deficit=float(1-f[0]/self.empty_apex_field(v))
                 if diagnostics is not None:
                     # Report validated final cap fields, collected represented flux,
                     # flight times and anode radii; no flank current is invented.
                     diagnostics(dict(cap_field=f[:self.n].copy(),groups=group.copy(),
                                      flight=paths.flight.copy(),impact=paths.impact_r.copy(),
+                                     r=paths.r.copy(),z=paths.z.copy(),
                                      collected_na=float(group.sum())))
                 return dict(status='ok',iterations=k+1,poisson_na=emitted,vacuum_v=v,
                             field_v_nm=float(f[0]),field_deficit=apex_deficit,

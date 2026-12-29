@@ -100,6 +100,7 @@ bash scripts/experiment.sh intersections
 - [EV-06D](ev06d/README.md) — self-consistent re-traced stationary Poisson transport.
 - [EV-07](ev07/README.md) — work function, contact ablation and required uniform active fraction.
 - [EV-07D](ev07d/README.md) — nonuniform work-function maps and electrostatic patch fields.
+- [EV-07E](ev07e/README.md) — width, contrast, location, matched depression area and patch-aware trajectories.
 
 ## Planned benchmarks
 

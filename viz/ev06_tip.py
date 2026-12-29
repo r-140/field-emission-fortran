@@ -230,6 +230,10 @@ class Model(LocalEmission):
         dt=p.dt*np.sqrt(p.unit_drop/potential)
         return NA_FS_TO_ELECTRONS*group[p.group]*dt,dt,potential
 
+    def screening_deficits(self,v,q,f):
+        return (float(np.max(abs(self.path_response@q)/(v*self.paths.unit_drop))),
+                float(1-f[0]/(v*self.s.field[0])))
+
     def solve(self,law,applied,delta=CONTACT,resistance=R_SHANK,limit=35):
         q=np.zeros(len(self.paths.r));total=0.
         mixing=.65
@@ -255,8 +259,7 @@ class Model(LocalEmission):
             if max(charge_error,ierror)<2e-4:
                 # The fixed paths are considered a weak-charge approximation
                 # only. Record how much the potential/surface field changed.
-                potential_deficit=float(np.max(abs(self.path_response@q)/(v*self.paths.unit_drop)))
-                field_deficit=float(1-f[0]/(v*self.s.field[0]))
+                potential_deficit,field_deficit=self.screening_deficits(v,q,f)
                 return dict(status='ok' if potential_deficit<=.15 and field_deficit<=.1 else 'strong_charge_frozen_path',
                             iterations=k+1,poisson_na=emitted,vacuum_v=v,field_v_nm=f[0],
                             field_deficit=field_deficit,path_potential_deficit=potential_deficit,

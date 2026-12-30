@@ -84,6 +84,21 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv07cd|mv07cd-planar)
+        output="build/mv07cd"
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv07cd_planar.py --output "$output"
+        if [[ "$action" == mv07cd-planar ]]; then
+            "$python" viz/mv07cd_report.py "$output" --planar-only
+        else
+            tip_args=()
+            if [[ "${MV07CD_BASE_ONLY:-0}" == 1 ]]; then tip_args+=(--base-only); fi
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv07_tip.py --native \
+                --workers "${MV07CD_WORKERS:-2}" --output "$output" "${tip_args[@]}"
+            "$python" viz/mv07cd_report.py "$output"
+            preview "$output/tip-cancellation.png"
+        fi
+        preview "$output/planar-profiles.png"
+        preview "$output/planar-sensitivity.png" ;;
     mv07)
         output="build/mv07"
         OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv07_planar.py --output "$output"

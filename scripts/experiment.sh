@@ -84,6 +84,13 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv08b2)
+        campaign="${MV08B2_CAMPAIGN:-report}"
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv08b2.py \
+            --campaign "$campaign" --workers "${MV08B2_WORKERS:-2}"
+        output="build/mv08b2"
+        if [[ "$campaign" == report ]]; then output="$output/archive-report"; fi
+        if [[ -s "$output/optics.png" ]]; then preview "$output/optics.png"; fi ;;
     mv08b)
         campaign="${MV08B_CAMPAIGN:-pilot}"
         output="build/mv08b-$campaign"

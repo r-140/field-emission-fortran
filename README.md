@@ -46,6 +46,14 @@ bash scripts/experiment.sh planar
 
 The script saves the three plots to `build/planar-emission.png`. On Ubuntu, if creating the environment fails because `ensurepip` is unavailable, install `python3-venv` and retry.
 
+### Run the Python regression tests
+
+Use `bash scripts/experiment.sh test-python` after setup. This selects
+the same interpreter as the experiments, including the project `.venv`
+when present. To inspect the archived high-field study, run
+`bash scripts/experiment.sh mv08b3`. See [MV-08B.3](experiments/mv08b3/README.md)
+for recomputation options.
+
 ### Verify the Planar Model
 
 The test sweeps 1–5 GV/m at a fixed work function of 4.5 eV. It checks that current density increases with field, the slope between each pair of adjacent Fowler–Nordheim points agrees with the analytical slope, and the 3 GV/m result matches the reference value above.

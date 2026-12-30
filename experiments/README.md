@@ -25,6 +25,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Where do the approximations agree, and what is unresolved? | [MV-08A](mv08/README.md) | Evidence-qualified validity atlas; local slopes, four-model paths, energy-resolved planar controls and separate curved/terminal comparisons |
 | How does the curved barrier change moving-charge emission and optics? | [MV-08B](mv08b/README.md) | Eight fixed-vacuum models, independent refinement and voltage derivatives; unresolved high-field repeats retained |
 | Does trajectory grouping bias the spot radius? | [MV-08B.2](mv08b2/README.md) | Adaptive quadrature, all-ring controls, four high-field repeats and fixed-voltage 5% current crossings |
+| Which high-field controls change the local field and total current? | [MV-08B.3](mv08b3/README.md) | Matched legacy and adaptive trajectories, individual numerical controls and fixed-position cap fields |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

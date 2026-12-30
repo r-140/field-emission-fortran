@@ -166,12 +166,12 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,
 
 class MovingModel(LocalEmission):
     """New decorator. Reuse LocalEmission.local_fields without changing its laws."""
-    def __init__(self,gap,n=64,groups=12,segments=16,launch=.16,soft=.12,rtol=1e-7):
+    def __init__(self,gap,n=64,groups=12,segments=16,launch=.16,soft=.12,rtol=1e-7,*,profile_samples=129):
         if gap<=0 or n<8 or not 1<=groups<=n or segments<2 or min(launch,soft,rtol)<=0:
             raise ValueError('Invalid geometry or trajectory resolution')
         self.gap=gap;self.n=n;self.groups=groups;self.segments=segments
         self.launch=launch;self.soft=soft;self.rtol=rtol
-        self.s,self.x,self.unit,self.profiles=cap_profiles(gap,n)
+        self.s,self.x,self.unit,self.profiles=cap_profiles(gap,n,samples=profile_samples)
         s=self.s;self.images=image_profiles(s,self.x,n,gap)
         self.rn,self.zn=panels(n);self.matrix,_=surface_matrix(self.rn,self.zn,gap)
         self.lu=lu_factor(self.matrix)
@@ -220,10 +220,12 @@ class MovingModel(LocalEmission):
         return v*self.s.field[0]
 
     def solve(self,law,applied,delta=CONTACT,resistance=R_SHANK,limit=45,callback=None,initial_current=None,*,
-              iteration_tolerance=2e-4,max_step=.12,diagnostics=None):
+              iteration_tolerance=2e-4,max_step=.12,diagnostics=None,initial_mixing=.85):
         # Independently adjustable numerical controls; defaults reproduce EV-06D.
         if not np.all(np.isfinite([iteration_tolerance,max_step])) or min(iteration_tolerance,max_step)<=0:
             raise ValueError("Invalid convergence controls")
+        if not np.isfinite(initial_mixing) or not .15<=initial_mixing<=1.:
+            raise ValueError('Invalid initial mixing')
         position_tolerance=.01*self.soft*iteration_tolerance/2e-4
         p=self.paths
         r=p.r.copy();z=p.z.copy();q=np.zeros(len(r));total=0.
@@ -243,7 +245,7 @@ class MovingModel(LocalEmission):
                 return dict(status=str(ex),iterations=0)
             q=NA_FS_TO_ELECTRONS*group[self.group]*(total/(group.sum()+flank))*p.dt/np.sqrt(v)
         flight=p.flight_fs_at_1v/np.sqrt(v)
-        mixing=.85;last=np.inf
+        mixing=initial_mixing;last=np.inf
         for k in range(limit):
             v=applied-delta-resistance*total*1e-9
             if v<=0:

@@ -165,9 +165,11 @@ class LocalEmission:
                 profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
                 barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi[j])
                 if law=='curved_mg':
-                    logj=reference_terms(f[j],phi[j],quadrature(barrier,self.x[j,-1]))[2]
+                    logj=reference_terms(f[j],phi[j],quadrature(barrier,self.x[j,-1],getattr(self,'action_order',64)))[2]
                 elif law=='energy_resolved':
-                    a=curved_supply(f[j],phi[j],barrier,self.x[j,-1])
+                    a=curved_supply(f[j],phi[j],barrier,self.x[j,-1],
+                                    order=getattr(self,'energy_order',32),
+                                    action_order=getattr(self,'action_order',64))
                     logj=a.log_mg+np.log(a.ratios[3])
                 else:
                     raise ValueError(law)

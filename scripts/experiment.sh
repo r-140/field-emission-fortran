@@ -84,6 +84,17 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv08b)
+        campaign="${MV08B_CAMPAIGN:-pilot}"
+        output="build/mv08b-$campaign"
+        retry_args=()
+        if [[ "${MV08B_RETRY:-0}" == 1 ]]; then retry_args+=(--retry); fi
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv08b.py --native \
+            --campaign "$campaign" --workers "${MV08B_WORKERS:-2}" --timeout "${MV08B_TIMEOUT:-300}" \
+            --output "$output" "${retry_args[@]}"
+        for image in hierarchy sensitivity three-level derivatives; do
+            if [[ -s "$output/$image.png" ]]; then preview "$output/$image.png"; fi
+        done ;;
     mv08)
         output="build/mv08"
         OPENBLAS_NUM_THREADS=1 "$python" viz/mv08.py --output "$output"

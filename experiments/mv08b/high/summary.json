@@ -1,0 +1,12 @@
+{
+  "expected_runs": 8,
+  "status_counts": {
+    "ok": 4,
+    "timeout": 4
+  },
+  "baseline_law_runs": 4,
+  "sensitivity_studies_requested": 0,
+  "sensitivity_studies_resolved": 0,
+  "two_step_derivatives": 0,
+  "all_shortcuts_unqualified": true
+}

@@ -253,3 +253,5 @@ coverage and refine genuine threshold crossings; the additional
 semiclassical transmission validation remains separate. Only after
 those checks should MV-09 enable automatic selection for the qualified
 domains. All earlier EV and MV experiments remain available unchanged.
+
+The [MV-08B pilot and selected qualification studies](../mv08b/README.md) now provide the eight-model rounded-tip hierarchy at fixed vacuum voltage. The optical and high-field extensions remain open.

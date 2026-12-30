@@ -1,0 +1,15 @@
+gap_nm,nominal_first_ring_v_nm,study,voltage_v,mesh,reference_scope,metric,laplace_fn,laplace_planar_mg,laplace_curved_mg,laplace_energy_resolved,poisson_fn,poisson_planar_mg,poisson_curved_mg,poisson_energy_resolved
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,current_na,19617.3244548,1910605.33895,1028645.45152,824097.861694,19005.8182979,645569.402204,445666.783946,407463.345789
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,collected_na,19613.2418885,1909745.63304,1027785.74561,823238.15578,19001.8154488,645150.470113,445126.250899,406900.118148
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,first_ring_v_nm,13.0000000007,13.0000000007,13.0000000007,13.0000000007,12.9357315052,10.941534296,11.5098831139,11.6462930884
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,area_nm2,51.101965667,55.42995661,50.2054325549,52.4269223172,51.2639463781,58.1928627078,53.3300290767,54.6276052908
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,spot_rms_nm,93.7417749032,98.1897076925,91.8700099544,93.6726972689,94.1113237586,109.485242079,100.036430338,100.12182299
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,spot_r90_nm,155.956219983,155.956219983,155.956219983,155.956219983,156.156712097,162.517346587,160.868184717,160.394162685
+80,13,base,79.28545186,32,curved_semiclassical_fixed_vacuum_not_exact_scattering,weighted_flight_fs,26.2764011321,26.897557224,26.0363134541,26.2918925481,26.340245702,28.9607874502,27.480816251,27.46752157
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,current_na,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,collected_na,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,first_ring_v_nm,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,area_nm2,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,spot_rms_nm,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,spot_r90_nm,,,,,,,,
+80,13,high_combined,79.28545186,64,curved_semiclassical_fixed_vacuum_not_exact_scattering,weighted_flight_fs,,,,,,,,

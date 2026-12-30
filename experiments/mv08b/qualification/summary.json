@@ -1,0 +1,11 @@
+{
+  "expected_runs": 24,
+  "status_counts": {
+    "ok": 24
+  },
+  "baseline_law_runs": 4,
+  "sensitivity_studies_requested": 20,
+  "sensitivity_studies_resolved": 20,
+  "two_step_derivatives": 0,
+  "all_shortcuts_unqualified": true
+}

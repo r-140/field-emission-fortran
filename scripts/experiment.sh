@@ -90,6 +90,14 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv08b4)
+        campaign="${MV08B4_CAMPAIGN:-report}"
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv08b4.py \
+            --campaign "$campaign" --workers "${MV08B4_WORKERS:-2}"
+        case "$campaign" in
+            report) preview build/mv08b4/archive-report/comparison.png ;;
+            all) preview build/mv08b4/comparison.png ;;
+        esac ;;
     mv08b3)
         campaign="${MV08B3_CAMPAIGN:-report}"
         OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv08b3.py \

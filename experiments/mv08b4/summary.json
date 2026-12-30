@@ -1,0 +1,28 @@
+{
+  "high_field": {
+    "ok": 40
+  },
+  "materials": {
+    "ok": 48
+  },
+  "reference": {
+    "cap_checks": 44,
+    "max_cap_relative": 2.17914575273e-12,
+    "planar_points": 492,
+    "max_planar_relative": 1.11563315469e-07,
+    "max_absolute_theta": 7.46923523032e-10,
+    "slope_pairs": 144,
+    "max_relative_slope": 5.83649373276e-09,
+    "crossings": {
+      "no_sampled_crossing": 16,
+      "verified": 20
+    }
+  },
+  "gauss": {
+    "within_screen": 40
+  },
+  "legacy": {
+    "within_screen": 34,
+    "outside_screen": 6
+  }
+}

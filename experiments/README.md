@@ -22,6 +22,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | When does Laplace cease to approximate Poisson? | [MV-06](mv06/README.md) | Classical planar threshold roots and paired tip pilot |
 | Can barrier and space-charge errors compensate? | [MV-07](mv07/README.md) | Four-model roots and tolerance windows; ideal relativistic planar extension |
 | Does matched current imply matched physics? | [MV-07C/D](mv07cd/README.md) | Perturbed roots, slopes, field and charge profiles, rounded-tip screen |
+| Where do the approximations agree, and what is unresolved? | [MV-08A](mv08/README.md) | Evidence-qualified validity atlas; local slopes, four-model paths, energy-resolved planar controls and separate curved/terminal comparisons |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

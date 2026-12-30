@@ -1,0 +1,40 @@
+{
+  "campaigns": {
+    "axis_terminal": 24,
+    "classical_ER_control": 64,
+    "curved_nanogap_empty": 48,
+    "geometry_empty": 20,
+    "ideal_planar_roots": 15,
+    "isolated_curved_barrier": 203,
+    "local_planar": 800,
+    "patchy_terminal": 2,
+    "planar_grid": 9072,
+    "rounded_tip_four": 19
+  },
+  "comparisons": 190456,
+  "four_model_metric_rows": 36714,
+  "four_model_points": 9170,
+  "joint_5pct": {
+    "hold_incomplete_or_sensitive": 1,
+    "reject_in_screen": 9169
+  },
+  "points": 10267,
+  "recommended_shortcuts": 0,
+  "source_sha256": {
+    "ev04c/boundaries.csv": "90068683b537c44a0c67a9cf7fa72797c83066507659202ae97a74cd95937550",
+    "ev04c/nanogap.csv": "4e4bb991ab3b3a56c07cb89c77fe4bb5a34725cf5bd5b5d52a5fa4c9d110398d",
+    "ev04c/planar.csv": "161e849eca2bbc4fcfff9f3eb38b41b43ec315f81c6e3b64a4873a90e3fafd28",
+    "ev04c/sphere.csv": "0d37836cbb5077dd2ee7eea26008b191cad61e85f4e2935fb4dc8e0264d02dc0",
+    "mv05/grid.csv": "672540fe6537d9e661d93eaf839214033dffdfb729cf57cc25cb81a5bae28caf",
+    "mv06/archived-3d.csv": "d8e6195cc207bd5870317841f15c22b99f6ce4f11885b9badde7402e77e09450",
+    "mv06/archived-axis.csv": "d03115c5c1ffd54445016690cc309fb1646ff3c1179e1b81425dc5480c8a8cbb",
+    "mv06/planar-intervals.csv": "de92eb11030926a358e18eb9ad8832d6a0b328691723bcf49c100b7f0c568da2",
+    "mv06/tip-pairs.csv": "0739545e6cf3ede201d3b33acbc65eaa0cac347d7dbb8dde4b3111b91750d3ed",
+    "mv07/intervals.csv": "ef2cb8dbbf5ea90bf06951db44400cd289e40c7e8eb5f25aeea0d92ad70dfeeb",
+    "mv07/roots.csv": "2ff375a9d997b8a1970f8ebf3c12fb687126d02c9d7a95389db710ac9be37de0",
+    "mv07/samples.csv.gz": "22e2d2b270d5d3eab1deb708e2a5f9ae3847524b1660e9c374fe23abfcedd4f6",
+    "mv07cd/new-tip-runs.csv": "7542ed7979e627e72834ad0ea08d1ba712957ee8c6b16ede0fd106bd2b4f06f5",
+    "mv07cd/planar-diagnostics.csv": "e46683a711ba0ee39a07b992492fc78fca829163d5e211201b64ff65ccfe4c0f",
+    "mv07cd/tip-cancellation.csv": "0f1409ee3e80233b883ffb343fca54050271f787f9b664561ab8e333b30c9809"
+  }
+}

@@ -38,14 +38,14 @@ def log_emission(field,phi,law):
     raise ValueError(law)
 
 
-def solve_planar(v,d_nm,phi,law):
+def solve_planar(v,d_nm,phi,law,*,emission_fn=log_emission):
     field=v/d_nm
-    jl=log_emission(field,phi,law)
+    jl=emission_fn(field,phi,law)
     jcl=child_langmuir(v,d_nm)
     # Solve for field deficit instead of theta near 1. This keeps tiny
     # weak-screening effects resolvable even when 1-theta rounds to zero.
     def resid(delta):
-        return np.exp(log_emission((1-delta)*field,phi,law)-np.log(jcl))-(
+        return np.exp(emission_fn((1-delta)*field,phi,law)-np.log(jcl))-(
             3*delta*(1+np.sqrt(4-3*delta))**2/(4*(2+np.sqrt(4-3*delta))))
     # For very small emission use the weak-limit deficit in the floating
     # point domain where subtracting it from 1 loses precision.
@@ -54,7 +54,7 @@ def solve_planar(v,d_nm,phi,law):
         delta=delta0
     else:
         delta=brentq(resid,0.,1.,xtol=1e-15,rtol=1e-14)
-    jp=log_emission((1-delta)*field,phi,law)
+    jp=emission_fn((1-delta)*field,phi,law)
     return dict(theta=1-delta,field_deficit=delta,log_laplace=jl,log_poisson=jp,
                 jcl_a_m2=jcl,j_poisson_over_cl=np.exp(jp-np.log(jcl)),
                 relative_error=np.expm1(jl-jp))

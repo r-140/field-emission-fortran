@@ -1,0 +1,26 @@
+{
+  "expected": 13,
+  "attempted": 13,
+  "valid": 13,
+  "recomputed": 9,
+  "archived_targets": 4,
+  "control_records": 10,
+  "limits": {
+    "current_rel": 0.01,
+    "charge_rel": 0.01,
+    "suppression_pp": 0.1,
+    "centroid_rel": 0.01,
+    "centroid_floor_nm": 0.01,
+    "cov_rel": 0.02,
+    "axis_ratio_rel": 0.01,
+    "rms_shift_rel": 0.05,
+    "rms_shift_floor_nm": 0.001,
+    "flux_moment_abs": 0.005
+  },
+  "status_counts": {
+    "pass": 5,
+    "fail": 0,
+    "invalid": 0,
+    "incomplete": 0
+  }
+}

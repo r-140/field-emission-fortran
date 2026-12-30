@@ -107,6 +107,7 @@ bash scripts/experiment.sh intersections
 - [EV-07I](ev07i/README.md) — flux-weighted and adaptive launch quadrature compared with the midpoint source.
 - [EV-07J](ev07j/README.md) — unmerged angular sectors, independent and coupled source refinement, and second-moment leverage of peripheral emission.
 - [EV-07K](ev07k/README.md) — positive two-node moment quadrature and footprint-leverage adaptation at equal trajectory budgets.
+- [EV-07L](ev07l/README.md) — independent and coupled refinement of the moment quadrature with unmerged azimuthal cells, fixed charge harmonics, and long-gap checks.
 - [MV series audit](mv-audit/README.md) — review remaining model-validity tasks and screen the existing EV-06A planar grid for error cancellation.
 
 ## Planned benchmarks

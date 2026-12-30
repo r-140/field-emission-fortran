@@ -1,0 +1,6 @@
+gap_nm,case,law,study,quadrature,levels,expected,attempted,resolved,status,current_status,charge_status,optics_status,current_fine_score,charge_fine_score,optics_fine_score
+5,pair,energy_resolved,meridian_unmerged,moment,G4/K24/A24/M6;G6/K24/A24/M6;G8/K24/A24/M6,3,3,3,pass,pass,pass,pass,0.0011126280574143377,0.010570257634179292,0.11137530076622548
+5,pair,energy_resolved,azimuth_unmerged,moment,G4/K24/A24/M6;G4/K36/A36/M6;G4/K48/A48/M6,3,3,3,pass,pass,pass,pass,0.00066653727010568,0.001743896779040819,0.010252789675285756
+5,pair,energy_resolved,coupled_unmerged,moment,G4/K24/A24/M6;G6/K36/A36/M6;G8/K48/A48/M6,3,3,3,pass,pass,pass,pass,0.0017609893923873205,0.010634098250750235,0.11398006886936983
+5,pair,energy_resolved,merged_meridian,moment,G4/K24/A12/M6;G6/K24/A12/M6;G8/K24/A12/M6,3,3,3,pass,pass,pass,pass,0.0006906516035217603,0.006560983545567112,0.1127080560489833
+80,single,energy_resolved,long_gap_merged,moment,G4/K24/A12/M6;G6/K24/A12/M6;G8/K24/A12/M6,3,3,3,pass,pass,pass,pass,0.0012649954322997237,0.012036330745979207,0.18952060590121206

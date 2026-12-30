@@ -59,4 +59,47 @@ It connects $j(0)=1$ to $j(1)=0$. Near unity use the equivalent expression $3(1-
 
 [Forbes (2008), exact planar field reduction](https://scixplorer.org/abs/2008JAP...104h4303F/abstract)
 
+
+## Relativistic planar extension
+
+For large vacuum voltage, the nonrelativistic speed formula can exceed
+the speed of light. Keep the same steady, longitudinal, zero-injection-energy
+assumptions, but use relativistic energy conservation. With $V_r=m_ec^2/e$
+and $a=V/V_r$,
+
+$$
+p(V)=m_ec\sqrt{a(2+a)},\qquad
+v(V)=c\frac{\sqrt{a(2+a)}}{1+a}.
+$$
+
+Since $d(\gamma m_ec^2)/dp=v$ and $d(\gamma m_ec^2)=e\,dV$,
+$dV/v=dp/e$. Integrate the same Poisson equation $V''=J/(\epsilon_0 v)$:
+
+$$
+F(V)^2=F_c^2+\frac{2J}{\epsilon_0 e}p(V).
+$$
+
+For $F_L=V_a/d$, $U=V/V_a$, $\theta=F_c/F_L$,
+$S=2Jp(V_a)/(\epsilon_0 eF_L^2)$ and
+$h(U)=p(V_aU)/p(V_a)$, the voltage boundary condition is
+
+$$
+\int_0^1\frac{dU}{\sqrt{\theta^2+S h(U)}}=1.
+$$
+
+At low voltage $h(U)\to\sqrt U$, recovering the classical branch above.
+For an imposed zero-cathode-field space-charge-limited current,
+$S_{CL}=[\int_0^1 h(U)^{-1/2}dU]^2$.
+As $V_a/V_r\to\infty$, $h(U)\to U$, so $S_{CL}\to4$ and
+$J_{CL}\sim 2\epsilon_0 c V_a/d^2$. At the physical emission fixed point,
+use $J=J_{\rm emission}(\theta F_L)$ rather than imposing $J_{CL}$.
+
+In [MV-07](../../../experiments/mv07/README.md), the substitution $U=t^4$
+regularizes the cathode endpoint. Separate adaptive quadrature verifies
+gap length and the charge balance
+$J\int_0^d dx/v=\epsilon_0(F_a-F_c)$. This is an ideal electrostatic
+reference, not a practical high-voltage diode validation; finite geometry,
+heating, breakdown, transverse dynamics and magnetic feedback are
+not included.
+
 [Contents](../../theory.md) · [Previous · Laplace](laplace-equation.md) · [Next · Cold emission](coupling.md)

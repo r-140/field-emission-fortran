@@ -20,6 +20,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | How does geometry change total FN and MG emission? | [MV-04](mv04/README.md) | Matched fields and surface integrals |
 | How far from the pole does emission extend? | [MV-05](mv05/README.md) | Effective area and current quantiles |
 | When does Laplace cease to approximate Poisson? | [MV-06](mv06/README.md) | Classical planar threshold roots and paired tip pilot |
+| Can barrier and space-charge errors compensate? | [MV-07](mv07/README.md) | Four-model roots and tolerance windows; ideal relativistic planar extension |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

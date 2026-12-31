@@ -1,0 +1,132 @@
+{
+  "center": {
+    "defaults": {
+      "total": 4,
+      "unresolved": 0,
+      "screen_misses": 1,
+      "tight_failures": 0,
+      "changed_vs_dense": 1,
+      "selections": {
+        "energy_resolved/poisson": 2,
+        "energy_resolved/laplace": 2
+      }
+    },
+    "sensitivity": {
+      "total": 228,
+      "unresolved": 8,
+      "screen_misses": 23,
+      "tight_failures": 3,
+      "changed_vs_dense": 23,
+      "selections": {
+        "none": 8,
+        "energy_resolved/poisson": 75,
+        "curved_mg/poisson": 17,
+        "energy_resolved/laplace": 128
+      }
+    }
+  },
+  "high": {
+    "defaults": {
+      "total": 4,
+      "unresolved": 0,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "energy_resolved/poisson": 3,
+        "energy_resolved/laplace": 1
+      }
+    },
+    "sensitivity": {
+      "total": 228,
+      "unresolved": 6,
+      "screen_misses": 6,
+      "tight_failures": 0,
+      "changed_vs_dense": 6,
+      "selections": {
+        "energy_resolved/poisson": 96,
+        "curved_mg/poisson": 17,
+        "none": 6,
+        "energy_resolved/laplace": 109
+      }
+    }
+  },
+  "center_high": {
+    "defaults": {
+      "total": 4,
+      "unresolved": 0,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "energy_resolved/poisson": 3,
+        "energy_resolved/laplace": 1
+      }
+    },
+    "sensitivity": {
+      "total": 228,
+      "unresolved": 8,
+      "screen_misses": 4,
+      "tight_failures": 0,
+      "changed_vs_dense": 4,
+      "selections": {
+        "none": 8,
+        "energy_resolved/poisson": 94,
+        "curved_mg/poisson": 17,
+        "energy_resolved/laplace": 109
+      }
+    }
+  },
+  "ends": {
+    "defaults": {
+      "total": 4,
+      "unresolved": 0,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "energy_resolved/poisson": 3,
+        "energy_resolved/laplace": 1
+      }
+    },
+    "sensitivity": {
+      "total": 228,
+      "unresolved": 10,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "none": 10,
+        "energy_resolved/poisson": 94,
+        "curved_mg/poisson": 16,
+        "energy_resolved/laplace": 108
+      }
+    }
+  },
+  "dense": {
+    "defaults": {
+      "total": 4,
+      "unresolved": 0,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "energy_resolved/poisson": 3,
+        "energy_resolved/laplace": 1
+      }
+    },
+    "sensitivity": {
+      "total": 228,
+      "unresolved": 10,
+      "screen_misses": 0,
+      "tight_failures": 0,
+      "changed_vs_dense": 0,
+      "selections": {
+        "none": 10,
+        "energy_resolved/poisson": 94,
+        "curved_mg/poisson": 16,
+        "energy_resolved/laplace": 108
+      }
+    }
+  }
+}

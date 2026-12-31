@@ -21,15 +21,15 @@ def label(key):
     return '/'.join(key) if key else 'none'
 
 
-def audit_grid(name,raw,grid):
-    p,h,_=CASES[name]
+def audit_grid(name,raw,grid,*,cases=CASES,levels=LEVELS,laws=LAWS_TESTED):
+    p,h,_=cases[name]
     v0=voltage(p.radius_nm,p.gap_nm,p.field_v_nm)
     block=[r for r in raw if r['study']==name]
-    if len(block)!=len(grid)*len(LEVELS)*len(LAWS_TESTED):
+    if len(block)!=len(grid)*len(levels)*len(laws):
         raise ValueError('incomplete sweep '+name)
     rows={}
-    for level,c in LEVELS.items():
-        for law in LAWS_TESTED:
+    for level,c in levels.items():
+        for law in laws:
             for j in grid:
                 r=select(block,level=level,law=law,step=j)
                 v=v0*math.exp(j*h)
@@ -37,7 +37,7 @@ def audit_grid(name,raw,grid):
                       voltage_v=v,vacuum_v=v,gap_nm=p.gap_nm,radius_nm=p.radius_nm,
                       method='gauss',bias_condition='fixed_vacuum',metal=p.metal,
                       height_nm=ASPECT*p.radius_nm,phi_ev=PHI[p.metal],bias_log_offset=j*h,
-                      nominal_first_ring_v_nm=point(name,j).field_v_nm)
+                      nominal_first_ring_v_nm=p.field_v_nm*math.exp(j*h))
                 limits=residual_limits(v)
                 limits.update(charge_residual=c.tolerance,flight_residual=c.tolerance,
                               current_residual=c.tolerance,max_moment_residual=1e-10,
@@ -68,10 +68,10 @@ def audit(name,raw,auto):
     return rows,decisions
 
 
-def values_for(rows,h,grid=GRID,centers=CENTERS):
+def values_for(rows,h,grid=GRID,centers=CENTERS,*,levels=LEVELS,branches=ORDER):
     values={}
-    for level in LEVELS:
-        for key in ORDER:
+    for level in levels:
+        for key in branches:
             law,s=key
             currents={j:float(rows[level,law,j][s+'_current_na']) for j in grid}
             for j in centers:

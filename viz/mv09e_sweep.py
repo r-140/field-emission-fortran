@@ -56,19 +56,19 @@ class TimedPair(TrialPair):
             self.closure_s+=perf_counter()-start
 
 
-def forced(name,level,grid=GRID):
-    p,h,_=CASES[name]
-    control=LEVELS[level]
+def forced(name,level,grid=GRID,*,cases=CASES,levels=LEVELS,laws=LAWS_TESTED):
+    p,h,_=cases[name]
+    control=levels[level]
     v0=voltage(p.radius_nm,p.gap_nm,p.field_v_nm)
     start=perf_counter()
     model=TimedPair(p.radius_nm,p.gap_nm,p.metal,control)
     setup=perf_counter()-start
     rows=[]
     for j in grid:
-        for law in LAWS_TESTED:
+        for law in laws:
             job=dict(run_id=f'{name}_{level}_{j}_{law}',study=name,level=level,step=j,
                      law=law,method='gauss',controls=asdict(control),gap_nm=p.gap_nm,
-                     nominal_first_ring_v_nm=point(name,j).field_v_nm,
+                     nominal_first_ring_v_nm=p.field_v_nm*math.exp(j*h),
                      voltage_v=v0*math.exp(j*h),bias_log_offset=j*h,metal=p.metal)
             model.moment_error=model.closure_s=0.
             start=perf_counter()

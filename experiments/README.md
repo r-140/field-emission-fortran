@@ -35,6 +35,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Do joint choices transfer to unseen conditions and voltage sweeps? | [MV-09D](mv09d/README.md) | Guarded and trial decisions, current, differential conductance, beam RMS and switching artifacts |
 | Can one pair cover an entire sampled voltage interval? | [MV-09E](mv09e/README.md) | Two meshes, three error budgets, fixed-branch replay and differential conductance near transitions |
 | How many reference voltages does interval selection need? | [MV-09F](mv09f/README.md) | Sparse qualification, independent midpoint stencils, missed tolerances and break-even cost |
+| Does sparse selection transfer to wider intervals? | [MV-09G](mv09g/README.md) | Four new geometries, charge suppression and nine-center checks against a third mesh |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

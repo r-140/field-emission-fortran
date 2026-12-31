@@ -1,0 +1,13 @@
+study,plan,g_min_inclusive,g_max_exclusive,width_pp,selected,dense
+W,center_high,0.0109083590671,0.0122352688576,0.13269097905,energy_resolved/poisson,none
+W,center_high,0.111427809954,0.111939738075,0.0511928120487,curved_mg/poisson,energy_resolved/poisson
+W,high,0.01,0.0122352688576,0.223526885761,energy_resolved/poisson,none
+W,high,0.110393302502,0.111939738075,0.154643557328,curved_mg/poisson,energy_resolved/poisson
+Cu,center_high,0.0131868180855,0.0145881821463,0.140136406087,energy_resolved/poisson,none
+Cu,high,0.0117844705835,0.0145881821463,0.280371156286,energy_resolved/poisson,none
+Mo,center_high,0.0133889946237,0.0148819452983,0.14929506746,energy_resolved/poisson,none
+Mo,high,0.0119844423045,0.0148819452983,0.289750299387,energy_resolved/poisson,none
+Pt,center_high,0.0198682613057,0.0217251131318,0.185685182604,energy_resolved/poisson,none
+Pt,center_high,0.0229129053133,0.0230749287278,0.0162023414424,energy_resolved/laplace,energy_resolved/poisson
+Pt,high,0.0182248094193,0.0217251131318,0.350030371248,energy_resolved/poisson,none
+Pt,high,0.0229129053133,0.0230749287278,0.0162023414424,energy_resolved/laplace,energy_resolved/poisson

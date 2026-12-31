@@ -7,8 +7,8 @@ from mv09e_report import audit_grid, values_for, label
 from mv09f_sweep import CASES, LEVELS, PLANS, support
 
 
-def choose(plan,checks,limits):
-    centers=PLANS[plan]
+def choose(plan,checks,limits,*,plans=PLANS):
+    centers=plans[plan]
     if set(checks)!={(key,j) for key in ORDER for j in centers}:
         raise ValueError('incomplete or unexpected evidence')
     if any(not math.isfinite(test[k]) or test[k]<0 for test in checks.values() for k in METRICS):

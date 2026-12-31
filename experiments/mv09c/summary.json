@@ -1,0 +1,43 @@
+{
+  "archive_branches": 232,
+  "live_choices": 87,
+  "paired_solves": 220,
+  "stencil_branches": 88,
+  "masked_archive": 0,
+  "masked_stencils": 0,
+  "max_slope_step_change": 0.0016882659872976952,
+  "budgets": [
+    {
+      "tolerance": 0.05,
+      "choices": {
+        "energy_resolved+laplace": 21,
+        "energy_resolved+poisson": 8
+      },
+      "max_error": 0.046011805367480285,
+      "failures": 0,
+      "independent_failures": 0
+    },
+    {
+      "tolerance": 0.1,
+      "choices": {
+        "energy_resolved+laplace": 13,
+        "energy_resolved+poisson": 8,
+        "curved_mg+laplace": 6,
+        "curved_mg+poisson": 2
+      },
+      "max_error": 0.09178821931137793,
+      "failures": 0,
+      "independent_failures": 2
+    },
+    {
+      "tolerance": 0.15,
+      "choices": {
+        "curved_mg+poisson": 15,
+        "curved_mg+laplace": 14
+      },
+      "max_error": 0.1365032579655625,
+      "failures": 0,
+      "independent_failures": 2
+    }
+  ]
+}

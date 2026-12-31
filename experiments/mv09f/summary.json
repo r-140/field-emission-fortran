@@ -1,0 +1,170 @@
+[
+  {
+    "plan": "low",
+    "voltages": 5,
+    "references": 10,
+    "seconds": 612.0495862180001,
+    "defaults": {
+      "shortcuts": 3,
+      "missed": 1,
+      "direct_misses": 0,
+      "midpoint_misses": 1,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 228,
+      "missed": 84,
+      "direct_misses": 36,
+      "midpoint_misses": 83,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 0.5707759610507542
+  },
+  {
+    "plan": "center",
+    "voltages": 5,
+    "references": 10,
+    "seconds": 604.237782141,
+    "defaults": {
+      "shortcuts": 3,
+      "missed": 1,
+      "direct_misses": 0,
+      "midpoint_misses": 1,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 193,
+      "missed": 31,
+      "direct_misses": 27,
+      "midpoint_misses": 30,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 0.5634909467643435
+  },
+  {
+    "plan": "high",
+    "voltages": 5,
+    "references": 10,
+    "seconds": 603.984524029,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 163,
+      "missed": 1,
+      "direct_misses": 0,
+      "midpoint_misses": 1,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 0.5632547671384999
+  },
+  {
+    "plan": "center_high",
+    "voltages": 7,
+    "references": 14,
+    "seconds": 836.412819837,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 162,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 0.7800092375319293
+  },
+  {
+    "plan": "ends",
+    "voltages": 9,
+    "references": 18,
+    "seconds": 1072.311428623,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 162,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 1.0
+  },
+  {
+    "plan": "three",
+    "voltages": 9,
+    "references": 18,
+    "seconds": 1072.311428623,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 162,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 1.0
+  },
+  {
+    "plan": "mv09e",
+    "voltages": 9,
+    "references": 18,
+    "seconds": 1072.311428623,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 162,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 1.0
+  },
+  {
+    "plan": "dense",
+    "voltages": 17,
+    "references": 34,
+    "seconds": 1996.3543963959999,
+    "defaults": {
+      "shortcuts": 2,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 0
+    },
+    "stress": {
+      "shortcuts": 162,
+      "missed": 0,
+      "direct_misses": 0,
+      "midpoint_misses": 0,
+      "unresolved": 3
+    },
+    "time_ratio_to_mv09e": 1.8617300376622883
+  }
+]

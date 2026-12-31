@@ -21,16 +21,16 @@ def label(key):
     return '/'.join(key) if key else 'none'
 
 
-def audit(name,raw,auto):
-    p,h,tol=CASES[name]
+def audit_grid(name,raw,grid):
+    p,h,_=CASES[name]
     v0=voltage(p.radius_nm,p.gap_nm,p.field_v_nm)
     block=[r for r in raw if r['study']==name]
-    if len(block)!=len(GRID)*len(LEVELS)*len(LAWS_TESTED):
+    if len(block)!=len(grid)*len(LEVELS)*len(LAWS_TESTED):
         raise ValueError('incomplete sweep '+name)
     rows={}
     for level,c in LEVELS.items():
         for law in LAWS_TESTED:
-            for j in GRID:
+            for j in grid:
                 r=select(block,level=level,law=law,step=j)
                 v=v0*math.exp(j*h)
                 match(r,**vars(c),status='ok',laplace_status='ok',poisson_status='ok',
@@ -51,6 +51,12 @@ def audit(name,raw,auto):
                     if not positive(r[s+'_current_na']) or not positive(r[s+'_spot_rms_nm']):
                         raise ValueError('invalid observable')
                 rows[level,law,j]=r
+    return rows
+
+
+def audit(name,raw,auto):
+    tol=CASES[name][2]
+    rows=audit_grid(name,raw,GRID)
     decisions={}
     for j in GRID:
         r=select(auto,study=name,step=j)
@@ -62,13 +68,13 @@ def audit(name,raw,auto):
     return rows,decisions
 
 
-def values_for(rows,h):
+def values_for(rows,h,grid=GRID,centers=CENTERS):
     values={}
     for level in LEVELS:
         for key in ORDER:
             law,s=key
-            currents={j:float(rows[level,law,j][s+'_current_na']) for j in GRID}
-            for j in CENTERS:
+            currents={j:float(rows[level,law,j][s+'_current_na']) for j in grid}
+            for j in centers:
                 r=rows[level,law,j]
                 v=float(r['voltage_v'])
                 slope,change=derivative({t:currents[j+t] for t in (-2,-1,1,2)},v,h)

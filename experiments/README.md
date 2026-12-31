@@ -34,6 +34,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Can matching currents conceal different slopes or beam radii? | [MV-09C](mv09c/README.md) | Joint choice, signed error paths, Pt crossing, surface density and beam RMS |
 | Do joint choices transfer to unseen conditions and voltage sweeps? | [MV-09D](mv09d/README.md) | Guarded and trial decisions, current, differential conductance, beam RMS and switching artifacts |
 | Can one pair cover an entire sampled voltage interval? | [MV-09E](mv09e/README.md) | Two meshes, three error budgets, fixed-branch replay and differential conductance near transitions |
+| How many reference voltages does interval selection need? | [MV-09F](mv09f/README.md) | Sparse qualification, independent midpoint stencils, missed tolerances and break-even cost |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

@@ -90,6 +90,13 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv09a)
+        if [[ $# -eq 1 ]]; then
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09a.py
+            preview build/mv09a/archive-report/timing.png
+        else
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09a.py "${@:2}"
+        fi ;;
     mv08b6)
         campaign="${MV08B6_CAMPAIGN:-report}"
         OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv08b6.py \

@@ -29,6 +29,7 @@ Start with the exact field between plates, check the emission law, then add curv
 | Can separate refinements predict the joint result? | [MV-08B.4](mv08b4/README.md) | Matched mesh and trajectory changes, W/Mo/Pt at three gaps, Fortran cap checks and planar thresholds |
 | How does geometry shift the 5% Laplace limit? | [MV-08B.5](mv08b5/README.md) | Matched-field radius and H/R sweeps, held-out shapes, direct crossings, barrier and trajectory checks |
 | Does the 5% Laplace criterion transfer across conditions? | [MV-08B.6](mv08b6/README.md) | Radius-only and one-step predictions, false accepts, work function and gap contrasts, sensitivity tests |
+| When does automatic vacuum solver selection save time? | [MV-09A](mv09a/README.md) | Forced Laplace and Poisson, current-only selection, archived checks and live timings including fallback |
 | Do uncorrected FN and MG predict the eight measured nanogap traces? | [EV-02](ev02/README.md) | Matched-voltage current errors |
 | Can geometry changes account for the EV-02 residuals? | [EV-03](ev03/README.md) | Current ratios at the EV-01 crossings and geometry sensitivity |
 | How much does curvature change the tunnelling barrier at the reported radius? | [EV-04](ev04/README.md) | WKB action, supply factor and current ratios |

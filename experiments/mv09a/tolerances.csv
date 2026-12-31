@@ -1,0 +1,4 @@
+tolerance,true_accept,false_accept,true_reject,false_reject,max_error
+0.01,52,0,59,1,0.00590895221876
+0.02,58,0,54,0,0.0176434100637
+0.05,75,0,34,3,0.0460118053675

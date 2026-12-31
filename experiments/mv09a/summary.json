@@ -1,0 +1,53 @@
+{
+  "tolerance": 0.05,
+  "reserve": 0.001,
+  "measurements": 108,
+  "time_by_route": {
+    "all": {
+      "cases": 12,
+      "auto_s": 35.904223583,
+      "poisson_s": 42.339226713,
+      "speedup": 1.1792269122635162,
+      "saved_fraction": 0.1519867893105421
+    },
+    "laplace": {
+      "cases": 6,
+      "auto_s": 8.897386718,
+      "poisson_s": 16.176997095,
+      "speedup": 1.8181739883546784,
+      "saved_fraction": 0.44999763146709026
+    },
+    "fallback": {
+      "cases": 6,
+      "auto_s": 27.006836864999997,
+      "poisson_s": 26.162229617999998,
+      "speedup": 0.9687261691836787,
+      "saved_fraction": -0.032283458227080786
+    },
+    "attempted_fallback": {
+      "cases": 5,
+      "auto_s": 24.948760977,
+      "poisson_s": 24.200542107,
+      "speedup": 0.9700097784138549,
+      "saved_fraction": -0.030917442538759277
+    }
+  },
+  "live": {
+    "true_accept": 6,
+    "true_reject": 2,
+    "false_reject": 4
+  },
+  "reasons": {
+    "within_limit": 6,
+    "over_limit": 4,
+    "margin": 1,
+    "unvalidated_case": 1
+  },
+  "max_live_error": 0.0395166561500091,
+  "replay": {
+    "true_accept": 75,
+    "true_reject": 34,
+    "false_reject": 3
+  },
+  "max_replay_error": 0.046011805367480285
+}

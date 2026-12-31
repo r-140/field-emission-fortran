@@ -1,0 +1,13 @@
+source,solver,tolerance,points,curved,er,false_accept,missed,max_error
+B.6,laplace,0.05,29,0,29,0,0,0
+B.6,laplace,0.1,29,8,21,0,1,0.0929652164371
+B.6,laplace,0.15,29,29,0,0,0,0.13283896043
+B.6,poisson,0.05,29,0,29,0,0,0
+B.6,poisson,0.1,29,8,21,0,6,0.0906398055995
+B.6,poisson,0.15,29,29,0,0,0,0.124023380333
+live,laplace,0.05,4,0,4,0,0,0
+live,laplace,0.1,4,1,3,0,1,0.0860898507653
+live,laplace,0.15,4,4,0,0,0,0.111868860977
+live,poisson,0.05,4,0,4,0,0,0
+live,poisson,0.1,4,1,3,0,2,0.0859884551517
+live,poisson,0.15,4,4,0,0,0,0.107132990878

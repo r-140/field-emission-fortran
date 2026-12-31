@@ -1,0 +1,9 @@
+study,tolerance,log_step,voltage_v,fine_replay_na_v,left,center,right,switch,reference_na_v,fixed_na_v,switched_na_v,switched_error,live_na_v
+vacuum_low,0.05,0.0025,38.2378020364,738.479903399,energy_resolved/laplace,energy_resolved/laplace,energy_resolved/poisson,True,2905.38688956,3142.61848858,745.014590454,-0.743574739346,744.883126622
+vacuum_low,0.05,0.005,38.2378020364,1884.68016824,energy_resolved/laplace,energy_resolved/laplace,energy_resolved/poisson,True,2905.38688956,3143.68773173,1881.22167382,-0.352505623062,1881.15254014
+vacuum_high,0.05,0.0025,38.3526876848,687.681376512,energy_resolved/laplace,energy_resolved/poisson,energy_resolved/poisson,True,2988.05231236,2988.3284902,695.155239318,-0.767355063885,695.016098613
+vacuum_high,0.05,0.005,38.3526876848,1903.95467113,energy_resolved/laplace,energy_resolved/poisson,energy_resolved/poisson,True,2988.05231236,2989.15702371,1900.76639666,-0.363877804681,1900.6933439
+supply_low,0.1,0.0025,43.084464114,-44.2379495903,curved_mg/poisson,curved_mg/poisson,energy_resolved/laplace,True,273.478240377,300.26882031,-44.1011706209,-1.16126025442,-44.0998927635
+supply_low,0.1,0.005,43.084464114,122.376688401,curved_mg/poisson,curved_mg/poisson,energy_resolved/laplace,True,273.478240377,300.429482218,121.722046444,-0.554911402544,121.72262818
+supply_high,0.1,0.0025,43.2139115804,-47.2087869482,curved_mg/poisson,energy_resolved/laplace,energy_resolved/laplace,True,284.057056523,286.182761868,-47.05987947,-1.1656705172,-47.0584478615
+supply_high,0.1,0.005,43.2139115804,126.514563263,curved_mg/poisson,energy_resolved/laplace,energy_resolved/laplace,True,284.057056523,286.336391425,125.836989998,-0.557001006989,125.837639781

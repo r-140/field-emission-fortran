@@ -1,0 +1,193 @@
+{
+  "guarded": {
+    "ok": 36,
+    "unsupported": 12
+  },
+  "timing": {
+    "guarded_reference": {
+      "count": 36,
+      "median_elapsed_s": 5.048188705
+    },
+    "trial_reference": {
+      "count": 6,
+      "median_elapsed_s": 5.642262276,
+      "paired_count": 4,
+      "median_trial_over_guarded": 1.0500879974001847
+    },
+    "trial_shortcut": {
+      "count": 42,
+      "median_elapsed_s": 2.2866799295,
+      "paired_count": 32,
+      "median_trial_over_guarded": 0.5128748856826957
+    }
+  },
+  "max_step_change": 0.0005984796061176508,
+  "groups": [
+    {
+      "sample": "holdout",
+      "level": "standard",
+      "tolerance": 0.05,
+      "n": 12,
+      "choices": {
+        "energy_resolved+laplace": 10,
+        "energy_resolved+poisson": 2
+      },
+      "shortcut": 10,
+      "false_current": 0,
+      "miss_g": 2,
+      "miss_rms": 0,
+      "miss_any": 2,
+      "max_abs_current_error": 0.04469124297551197,
+      "max_abs_conductance_error": 0.07916991591443612,
+      "max_abs_rms_error": 0.0058265722846768675
+    },
+    {
+      "sample": "holdout",
+      "level": "standard",
+      "tolerance": 0.1,
+      "n": 12,
+      "choices": {
+        "energy_resolved+laplace": 8,
+        "energy_resolved+poisson": 2,
+        "curved_mg+laplace": 2
+      },
+      "shortcut": 10,
+      "false_current": 0,
+      "miss_g": 4,
+      "miss_rms": 0,
+      "miss_any": 4,
+      "max_abs_current_error": 0.08965887016995411,
+      "max_abs_conductance_error": 0.09623468452573958,
+      "max_abs_rms_error": 0.0058265722846768675
+    },
+    {
+      "sample": "holdout",
+      "level": "standard",
+      "tolerance": 0.15,
+      "n": 12,
+      "choices": {
+        "curved_mg+laplace": 7,
+        "curved_mg+poisson": 5
+      },
+      "shortcut": 12,
+      "false_current": 0,
+      "miss_g": 12,
+      "miss_rms": 0,
+      "miss_any": 12,
+      "max_abs_current_error": 0.1276850853970335,
+      "max_abs_conductance_error": 0.1558312647811999,
+      "max_abs_rms_error": 0.007145365825203753
+    },
+    {
+      "sample": "boundary",
+      "level": "standard",
+      "tolerance": 0.05,
+      "n": 4,
+      "choices": {
+        "energy_resolved+laplace": 3,
+        "energy_resolved+poisson": 1
+      },
+      "shortcut": 3,
+      "false_current": 0,
+      "miss_g": 1,
+      "miss_rms": 0,
+      "miss_any": 1,
+      "max_abs_current_error": 0.04608442713714078,
+      "max_abs_conductance_error": 0.08152965289562597,
+      "max_abs_rms_error": 0.006753945584760612
+    },
+    {
+      "sample": "boundary",
+      "level": "standard",
+      "tolerance": 0.1,
+      "n": 4,
+      "choices": {
+        "energy_resolved+laplace": 2,
+        "energy_resolved+poisson": 1,
+        "curved_mg+poisson": 1
+      },
+      "shortcut": 3,
+      "false_current": 0,
+      "miss_g": 2,
+      "miss_rms": 0,
+      "miss_any": 2,
+      "max_abs_current_error": 0.09385435864278091,
+      "max_abs_conductance_error": 0.0977665569564432,
+      "max_abs_rms_error": 0.006753945584760612
+    },
+    {
+      "sample": "boundary",
+      "level": "standard",
+      "tolerance": 0.15,
+      "n": 4,
+      "choices": {
+        "curved_mg+poisson": 2,
+        "curved_mg+laplace": 2
+      },
+      "shortcut": 4,
+      "false_current": 0,
+      "miss_g": 4,
+      "miss_rms": 0,
+      "miss_any": 4,
+      "max_abs_current_error": 0.10726931605947643,
+      "max_abs_conductance_error": 0.11097034202731626,
+      "max_abs_rms_error": 0.0026470646615551763
+    },
+    {
+      "sample": "boundary",
+      "level": "fine",
+      "tolerance": 0.05,
+      "n": 4,
+      "choices": {
+        "energy_resolved+laplace": 3,
+        "energy_resolved+poisson": 1
+      },
+      "shortcut": 3,
+      "false_current": 0,
+      "miss_g": 1,
+      "miss_rms": 0,
+      "miss_any": 1,
+      "max_abs_current_error": 0.04629206389996576,
+      "max_abs_conductance_error": 0.08196212658524682,
+      "max_abs_rms_error": 0.00679055523907135
+    },
+    {
+      "sample": "boundary",
+      "level": "fine",
+      "tolerance": 0.1,
+      "n": 4,
+      "choices": {
+        "energy_resolved+laplace": 2,
+        "energy_resolved+poisson": 1,
+        "curved_mg+poisson": 1
+      },
+      "shortcut": 3,
+      "false_current": 0,
+      "miss_g": 2,
+      "miss_rms": 0,
+      "miss_any": 2,
+      "max_abs_current_error": 0.09386494439036563,
+      "max_abs_conductance_error": 0.09778287314384615,
+      "max_abs_rms_error": 0.00679055523907135
+    },
+    {
+      "sample": "boundary",
+      "level": "fine",
+      "tolerance": 0.15,
+      "n": 4,
+      "choices": {
+        "curved_mg+poisson": 2,
+        "curved_mg+laplace": 2
+      },
+      "shortcut": 4,
+      "false_current": 0,
+      "miss_g": 4,
+      "miss_rms": 0,
+      "miss_any": 4,
+      "max_abs_current_error": 0.10727431153157152,
+      "max_abs_conductance_error": 0.1109413028012105,
+      "max_abs_rms_error": 0.002649629592536007
+    }
+  ],
+  "refined_choice_changes": 0
+}

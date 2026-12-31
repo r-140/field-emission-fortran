@@ -1,0 +1,5 @@
+study,tolerance,law,solver,changed,reference_i_shift,reference_g_shift,reference_rms_shift
+vacuum_low,0.05,energy_resolved,laplace,False,0.00427674065516,0.00426492681199,0.000235468129392
+vacuum_high,0.05,energy_resolved,poisson,False,0.00427624105224,0.00425938056801,0.000235543687386
+supply_low,0.1,curved_mg,poisson,False,0.00482543272007,0.00500730769121,0.000189772014947
+supply_high,0.1,energy_resolved,laplace,False,0.00483351639257,0.0050155199607,0.000188843643564

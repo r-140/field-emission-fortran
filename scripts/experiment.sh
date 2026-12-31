@@ -90,6 +90,20 @@ case "$action" in
         mv "$work/profile.csv" build/profile.csv
         "$python" viz/plot_surface.py build/profile.csv
         preview build/surface.png ;;
+    mv09e)
+        if [[ $# -eq 1 ]]; then
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09e.py
+            preview build/mv09e/archive-report/intervals.png
+        else
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09e.py "${@:2}"
+        fi ;;
+    mv09d)
+        if [[ $# -eq 1 ]]; then
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09d.py
+            preview build/mv09d/archive-report/switching.png
+        else
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09d.py "${@:2}"
+        fi ;;
     mv09c)
         if [[ $# -eq 1 ]]; then
             OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$python" viz/mv09c.py

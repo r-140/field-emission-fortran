@@ -1,0 +1,11 @@
+{
+  "intervals": 6,
+  "decisions": {
+    "energy_resolved/poisson": 4,
+    "energy_resolved/laplace": 2
+  },
+  "status": {
+    "no_pilot_shortcut": 4,
+    "qualified": 2
+  }
+}

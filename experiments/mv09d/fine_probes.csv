@@ -1,0 +1,5 @@
+study,mesh,groups,voltage_v,field_v_nm,tolerance,law,law_estimate,law_reason,solver,solver_budget,solver_reason,probe_status,probe_laplace_na,probe_current_na,probe_charge_electrons,probe_boundary_v,probe_first_ring_v_nm
+vacuum_low,48,8,38.2378020364,8.30877160622,0.05,energy_resolved,,strict_tolerance,laplace,0.05,within_limit,ok,9922.86467688,9463.56750635,0.696531003001,2.77555756156e-17,8.25825864198
+vacuum_high,48,8,38.3526876848,8.33373534792,0.05,energy_resolved,,strict_tolerance,poisson,0.05,margin,ok,10291.0717072,9801.6503201,0.721835787376,2.77555756156e-17,8.28151271194
+supply_low,48,8,43.084464114,9.34707759485,0.1,curved_mg,0.0979180811663,within_limit,poisson,7.44772134511e-05,tight_tolerance,,,,,,
+supply_high,48,8,43.2139115804,9.37516093157,0.1,energy_resolved,0.0981346517663,margin,laplace,0.1,within_limit,ok,838.017480138,834.612336868,0.0491588143161,2.60208521397e-18,9.37094876758

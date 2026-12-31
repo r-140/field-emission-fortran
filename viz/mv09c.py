@@ -32,7 +32,9 @@ def scope(law,solver):
     return 'solver_at_fixed_law' if solver=='auto' else 'forced'
 
 
-def solve(point,law='auto',solver='auto',tolerance=LIMIT):
+def solve(point,law='auto',solver='auto',tolerance=LIMIT,*,model_factory=None):
+    if model_factory is None:
+        model_factory=CurrentPair
     start=perf_counter()
     if solver not in MODES or law not in ('auto',*LAWS):
         raise ValueError('unknown law or solver')
@@ -44,7 +46,7 @@ def solve(point,law='auto',solver='auto',tolerance=LIMIT):
                 iterations=0,probe_s=0.,estimate=None,joint_estimate=None)
     if point.case(REFERENCE).supported():
         try:
-            model=CurrentPair(point.radius_nm,point.gap_nm,point.metal,BASE)
+            model=model_factory(point.radius_nm,point.gap_nm,point.metal,BASE)
             result['setup_s']=perf_counter()-start
             selected,reason,estimate=select_law(model,point,law,tolerance)
             cost=estimate+RESERVE if law=='auto' and selected==CURVED else 0.
@@ -62,7 +64,7 @@ def solve(point,law='auto',solver='auto',tolerance=LIMIT):
                 # Preserve an explicitly forced vacuum solver on retry.
                 result.update(failed_detail=branch['detail'],law_reason='approximation_failed',
                               law=REFERENCE,law_cost=0.,solver_budget=tolerance)
-                model=CurrentPair(point.radius_nm,point.gap_nm,point.metal,BASE)
+                model=model_factory(point.radius_nm,point.gap_nm,point.metal,BASE)
                 branch=dict(current_na=None,iterations=0,probe_s=0.,estimate=None,detail='')
                 model.route(point.case(REFERENCE),'poisson' if solver=='auto' else solver,
                             tolerance,branch)

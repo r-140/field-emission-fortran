@@ -1,0 +1,54 @@
+{
+  "pairs": 52,
+  "holdout_pairs": 16,
+  "transport": 16,
+  "barriers": 26,
+  "crossings": 4,
+  "trial_pairs": 34,
+  "radius_range_nm": [
+    5.10157020462,
+    5.13082360597
+  ],
+  "transport_max": {
+    "energy_v": 3.76901026407e-05,
+    "rel_poisson_current_na": 3.30136959015e-06,
+    "rel_poisson_first_ring_v_nm": 4.64392179822e-07,
+    "rel_poisson_spot_rms_nm": 1.29278292793e-06,
+    "rel_poisson_weighted_flight_fs": 8.04131413568e-07,
+    "rel_charge_electrons": 3.61766172308e-06
+  },
+  "barrier_max": {
+    "rel_action": 9.13216551268e-08,
+    "rel_mg": 1.28098451161e-05,
+    "rel_er": 4.92399405916e-07,
+    "step_action": 1.32705504363e-08,
+    "step_mg": 1.4772721646e-07,
+    "step_er": 4.4607995342e-07
+  },
+  "holdout": {
+    "fn": {
+      "max_rel_l": 0.00628227904901113,
+      "max_rel_p": 0.006279196405167609,
+      "disagreements": 0,
+      "direct_pass": 4
+    },
+    "planar_mg": {
+      "max_rel_l": 0.006111857912673435,
+      "max_rel_p": 0.005739218048718242,
+      "disagreements": 0,
+      "direct_pass": 0
+    },
+    "curved_mg": {
+      "max_rel_l": 0.03643274435055033,
+      "max_rel_p": 0.03650368823963612,
+      "disagreements": 0,
+      "direct_pass": 2
+    },
+    "energy_resolved": {
+      "max_rel_l": 0.03669785530801717,
+      "max_rel_p": 0.036794611882783435,
+      "disagreements": 0,
+      "direct_pass": 4
+    }
+  }
+}

@@ -16,7 +16,7 @@ from scipy.special import ellipkm1, roots_legendre
 
 from ev02_field import kernel,panels,surface_matrix
 from ev03_reference import PHI,Q,FN_A,FN_B
-from ev04 import cap_barrier,image_profiles
+from ev04 import cap_barrier,image_profiles,RADIUS
 from ev04_barrier import BarrierDomain,quadrature,reference_terms
 from ev04_potential import cap_profiles
 from ev04c_supply import curved_supply,sn_terms
@@ -100,7 +100,7 @@ class Paths:
     failures:tuple
 
 
-def trace(s,n,groups=12,segments=16,launch=.16):
+def trace(s,n,groups=12,segments=16,launch=.16,*,contour=None):
     """Trace unit-voltage Laplace trajectories with energy-conserving launch.
 
     Zero-injection classical velocity from the cathode-to-launch potential.
@@ -111,7 +111,7 @@ def trace(s,n,groups=12,segments=16,launch=.16):
     r=[];z=[];dt=[];group=[];errors=[];flights=[];fail=[]
     # Groups are contiguous actual cap panels; no charge is deposited from flank.
     membership=np.minimum(np.arange(n)*groups//n,groups-1)
-    rn,zn=panels(n)
+    rn,zn=panels(n) if contour is None else contour
     # Check accepted integration and deposition nodes against cathode contour.
     def outside(y):
         zz=y[1];rr=abs(y[0]);select=(zz<=0)&(zz>=zn[3*n])
@@ -163,7 +163,8 @@ class LocalEmission:
             cap=[]
             for j in range(n):
                 profile=PchipInterpolator(self.x[j],np.r_[0.,d[j]],extrapolate=False)
-                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi[j])
+                barrier=cap_barrier('both_anode',f[j],1.,profile,self.images[j],phi=phi[j],
+                                    radius=getattr(self,'cap_radius',RADIUS))
                 if law=='curved_mg':
                     logj=reference_terms(f[j],phi[j],quadrature(barrier,self.x[j,-1],getattr(self,'action_order',64)))[2]
                 elif law=='energy_resolved':

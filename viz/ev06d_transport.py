@@ -166,16 +166,22 @@ def retrace(field,starts,normals,flight_guess,segments,*,outside=None,rtol=1e-7,
 
 class MovingModel(LocalEmission):
     """New decorator. Reuse LocalEmission.local_fields without changing its laws."""
-    def __init__(self,gap,n=64,groups=12,segments=16,launch=.16,soft=.12,rtol=1e-7,*,profile_samples=129):
+    def __init__(self,gap,n=64,groups=12,segments=16,launch=.16,soft=.12,rtol=1e-7,*,profile_samples=129,geometry=None):
         if gap<=0 or n<8 or not 1<=groups<=n or segments<2 or min(launch,soft,rtol)<=0:
             raise ValueError('Invalid geometry or trajectory resolution')
         self.gap=gap;self.n=n;self.groups=groups;self.segments=segments
         self.launch=launch;self.soft=soft;self.rtol=rtol
-        self.s,self.x,self.unit,self.profiles=cap_profiles(gap,n,samples=profile_samples)
-        s=self.s;self.images=image_profiles(s,self.x,n,gap)
-        self.rn,self.zn=panels(n);self.matrix,_=surface_matrix(self.rn,self.zn,gap)
+        # A single contour drives the BEM, barrier sampling and hit tests.
+        # The default remains the original EV-02 4 nm sphere on a cone.
+        geometry={} if geometry is None else geometry
+        self.cap_radius=geometry.get('radius',4.)
+        contour=panels(n,**geometry)
+        self.rn,self.zn=contour
+        self.s,self.x,self.unit,self.profiles=cap_profiles(gap,n,samples=profile_samples,contour=contour)
+        s=self.s;self.images=image_profiles(s,self.x,n,gap,radius=self.cap_radius)
+        self.matrix,_=surface_matrix(self.rn,self.zn,gap)
         self.lu=lu_factor(self.matrix)
-        self.paths,self.membership=trace(s,n,groups,segments,launch)
+        self.paths,self.membership=trace(s,n,groups,segments,launch,contour=contour)
         if self.paths.failures:
             raise BarrierDomain('empty_gap_path_failure')
         picks=[np.flatnonzero(self.membership==j)[np.sum(self.membership==j)//2] for j in range(groups)]

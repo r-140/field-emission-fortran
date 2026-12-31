@@ -166,12 +166,12 @@ def campaign(name):
 class CurvedPair(PairedModel):
     """Reuse the inherited LocalEmission laws, capture actual final ring currents."""
 
-    def __init__(self,gap,controls):
+    def __init__(self,gap,controls,*,geometry=None):
         c=controls
         self.action_order=c.action_order
         self.energy_order=c.energy_order
         super().__init__(gap,c.mesh,c.groups,c.segments,c.launch_nm,c.soft_nm,c.rtol,
-                         profile_samples=c.profile_samples)
+                         profile_samples=c.profile_samples,geometry=geometry)
         self.last_rings=None
 
     def local_rings(self,law,f,profile_drop,phi=PHI):

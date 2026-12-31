@@ -114,23 +114,23 @@ def observations(args):
     return {g:list(zip(v[np.isfinite(i)&(i>=2)],i[np.isfinite(i)&(i>=2)])) for g,(v,i) in raw.items()}
 
 
-def image_profiles(s,x,n,gap):
+def image_profiles(s,x,n,gap,*,radius=RADIUS):
     # The additional plane-induced image energy is smooth and vanishes at the
     # sphere surface. Interpolate only that residual, keeping the singular sphere term exact.
     result=[]
     for j in range(n):
         a=x[j,1:]
-        residual=sphere_plane_image(a,s.nz[j],RADIUS,gap)-sphere_image(a,RADIUS)
+        residual=sphere_plane_image(a,s.nz[j],radius,gap)-sphere_image(a,radius)
         result.append(PchipInterpolator(x[j],np.r_[0.,residual],extrapolate=False))
     return result
 
 
-def cap_barrier(mode,field,voltage,drop,anode,phi=PHI):
+def cap_barrier(mode,field,voltage,drop,anode,phi=PHI,*,radius=RADIUS):
     def barrier(x):
         x=np.asarray(x)
         # Compare nonlinear electrostatic potential drop with the local linear field.
         external=voltage*drop(x) if mode in ('field','both','both_anode') else field*x
-        image=planar_image(x) if mode=='field' else sphere_image(x,RADIUS)
+        image=planar_image(x) if mode=='field' else sphere_image(x,radius)
         if mode=='both_anode':
             image=image+anode(x)
         return phi-external+image

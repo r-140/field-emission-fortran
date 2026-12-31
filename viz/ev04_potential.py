@@ -53,15 +53,15 @@ def surface(r,z,gap,source_order=16):
     return Surface(field,area,rm,zm,nr,nz,gap,sr,sz,weights)
 
 
-def cap_profiles(gap,n,source_order=16,samples=129):
+def cap_profiles(gap,n,source_order=16,samples=129,*,contour=None):
     """Build reusable profile interpolants along all exposed spherical-cap normals.
 
     Anchor the potential to zero drop at the conductor; sample in vacuum and
     disallow extrapolation. Keep normals below the anode and within 32 nm of
-    the 4 nm cap. Near-field x>=0.04 nm resolves the relevant inner root;
+    the cap. Near-field x>=0.04 nm resolves the relevant inner root;
     interpolation from x=0 is only used to bracket the classical image singularity.
     """
-    s=surface(*panels(n),gap,source_order)
+    s=surface(*(panels(n) if contour is None else contour),gap,source_order)
     # Never sample on or across the plane; remaining downwards rays diverge from the flank.
     plane=np.divide(gap-s.z[:n],s.nz[:n],out=np.full(n,np.inf),where=s.nz[:n]>0)
     xmax=np.minimum(32.,.9*plane)
